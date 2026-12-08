@@ -23,11 +23,24 @@ export default defineNuxtConfig({
       link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }, { rel: 'apple-touch-icon', href: '/favicon.png' }]
     }
   },
-  // Every page is rendered on the server per request. The legal pages never change,
-  // so they are built once at build time and served as plain files.
-  // When pages start loading data from the Laravel API, add caching here, e.g.
-  //   '/**': { swr: 300 }   → serve cached HTML, refresh it in the background every 5 min
+  // How each page is rendered and cached (the most specific rule wins):
+  //   swr: 60         → serve cached HTML; refresh it in the background at most once a minute,
+  //                     so changes made in Filament appear within ~1 min without a rebuild
+  //   cache: false    → render fresh on every request (live or per-visitor content)
+  //   prerender: true → built once at build time, served as a plain file
   routeRules: {
+    // Home, treatments, doctors and other content pages (data from the Laravel API)
+    '/**': { swr: 60 },
+
+    // Live: free slots and form state must never come from an old copy
+    '/booking': { cache: false },
+    '/ar/booking': { cache: false },
+    '/login': { cache: false },
+    '/ar/login': { cache: false },
+    '/signup': { cache: false },
+    '/ar/signup': { cache: false },
+
+    // Legal pages never change
     '/privacy-policy': { prerender: true },
     '/terms-and-conditions': { prerender: true },
     '/ar/privacy-policy': { prerender: true },

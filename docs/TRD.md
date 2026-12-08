@@ -26,7 +26,11 @@ frontend-nuxt/
   server.cjs       startup file for cPanel's Node.js app
 ```
 - **Languages:** `@nuxtjs/i18n` with `prefix_except_default`: English at `/about`, Arabic at `/ar/about`. The page reads the locale with `useI18n()` and passes it to its view. Page text stays in each page's `dict()`; i18n handles routing only. No browser-language redirect.
-- **Rendering:** every route is server-rendered except privacy and terms (EN + AR), which are prerendered at build time. Once pages load API data, add caching in `routeRules`, e.g. `'/**': { swr: 300 }` (serve cached HTML, refresh in the background every 5 minutes).
+- **Rendering and caching** (`routeRules` in `nuxt.config.js`):
+  - Content pages (home, treatments, doctors, about…, EN + AR): `swr: 60`. Cached HTML, refreshed in the background at most once a minute, so Filament edits appear within ~1 minute without a rebuild.
+  - Booking, login, sign-up: `cache: false`. Rendered fresh on every request; free slots are always fetched live.
+  - Privacy and terms: `prerender: true`. Built once at build time.
+  - Later option: instant refresh. On save in Filament, Laravel calls a secured Nuxt endpoint that clears the cached copy of the affected pages.
 
 ## 3. Data model (backend)
 | Table | Key fields |
