@@ -1,5 +1,4 @@
-// Veritas Polyclinic Dubai — static site (nuxt generate).
-const routes = ['/', '/dental-implants', '/full-mouth-dental-implants', '/same-day-dental-implants', '/porcelain-veneers', '/teeth-whitening', '/clear-aligners', '/botox', '/dermal-fillers', '/skin-boosters', '/about', '/contact', '/booking', '/login', '/signup', '/our-treatments', '/our-doctors', '/doctors', '/doctors/profile', '/aesthetic-dentistry', '/medical-aesthetics', '/advanced-implantology', '/privacy-policy', '/terms-and-conditions']
+// Veritas Polyclinic Dubai — server-rendered Nuxt app (npm run build → npm start).
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
@@ -24,10 +23,14 @@ export default defineNuxtConfig({
       link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }, { rel: 'apple-touch-icon', href: '/favicon.png' }]
     }
   },
-  nitro: {
-    prerender: {
-      crawlLinks: false,
-      routes: [...routes, ...routes.map((r) => (r === '/' ? '/ar' : '/ar' + r))]
-    }
+  // Every page is rendered on the server per request. The legal pages never change,
+  // so they are built once at build time and served as plain files.
+  // When pages start loading data from the Laravel API, add caching here, e.g.
+  //   '/**': { swr: 300 }   → serve cached HTML, refresh it in the background every 5 min
+  routeRules: {
+    '/privacy-policy': { prerender: true },
+    '/terms-and-conditions': { prerender: true },
+    '/ar/privacy-policy': { prerender: true },
+    '/ar/terms-and-conditions': { prerender: true }
   }
 })
