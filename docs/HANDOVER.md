@@ -39,7 +39,7 @@ Full cPanel setup (first-time app creation, Node version, startup file, troubles
 | Images | `public/assets/images/` (keep the same file name to swap) |
 | Pages / routes | `app/pages/`: **one file per page serves both languages** (`/about` and `/ar/about`). A new page needs only one file. |
 | Languages | `i18n` block in `nuxt.config.js` (English without prefix, Arabic under `/ar`) |
-| Rendering / caching | `routeRules` in `nuxt.config.js` (privacy and terms are prerendered; everything else is rendered per request) |
+| Rendering / caching | `routeRules` in `nuxt.config.js` (see "How caching works" below) |
 
 Rules: every text change in English **and** Arabic; check phone (390), iPad mini (768), desktop (1440).
 
@@ -49,12 +49,25 @@ Rules: every text change in English **and** Arabic; check phone (390), iPad mini
 - The language button switches inside the page without a reload and updates the address bar, so a refresh stays in that language.
 - Text is not translated automatically; both versions are written in each page's `dict()`.
 
+## How caching works
+Set per page in `routeRules` in `nuxt.config.js`; the most specific rule wins.
+
+| Pages (EN + AR) | Rule | Behaviour |
+|---|---|---|
+| Home, treatments, doctors, about and other content pages | `swr: 60` | Visitors get a cached copy instantly; the server refreshes it in the background at most once a minute. Changes saved in Filament appear on the site **within about 1 minute**, with no rebuild or upload. |
+| Booking, login, sign-up | `cache: false` | Rendered fresh on every visit. Free time slots are always loaded live, so a booking never sees an old slot list. |
+| Privacy policy, terms | `prerender: true` | Built once by `npm run build`; changes need a new build and upload. |
+
+- `npm run dev` ignores caching, so local changes always show immediately.
+- To change the refresh time, edit the number after `swr` (seconds). Lower means fresher pages but more server work; 60 is light even on shared hosting.
+- Later option: **instant refresh**. When staff save in Filament, Laravel calls a secured Nuxt endpoint that clears the cached copy of the affected pages, so changes appear in seconds.
+
 ## Pages (24 page files → 48 URLs in EN + AR)
 Home · Our Treatments · Advanced Implantology · Aesthetic Dentistry · Medical Aesthetics · 9 treatment pages · Our Doctors · Doctors (`/doctors`, not linked from the navigation) · Doctor profile (`/doctors/profile`, hidden; links removed) · About · Contact · Booking · Login · Sign up · Privacy Policy · Terms & Conditions.
 
 ## Status
 - Frontend: complete. Accessibility checked (axe 0 issues on live pages; Lighthouse 100 accessibility & best practices, Home slightly lower because of the founder-quote fade effect kept by design).
-- Converted to server-side rendering and ready for cPanel's Node.js hosting. English and Arabic pages merged into one file per page.
+- Converted to server-side rendering and ready for cPanel's Node.js hosting. English and Arabic pages merged into one file per page. Page caching set up (content refreshes within ~1 minute; booking never cached).
 - Dependencies: `npm audit` reports 0 vulnerabilities. Two patched sub-dependencies are pinned through `overrides` in `package.json` (`tar`, `minimatch`); remove them once Nuxt ships the fixes.
 - Booking, login, sign-up and forms are **front-end only**: they don't send anything yet. Login accepts only built-in demo accounts. Next step is the Laravel API + Filament (see TRD) and wiring the forms and booking to it.
 - Placeholder content still to replace: see `CONTENT-TRACKER.md` (phone, WhatsApp, email, hours, DHA numbers, doctor names/bios, reviews, legal placeholders, Arabic legal text).
