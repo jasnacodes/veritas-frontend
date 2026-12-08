@@ -5,6 +5,18 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   devtools: { enabled: false },
   ssr: true,
+  modules: ['@nuxtjs/i18n'],
+  // One page file serves both languages: /about (English) and /ar/about (Arabic).
+  // The page text itself stays in each page's dict(); i18n handles the routes.
+  i18n: {
+    locales: [
+      { code: 'en', language: 'en', dir: 'ltr', name: 'English' },
+      { code: 'ar', language: 'ar', dir: 'rtl', name: 'العربية' }
+    ],
+    defaultLocale: 'en',
+    strategy: 'prefix_except_default',
+    detectBrowserLanguage: false
+  },
   app: {
     head: {
       charset: 'utf-8',
@@ -15,7 +27,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: false,
-      routes: [...routes, ...routes.map((r) => (r === '/' ? '/ar/' : '/ar' + r))]
+      routes: [...routes, ...routes.map((r) => (r === '/' ? '/ar' : '/ar' + r))]
     }
   }
 })
