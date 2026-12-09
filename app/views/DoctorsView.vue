@@ -112,7 +112,7 @@
         <label class="cdr__field"><span class="cdr__label">{{hd.bk.name}}</span><input name="name" type="text" autocomplete="name" :placeholder="hd.bk.namePh"></label>
         <label class="cdr__field"><span class="cdr__label">{{hd.bk.email}}</span><input name="email" type="email" autocomplete="email" dir="ltr" placeholder="you@example.com"></label>
         <label class="cdr__field"><span class="cdr__label">{{hd.bk.phone}}</span><input name="mobile" type="tel" autocomplete="tel" dir="ltr" placeholder="+971 5X XXX XXXX"></label>
-        <label class="cdr__field"><span class="cdr__label">{{hd.bk.treat}}</span><select name="treatment"><option value="">{{hd.bk.treatPh}}</option><option>{{hd.bk.o1}}</option><option>{{hd.bk.o2}}</option><option>{{hd.bk.o3}}</option><option>{{hd.bk.o0}}</option></select></label>
+        <label class="cdr__field"><span class="cdr__label">{{hd.bk.treat}}</span><select name="treatment"><option value="">{{hd.bk.treatPh}}</option><template v-for="(o, $index) in treatOpts"><option>{{o}}</option></template><option>{{treatNotSure}}</option></select></label>
         <label class="cdr__check"><input name="consent" type="checkbox"><span>{{hd.bk.consent}}</span></label>
         <template v-if="hd.bkErr"><p class="cdr__err" role="alert">{{hd.bk.err}}</p></template>
         <button type="submit" class="cdr__submit">{{hd.bk.submit}}<span aria-hidden="true">→</span></button>

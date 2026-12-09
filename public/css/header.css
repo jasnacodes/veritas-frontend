@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Shared header tweaks on every page.
+   Loaded after each page's own stylesheet (see composables/useDcPage.js).
+   The :not(#_a)... tail beats the page stylesheets, which force header styles
+   with up to five fake IDs. Do not remove it.
+   ========================================================================== */
+
+/* Treatment dropdown ("Our treatment"): white panel, no border lines */
+.site .hdr-mega:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){background:#FFFFFF !important;border:0 !important}
+
+/* Treatment links in the dropdown: no underline; teal on hover so they still react */
+.site .hdr-mega a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){text-decoration:none !important}
+.site .hdr-mega a:not([class]):is(:hover,:focus-visible):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){color:#627676 !important}
+
+/* Main headings in the dropdown (Advanced Implantology, Aesthetic Dentistry, Medical Aesthetics):
+   ochre, the same as the active "Our treatment" menu item; teal on hover like the links below */
+.site .hdr-mega .hdr-mega__title:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){color:#8A6410 !important}
+.site .hdr-mega .hdr-mega__title:is(:hover,:focus-visible):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){color:#627676 !important}

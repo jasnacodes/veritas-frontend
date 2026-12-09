@@ -124,7 +124,7 @@
         <label class="cdr__field"><span class="cdr__label">{{hd.bk.name}}</span><input name="name" type="text" autocomplete="name" :placeholder="hd.bk.namePh"></label>
         <label class="cdr__field"><span class="cdr__label">{{hd.bk.email}}</span><input name="email" type="email" autocomplete="email" dir="ltr" placeholder="you@example.com"></label>
         <label class="cdr__field"><span class="cdr__label">{{hd.bk.phone}}</span><input name="mobile" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" dir="ltr" placeholder="+971 5X XXX XXXX"></label>
-        <label class="cdr__field"><span class="cdr__label">{{hd.bk.treat}}</span><select name="treatment"><option value="">{{hd.bk.treatPh}}</option><option>{{hd.bk.o1}}</option><option>{{hd.bk.o2}}</option><option>{{hd.bk.o3}}</option><option>{{hd.bk.o0}}</option></select></label>
+        <label class="cdr__field"><span class="cdr__label">{{hd.bk.treat}}</span><select name="treatment"><option value="">{{hd.bk.treatPh}}</option><template v-for="(o, $index) in treatOpts"><option>{{o}}</option></template><option>{{treatNotSure}}</option></select></label>
         <label class="cdr__check"><input name="consent" type="checkbox"><span>{{hd.bk.consent}}</span></label>
         <template v-if="hd.bkErr"><p class="cdr__err" role="alert">{{hd.bk.err}}</p></template>
         <button type="submit" class="cdr__submit">{{hd.bk.submit}}<span aria-hidden="true">→</span></button>
@@ -187,7 +187,7 @@
               <label class="hbook__field"><span>{{t.heroBook.name}}</span><input name="name" type="text" autocomplete="name" :placeholder="t.heroBook.namePh"></label>
               <label class="hbook__field"><span>{{t.heroBook.email}}</span><input name="email" type="email" autocomplete="email" dir="ltr" :placeholder="t.heroBook.emailPh"></label>
               <label class="hbook__field"><span>{{t.heroBook.phone}}</span><input name="phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" dir="ltr" :placeholder="t.heroBook.phonePh"></label>
-              <label class="hbook__field"><span>{{t.heroBook.treat}}</span><select name="treatment"><option value="">{{t.heroBook.treatPh}}</option><option>{{t.heroBook.o1}}</option><option>{{t.heroBook.o2}}</option><option>{{t.heroBook.o3}}</option><option>{{t.heroBook.o4}}</option></select></label>
+              <label class="hbook__field"><span>{{t.heroBook.treat}}</span><select name="treatment"><option value="">{{t.heroBook.treatPh}}</option><template v-for="(o, $index) in treatOpts"><option>{{o}}</option></template><option>{{treatNotSure}}</option></select></label>
               <button type="submit" class="hbook__submit">{{t.heroBook.submit}}</button>
               <label class="hbook__check"><input type="checkbox" name="consent"><span>{{t.contact.consentShort}}</span></label>
             </form>
@@ -506,7 +506,7 @@
               <div class="field"><label for="cb-name">{{t.contact.fullName}}</label><input id="cb-name" name="name" type="text" autocomplete="name" :placeholder="t.contact.namePlaceholder" :aria-invalid="cbE.nameInv"><template v-if="cbE.name"><p class="field__error" role="alert">{{t.contact.errors.name}}</p></template></div>
               <div class="field"><label for="cb-email">{{t.contact.emailLabel}}</label><input id="cb-email" name="email" type="email" autocomplete="email" dir="ltr" placeholder="you@example.com" :aria-invalid="cbE.emailInv"><template v-if="cbE.email"><p class="field__error" role="alert">{{t.contact.errors.email}}</p></template></div>
               <div class="field"><label for="cb-mobile">{{t.contact.phoneLabel}}</label><input id="cb-mobile" name="mobile" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" dir="ltr" placeholder="+971 50 123 4567" :aria-invalid="cbE.mobileInv"><template v-if="cbE.mobile"><p class="field__error" role="alert">{{t.contact.errors.mobile}}</p></template></div>
-              <div class="field"><label for="cb-treat">{{t.contact.treat}}</label><select id="cb-treat" name="treatment"><option value="">{{t.contact.treatPh}}</option><option>{{t.heroBook.o1}}</option><option>{{t.heroBook.o2}}</option><option>{{t.heroBook.o3}}</option><option>{{t.heroBook.o4}}</option></select></div>
+              <div class="field"><label for="cb-treat">{{t.contact.treat}}</label><select id="cb-treat" name="treatment"><option value="">{{t.contact.treatPh}}</option><template v-for="(o, $index) in treatOpts"><option>{{o}}</option></template><option>{{treatNotSure}}</option></select></div>
               <label class="check"><input type="checkbox" name="consent"><span>{{t.contact.consentShort}}</span></label>
               <template v-if="cbE.consent"><p class="field__error" role="alert">{{t.contact.errors.consent}}</p></template>
               <button type="submit" class="btn btn--slate callback__submit">{{t.contact.submit}} <span class="arrow" aria-hidden="true">→</span></button>

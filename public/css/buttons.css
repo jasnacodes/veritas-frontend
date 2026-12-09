@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Shared CTA buttons (Book a consultation, Book a visit, …) on every page.
+   Loaded after each page's own stylesheet (see composables/useDcPage.js).
+
+   Size     desktop 240 × 46 · tablet 150 × 42 · mobile 250 × 40
+            (change the three pairs of --cta-w / --cta-h below to resize every button)
+   Text     Lato, weight 400, 15px, capitals
+   Arabic   Lato has no Arabic letters, so the browser falls back to Tajawal;
+            capitals and letter-spacing do not apply to Arabic.
+
+   Buttons covered (the :is(...) list repeated in each rule below):
+     .btn (all variants), .hdr-cta, .ft2__btn, .odh__cta, .am__btn, .hbook__submit,
+     .hbook__again, .acx__btn, .hdr-mega__all ("View all treatments" in the header
+     treatment dropdown) and the bordered .tlink buttons in the page heroes.
+
+   Left out on purpose
+     - doctor-card "Book now" (keeps its own look; only moved to the right, see bottom)
+     - contact buttons (.lt__btn): they show a phone number / e-mail address
+     - plain text links with an arrow (.tlink), booking-widget controls (time slots,
+       calendar arrows, menu chevrons)
+     - header "Book a visit" on mobile keeps its compact size so the logo and the menu
+       button still fit beside it (it still gets the new font)
+
+   Why the long :not(#_a)... tail: the page stylesheets already force button styles with
+   up to five fake IDs. Six here make these rules win. Do not remove it.
+   ========================================================================== */
+
+.site{--cta-w:240px;--cta-h:46px;--cta-pad:12px}
+@media (min-width:701px) and (max-width:1100px){.site{--cta-w:150px;--cta-h:42px;--cta-pad:8px}}
+@media (max-width:700px){.site{--cta-w:250px;--cta-h:40px}}
+
+/* Font: every size */
+.site :is(.btn:not(.doc__btn),.hdr-cta,.ft2__btn,.odh__cta,.am__btn,.hbook__submit,.hbook__again,.acx__btn,.hdr-mega__all,.ov-hero__btns .tlink):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){font-family:'Lato','Tajawal',system-ui,sans-serif !important;font-weight:400 !important;text-transform:uppercase !important;letter-spacing:.04em !important}
+.site[lang='ar'] :is(.btn:not(.doc__btn),.hdr-cta,.ft2__btn,.odh__cta,.am__btn,.hbook__submit,.hbook__again,.acx__btn,.hdr-mega__all,.ov-hero__btns .tlink):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){letter-spacing:0 !important}
+
+/* Size: desktop and tablet (header button included) */
+@media (min-width:701px){
+.site :is(.btn:not(.doc__btn),.hdr-cta,.ft2__btn,.odh__cta,.am__btn,.hbook__submit,.hbook__again,.acx__btn,.hdr-mega__all,.ov-hero__btns .tlink):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){box-sizing:border-box;width:var(--cta-w) !important;max-width:100%;height:var(--cta-h) !important;min-height:var(--cta-h) !important;padding:0 var(--cta-pad) !important;gap:10px;justify-content:center;text-align:center;font-size:15px !important;line-height:1.15 !important;white-space:normal !important}
+}
+
+/* Tablet: 150px is too narrow for the arrow next to a long label, so the arrow is hidden */
+@media (min-width:701px) and (max-width:1100px){
+.site :is(.btn:not(.doc__btn),.hdr-cta,.ft2__btn,.odh__cta,.am__btn,.hbook__submit,.hbook__again,.acx__btn,.hdr-mega__all,.ov-hero__btns .tlink) :is(.arrow,[aria-hidden="true"]):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){display:none !important}
+}
+
+/* Size: mobile (header button excluded, see note at the top) */
+@media (max-width:700px){
+.site :is(.btn:not(.doc__btn),.hdr-cta,.ft2__btn,.odh__cta,.am__btn,.hbook__submit,.hbook__again,.acx__btn,.hdr-mega__all,.ov-hero__btns .tlink):not(.hdr-cta):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){box-sizing:border-box;width:var(--cta-w) !important;max-width:100%;height:var(--cta-h) !important;min-height:var(--cta-h) !important;padding:0 var(--cta-pad) !important;gap:10px;justify-content:center;text-align:center;font-size:15px !important;line-height:1.15 !important;white-space:normal !important}
+}
+
+/* Doctor-card "Book now": not part of the shared size; sits on the right side of the card.
+   Right-aligned in English; mirrors to the left in Arabic (RTL). */
+.site .od-card__acts{align-self:stretch;justify-content:flex-end}
+.site .doc__btn{width:auto;align-self:flex-end;justify-content:center;gap:10px}
+
+/* "View all treatments" in the header treatment dropdown: same colours and hover as the
+   header "Book a consultation" button (size and font come from the shared rules above). */
+.site .hdr-mega__all:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){background:#627676 !important;color:#FEFEFD !important;border:0 !important;border-radius:10px !important;box-shadow:none !important;text-decoration:none !important;transition:background-color .3s,color .3s,box-shadow .3s}
+.site .hdr-mega__all:is(:hover,:focus-visible,:active):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){background:#FEFEFD !important;color:#566A6A !important;box-shadow:inset 0 0 0 1px #627676 !important}
+.site .hdr-mega__all *:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){color:inherit !important}

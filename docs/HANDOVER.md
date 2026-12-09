@@ -36,6 +36,7 @@ Full cPanel setup (first-time app creation, Node version, startup file, troubles
 | Text (EN + AR) | `app/logic/<page>.js`. Search the sentence with Ctrl/Cmd+Shift+F; English and Arabic sit side by side in `dict()` |
 | Layout / sections | `app/views/<Page>View.vue` |
 | Styles | `public/css/<page>.css` (overrides are at the end of each file) |
+| Button size and font (Book a consultation, Book a visit…) | `public/css/buttons.css`, loaded on every page after the page CSS. Desktop 240×46, tablet 150×42, mobile 250×40; Lato 400, 15px, capitals. Change the `--cta-w` / `--cta-h` values at the top to resize all buttons. The doctor-card "Book now" buttons are not part of it. |
 | Images | `public/assets/images/` (keep the same file name to swap) |
 | Pages / routes | `app/pages/`: **one file per page serves both languages** (`/about` and `/ar/about`). A new page needs only one file. |
 | Languages | `i18n` block in `nuxt.config.js` (English without prefix, Arabic under `/ar`) |

@@ -3,6 +3,12 @@ import { useHead } from '#imports'
 
 const isRtl = (l) => l === 'ar'
 
+// The 9 treatments, named as in the header menu. Later these come from the Laravel API.
+const TREATMENTS = {
+  en: ['Dental Implants', 'Full Mouth Dental Implants', 'Same-Day Dental Implants', 'Porcelain Veneers', 'Teeth Whitening', 'Clear Aligners', 'Botox', 'Dermal Fillers', 'Skin Boosters'],
+  ar: ['زراعة الأسنان', 'زراعة الأسنان للفم بالكامل', 'زراعة الأسنان في نفس اليوم', 'قشور البورسلين', 'تبييض الأسنان', 'التقويم الشفاف', 'البوتوكس', 'الفيلر', 'معززات البشرة']
+}
+
 // Path of the same page in the other language: /doctors <-> /ar/doctors
 function swapLocalePath(path, to) {
   const bare = path.replace(/^\/ar(?=\/|$)/, '') || '/'
@@ -38,6 +44,12 @@ export function useDcPage(Logic, page) {
 
   const currentLang = () => (comp.state && comp.state.lang) || page.locale
 
+  // Options for every "Choose a treatment" dropdown (header booking panel, home and
+  // call-back forms, treatment pages), in the visitor's current language.
+  // The forms add their own "Not sure yet" option after these.
+  Object.defineProperty(scope, 'treatOpts', { enumerable: true, get: () => { void tick.value; return TREATMENTS[currentLang()] || TREATMENTS.en } })
+  Object.defineProperty(scope, 'treatNotSure', { enumerable: true, get: () => { void tick.value; return currentLang() === 'ar' ? 'لست متأكدًا بعد' : 'Not sure yet' } })
+
   // Head: title, description, fonts, page stylesheet, <html lang/dir>
   const loc = page.locale
   let meta = null
@@ -55,6 +67,10 @@ export function useDcPage(Logic, page) {
     link: [
       ...page.links,
       { rel: 'stylesheet', href: page.css },
+      // Shared button style; must come after the page stylesheet so it wins
+      { rel: 'stylesheet', href: '/css/buttons.css' },
+      // Shared header tweaks (treatment dropdown)
+      { rel: 'stylesheet', href: '/css/header.css' },
       { rel: 'alternate', hreflang: 'en', href: swapLocalePath(page.route, 'en') },
       { rel: 'alternate', hreflang: 'ar', href: swapLocalePath(page.route, 'ar') }
     ]

@@ -2478,3 +2478,8 @@ html body .site .header .hdr-nav ul:not(#_a):not(#_b):not(#_c):not(#_d),html bod
 html body .site .header .hdr-cta:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){padding:0 10px !important}
 html body .site .header .header__inner:not(#_a):not(#_b){gap:6px !important}
 }
+
+/* Home: "Request a call back" button below the hero. At rest it looks like the header
+   "Book a consultation" button (size and font come from buttons.css), hover included. */
+.site .hbook .hbook__submit:not(#_a){background:#627676 !important;color:#FEFEFD !important;border:0 !important;border-radius:10px !important;box-shadow:none !important;transition:background-color .3s,color .3s,box-shadow .3s !important}
+.site .hbook .hbook__submit:is(:hover,:focus-visible,:active):not(#_a){background:#FEFEFD !important;color:#566A6A !important;box-shadow:inset 0 0 0 1px #627676 !important}
