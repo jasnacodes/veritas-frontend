@@ -58,3 +58,8 @@
 .site .hdr-mega__all:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){background:#627676 !important;color:#FEFEFD !important;border:0 !important;border-radius:10px !important;box-shadow:none !important;text-decoration:none !important;transition:background-color .3s,color .3s,box-shadow .3s}
 .site .hdr-mega__all:is(:hover,:focus-visible,:active):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){background:#FEFEFD !important;color:#566A6A !important;box-shadow:inset 0 0 0 1px #627676 !important}
 .site .hdr-mega__all *:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){color:inherit !important}
+
+/* Inner-page heroes on mobile: no grey box around the Book a visit button */
+@media (max-width:700px){
+  .site .od-stat.od-stat--cta:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){background:transparent !important;border:0 !important;padding:0 !important;box-shadow:none !important}
+}
