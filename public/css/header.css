@@ -81,3 +81,10 @@
 @media (min-width:761px) and (max-width:820px){
   .site .header .hdr-top__acc:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){font-size:12px !important}
 }
+
+/* Footer: no underlines on any link (desktop, tablet, mobile) */
+.site footer a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f),
+.site footer a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) *,
+.site footer a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):hover,
+.site footer a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):focus{text-decoration:none !important;border-bottom:0 !important;background-image:none !important}
+.site .footer__langs button:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){text-decoration:none !important;border-bottom:0 !important;box-shadow:none !important;background-image:none !important}
