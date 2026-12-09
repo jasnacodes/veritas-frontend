@@ -2490,7 +2490,7 @@ html body .site .header .header__inner:not(#_a):not(#_b){gap:6px !important}
    701-900px: the flip cards (photo on the back) become square. */
 @media (min-width:901px){
   .site #approach .am__sticky:not(#_a):not(#_b):not(#_c){container-type:size}
-  .site #approach .am__media:not(#_a):not(#_b):not(#_c){width:min(100%,100cqh) !important;height:auto !important;min-height:0 !important;aspect-ratio:1/1 !important;align-self:center !important;justify-self:end !important}
+  .site #approach .am__media:not(#_a):not(#_b):not(#_c){width:100% !important;height:min(100cqh,55cqw) !important;min-height:0 !important;aspect-ratio:auto !important;align-self:center !important;justify-self:end !important}
 }
 @media (min-width:701px) and (max-width:900px){
   .site #approach .steps .step:nth-child(n):not(#_a):not(#_b):not(#_c){height:auto !important;aspect-ratio:1/1 !important}
@@ -2508,3 +2508,7 @@ html body .site .header .header__inner:not(#_a):not(#_b){gap:6px !important}
 @media (min-width:701px) and (max-width:1100px){
   .site .about .about__portrait:not(#_a):not(#_b){min-height:400px}
 }
+
+/* Our approach photo: square corners */
+.site #approach .am__media:not(#_a):not(#_b):not(#_c),
+.site #approach .am__media:not(#_a):not(#_b):not(#_c) *{border-radius:0 !important}
