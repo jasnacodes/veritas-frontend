@@ -2499,3 +2499,12 @@ html body .site .header .header__inner:not(#_a):not(#_b){gap:6px !important}
 /* Home hero subheading: keep the line break written in the text (two lines) */
 .site .hero .hero__lede:not(#_a):not(#_b):not(#_c){white-space:pre-line !important}
 
+
+/* Founder's note: doctor photo a little bigger on desktop and tablet */
+@media (min-width:701px){
+  .site .about .about__grid:not(#_a):not(#_b){grid-template-columns:minmax(0,6fr) minmax(0,7fr)}
+  .site .about .about__portrait:not(#_a):not(#_b){min-height:440px}
+}
+@media (min-width:701px) and (max-width:1100px){
+  .site .about .about__portrait:not(#_a):not(#_b){min-height:400px}
+}
