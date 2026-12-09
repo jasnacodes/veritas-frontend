@@ -2483,3 +2483,19 @@ html body .site .header .header__inner:not(#_a):not(#_b){gap:6px !important}
    "Book a consultation" button (size and font come from buttons.css), hover included. */
 .site .hbook .hbook__submit:not(#_a){background:#627676 !important;color:#FEFEFD !important;border:0 !important;border-radius:10px !important;box-shadow:none !important;transition:background-color .3s,color .3s,box-shadow .3s !important}
 .site .hbook .hbook__submit:is(:hover,:focus-visible,:active):not(#_a){background:#FEFEFD !important;color:#566A6A !important;box-shadow:inset 0 0 0 1px #627676 !important}
+
+/* Home "Our approach": square photo on desktop and tablet (mobile unchanged).
+   901px and wider: the photo beside the text is as large as fits the pinned panel,
+   min(column width, panel height), so it never runs off screen while pinned.
+   701-900px: the flip cards (photo on the back) become square. */
+@media (min-width:901px){
+  .site #approach .am__sticky:not(#_a):not(#_b):not(#_c){container-type:size}
+  .site #approach .am__media:not(#_a):not(#_b):not(#_c){width:min(100%,100cqh) !important;height:auto !important;min-height:0 !important;aspect-ratio:1/1 !important;align-self:center !important;justify-self:end !important}
+}
+@media (min-width:701px) and (max-width:900px){
+  .site #approach .steps .step:nth-child(n):not(#_a):not(#_b):not(#_c){height:auto !important;aspect-ratio:1/1 !important}
+}
+
+/* Home hero subheading: keep the line break written in the text (two lines) */
+.site .hero .hero__lede:not(#_a):not(#_b):not(#_c){white-space:pre-line !important}
+

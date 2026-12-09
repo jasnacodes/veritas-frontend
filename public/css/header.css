@@ -16,3 +16,68 @@
    ochre, the same as the active "Our treatment" menu item; teal on hover like the links below */
 .site .hdr-mega .hdr-mega__title:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){color:#8A6410 !important}
 .site .hdr-mega .hdr-mega__title:is(:hover,:focus-visible):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){color:#627676 !important}
+
+/* Main menu links (Home, Our treatment, Our doctors, About us, Contact): same font, size,
+   weight, colour and spacing as "We are accepting new patients" above them, at every width.
+   Desktop already matched; on tablet the spacing was tighter and Arabic used the English font.
+   The active page keeps its ochre colour. */
+.site .header .hdr-nav__link:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){font-family:'Aboreto',serif !important;font-weight:400 !important;letter-spacing:.06em !important;text-transform:uppercase !important}
+.site[lang='ar'] .header .hdr-nav__link:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){font-family:'Tajawal',sans-serif !important;letter-spacing:normal !important;text-transform:none !important}
+
+/* ==========================================================================
+   Header layout, desktop and tablet (761px and wider). Mobile is unchanged.
+     20px  space above
+     30px  top row: "We are accepting new patients", language, phone, e-mail
+     20px  space
+      2px  line, dark green at 30% opacity, from beside the logo to the right edge
+     20px  space
+     46px  menu row: links 13px top/bottom and 10px left/right padding
+     16px  space below, so "Book a consultation" is not tight against the hero
+      1px  existing bottom border  ->  155px in total
+   Fonts, colours and the "Book a consultation" button are unchanged.
+   ========================================================================== */
+@media (min-width:761px){
+  .site .header .hdr-top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){height:auto !important;min-height:0 !important;padding:20px 0 0 !important;margin:0 !important}
+  .site .header .hdr-top__inner:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){height:auto !important;min-height:0 !important;padding-top:0 !important;padding-bottom:22px !important}
+  .site .header .hdr-top__brand:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){height:30px !important;min-height:0 !important;margin:0 !important;padding:0 !important;align-items:center !important}
+  .site .header .hdr-top__circ:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){width:30px !important;height:30px !important;min-width:0 !important;min-height:0 !important}
+  .site .header .hdr-top__inner:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f)::after{height:2px !important;top:auto !important;bottom:0 !important;background:rgba(72,89,86,.3) !important}
+  .site .header .header__inner:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){box-sizing:border-box !important;height:82px !important;min-height:0 !important;max-height:82px !important;padding-top:20px !important;padding-bottom:16px !important;align-items:center !important}
+  .site .header .hdr-nav:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f),.site .header .hdr-nav__list:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){height:46px !important;min-height:0 !important;margin-top:0 !important;margin-bottom:0 !important;align-items:center !important}
+  .site .header .hdr-nav__list:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){gap:18px !important}
+  .site .header .hdr-nav__list > li:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){height:46px !important;display:flex !important;align-items:center !important}
+  .site .header .hdr-nav__link:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){box-sizing:border-box !important;height:46px !important;padding:13px 10px !important;line-height:20px !important;display:inline-flex !important;align-items:center !important}
+
+  /* Things pinned just under the header follow its new height */
+  .site .ixnav:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){top:155px !important}
+}
+@media (min-width:901px){
+  .site #approach .am__sticky:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){top:155px !important;height:calc(100vh - 155px) !important;height:calc(100svh - 155px) !important}
+}
+
+/* Tablet: same structure, 13px text and tighter spacing so the menu fits */
+@media (min-width:761px) and (max-width:1100px){
+  .site .header .hdr-nav__list:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){gap:2px !important}
+  .site .header .hdr-nav__link:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){padding:13px 6px !important;font-size:13px !important}
+}
+/* iPad mini (768px): links drop to 12px */
+@media (min-width:761px) and (max-width:820px){
+  .site .header .hdr-nav__list:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){gap:0 !important}
+  .site .header .hdr-nav__link:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){font-size:12px !important;padding:13px 3px !important}
+}
+
+/* Logo badge: starts level with the top row (20px from the top) and hangs below the header
+   as before, so the line runs beside it. */
+@media (min-width:761px){
+  .site .header .header__logo:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){margin-top:-72px !important}
+}
+
+/* Menu links: remove the thin 0.35px outline drawn around each letter, which made them look
+   bolder than "We are accepting new patients". They now match that text exactly. */
+.site .header .hdr-nav__link:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){-webkit-text-stroke:0 !important}
+
+/* iPad mini (768px): the menu links are 12px so the menu fits on one line; the
+   "We are accepting new patients" text uses the same size so the two still match. */
+@media (min-width:761px) and (max-width:820px){
+  .site .header .hdr-top__acc:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){font-size:12px !important}
+}
