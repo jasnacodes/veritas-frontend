@@ -1564,3 +1564,9 @@ html body .site .header .hdr-nav ul:not(#_a):not(#_b):not(#_c):not(#_d),html bod
 html body .site .header .hdr-cta:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){padding:0 10px !important}
 html body .site .header .header__inner:not(#_a):not(#_b){gap:6px !important}
 }
+
+/* Treatment cards: no underline on the 9 sub-treatment links or their arrows */
+.site .ot-dcard__links a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f),
+.site .ot-dcard__links a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) *,
+.site .ot-dcard__links a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):hover,
+.site .ot-dcard__links a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):focus{text-decoration:none !important;border-bottom:0 !important;background-image:none !important}
