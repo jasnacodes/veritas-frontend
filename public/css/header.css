@@ -88,3 +88,13 @@
 .site footer a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):hover,
 .site footer a:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):focus{text-decoration:none !important;border-bottom:0 !important;background-image:none !important}
 .site .footer__langs button:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){text-decoration:none !important;border-bottom:0 !important;box-shadow:none !important;background-image:none !important}
+
+/* Treatment dropdown: clear of the logo's hanging circle, in English and Arabic (desktop and tablet).
+   --mega-start / --mega-end are set from the logo and the Book a consultation button (useDcPage.js). */
+@media (min-width:761px){
+  :root[dir=ltr] .site .hdr-mega:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){left:var(--mega-start,16px) !important;right:var(--mega-end,16px) !important;width:auto !important}
+  :root[dir=rtl] .site .hdr-mega:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){right:var(--mega-start,16px) !important;left:var(--mega-end,16px) !important;width:auto !important}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .site .hdr-mega .hdr-mega__inner:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){padding-left:28px !important;padding-right:28px !important;gap:16px !important}
+}

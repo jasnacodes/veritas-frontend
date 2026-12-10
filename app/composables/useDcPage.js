@@ -110,13 +110,51 @@ export function useDcPage(Logic, page) {
     a.setAttribute('href', target + (hash !== undefined ? '#' + hash : ''))
   }
 
+  // Vue re-renders hrefs from the template (always the English path), so after every render
+  // put the visitor's language back on every internal page link.
+  const localizeLinks = () => {
+    const lang = currentLang()
+    document.querySelectorAll('a[href^="/"]').forEach((a) => {
+      const href = a.getAttribute('href') || ''
+      if (href.startsWith('//') || href.startsWith('/assets')) return
+      const [p, hash] = href.split('#')
+      const next = swapLocalePath(p || '/', lang) + (hash !== undefined ? '#' + hash : '')
+      if (next !== href) a.setAttribute('href', next)
+    })
+  }
+
+  // The treatment dropdown must start past the logo's hanging circle (on the logo side) and end
+  // at the Book a consultation button (far side). Works for both directions.
+  const placeMega = () => {
+    const root = document.documentElement
+    const lg = document.querySelector('.header__logo')
+    const cta = document.querySelector('.hdr-cta')
+    if (!lg || !cta || window.innerWidth < 761) {
+      root.style.removeProperty('--mega-start')
+      root.style.removeProperty('--mega-end')
+      return
+    }
+    const vw = root.clientWidth
+    const rtl = root.dir === 'rtl'
+    const l = lg.getBoundingClientRect()
+    const c = cta.getBoundingClientRect()
+    root.style.setProperty('--mega-start', Math.round((rtl ? vw - l.left : l.right) + 16) + 'px')
+    root.style.setProperty('--mega-end', Math.round(rtl ? c.left : vw - c.right) + 'px')
+  }
+
   onMounted(() => {
-    document.addEventListener('click', onLinkClick, true)
+    for (const ev of ['click', 'auxclick', 'contextmenu']) document.addEventListener(ev, onLinkClick, true)
     if (comp.componentDidMount) comp.componentDidMount()
+    localizeLinks()
+    requestAnimationFrame(localizeLinks)
+    placeMega()
+    requestAnimationFrame(placeMega)
+    window.addEventListener('resize', placeMega)
   })
-  onUpdated(() => { if (comp.componentDidUpdate) comp.componentDidUpdate() })
+  onUpdated(() => { if (comp.componentDidUpdate) comp.componentDidUpdate(); localizeLinks(); placeMega() })
   onBeforeUnmount(() => {
-    document.removeEventListener('click', onLinkClick, true)
+    for (const ev of ['click', 'auxclick', 'contextmenu']) document.removeEventListener(ev, onLinkClick, true)
+    window.removeEventListener('resize', placeMega)
     if (comp.componentWillUnmount) comp.componentWillUnmount()
   })
 
