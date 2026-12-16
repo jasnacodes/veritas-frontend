@@ -4312,3 +4312,7 @@ body.ai-page main:not(.di-page) { gap: 72px; }
    Small label 10px above the title, 36px from the title (or its intro line) to the content below. */
 .ai-page #suitability .ai-suit-grid { padding-top: 0; }
 .ai-page #suitability .ai-push-copy .ai-h2 { margin-bottom: 36px; }
+
+/* Precautions on every treatment page: heading spacing follows the home page, like Suitability
+   (10px label to title, 14px title to intro, 36px from the heading block to the picture) */
+.ai-page #precautions .ai-suit-grid { padding-top: 0; }
