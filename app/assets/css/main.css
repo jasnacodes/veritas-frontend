@@ -4241,3 +4241,13 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
   .founders-portrait-wrap:hover img, .doctor-carousel-card:hover img, .dior-booking-doc-media:hover img,
   .subpanel-feature:hover .subpanel-feature-img img, #specialists .editorial-card:hover img, .doctor-card:hover .doctor-card-media img { transform: none; }
 }
+
+/* Advanced Implantology: sizes follow the home page */
+.ai-page #options .ai-duo .ai-tall { aspect-ratio: 16 / 10; }                 /* 2 in a row: 684x428 / 348x218 / 342x214 */
+.ai-suit .ai-timeline { grid-template-columns: 1fr; gap: 14px; margin-top: 18px; padding-top: 20px; }
+.ai-suit .ai-timeline > div { text-align: left; }
+.ai-suit .sweeping-link { align-self: flex-start; margin-top: 8px; }
+.ai-suit-lists { display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 641px) and (max-width: 1032px) {
+  .ai-page .ai-products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 24px !important; }   /* 3 in a row becomes 2 across, like home */
+}

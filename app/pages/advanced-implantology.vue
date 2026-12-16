@@ -11,14 +11,18 @@
 
     <!-- Intro heading after the section links -->
     <!-- Overview: full-bleed 50/50 push -->
-    <section id="overview" class="ai-push ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/dental-room-1-curved-glass.jpg" alt="Implant treatment in Dental Room 1" /></div>
-      <div class="ai-push-copy">
+    <section id="overview" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Overview</p>
-        <h2 class="ai-h2">What is a dental implant?</h2>
-        <p class="ai-body">An implant is an artificial root that is placed in the jawbone. Most implants look like a type of screw and are made of titanium, a biocompatible material to which bone attaches easily.</p>
-        <p class="ai-body">Implants are fitted with a crown, a bridge, a partial or frame prosthesis, or an overdenture (snap on denture). This treatment is also known as implant surgery.</p>
-        <NuxtLink to="/doctors" class="sweeping-link dark">Book a Visit</NuxtLink>
+        <h2 class="section-heading-serif">What is a dental implant?</h2>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-media"><img src="/assets/interiors/dental-room-1-curved-glass.jpg" alt="Implant treatment in Dental Room 1" /></div>
+        <div class="ai-suit-lists">
+          <p class="ai-body">An implant is an artificial root that is placed in the jawbone. Most implants look like a type of screw and are made of titanium, a biocompatible material to which bone attaches easily.</p>
+          <p class="ai-body">Implants are fitted with a crown, a bridge, a partial or frame prosthesis, or an overdenture (snap on denture). This treatment is also known as implant surgery.</p>
+          <NuxtLink to="/doctors" class="sweeping-link dark">Book a Visit</NuxtLink>
+        </div>
       </div>
     </section>
 
@@ -75,17 +79,21 @@
       </div>
     </section>
 
-    <!-- Suitability: full-bleed 50/50 push, image on the right -->
-    <section id="suitability" class="ai-push ai-push-reverse ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/dental-room-2-consult.jpg" alt="Reviewing the X-ray with the patient" /></div>
-      <div class="ai-push-copy">
+    <!-- Suitability: heading on top, list and image below -->
+    <section id="suitability" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Suitability</p>
-        <h2 class="ai-h2">Who are implants suitable for?</h2>
-        <ul class="ai-list">
-          <li>In principle, an implant can be placed in any adult. However, sufficient jawbone is needed. Where there is not enough bone, new bone can usually be added with an additional treatment.</li>
-          <li>If you still have your own teeth, the surrounding gums must be healthy. If they are not, this is treated first.</li>
-          <li>To see whether implant surgery is right for you, your practitioner will examine your mouth and review your X-rays.</li>
-        </ul>
+        <h2 class="section-heading-serif">Who are implants suitable for?</h2>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-lists">
+          <ul class="ai-list">
+            <li>In principle, an implant can be placed in any adult. However, sufficient jawbone is needed. Where there is not enough bone, new bone can usually be added with an additional treatment.</li>
+            <li>If you still have your own teeth, the surrounding gums must be healthy. If they are not, this is treated first.</li>
+            <li>To see whether implant surgery is right for you, your practitioner will examine your mouth and review your X-rays.</li>
+          </ul>
+        </div>
+        <div class="ai-suit-media"><img src="/assets/interiors/dental-room-2-consult.jpg" alt="Reviewing the X-ray with the patient" /></div>
       </div>
     </section>
 
@@ -122,18 +130,22 @@
       </div>
     </section>
 
-    <!-- Aftercare: full-bleed 50/50 push -->
-    <section id="aftercare" class="ai-push ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Patient talking with the implant dentist about aftercare" /></div>
-      <div class="ai-push-copy">
+    <!-- Aftercare: heading on top, text and image below -->
+    <section id="aftercare" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Aftercare</p>
-        <h2 class="ai-h2">Caring for your implant</h2>
-        <p class="ai-body">Plaque and tartar on the implant and on the crown, bridge or prosthesis can inflame the gums around it. Left untreated, this can lead to bone loss and loss of the implant.</p>
-        <p class="ai-body">That is why clear instructions on cleaning your implants, mouth and prosthesis are part of the treatment. A dental hygienist usually checks your home care regularly and adjusts it where needed.</p>
-        <div class="ai-timeline">
+        <h2 class="section-heading-serif">Caring for your implant</h2>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Patient talking with the implant dentist about aftercare" /></div>
+        <div class="ai-suit-lists">
+          <p class="ai-body">Plaque and tartar on the implant and on the crown, bridge or prosthesis can inflame the gums around it. Left untreated, this can lead to bone loss and loss of the implant.</p>
+          <p class="ai-body">That is why clear instructions on cleaning your implants, mouth and prosthesis are part of the treatment. A dental hygienist usually checks your home care regularly and adjusts it where needed.</p>
+          <div class="ai-timeline">
           <div><p class="ai-time">First 2.5 months</p><p>No load on the implant while it integrates and heals.</p></div>
           <div><p class="ai-time">After 4 months</p><p>The implant is sufficiently integrated.</p></div>
           <div><p class="ai-time">First weeks</p><p>Gums may feel sensitive, but keep brushing gently. It passes after a few weeks.</p></div>
+        </div>
         </div>
       </div>
     </section>
