@@ -256,3 +256,13 @@ h1, h2, h3, h4, p, li, a, label {
 }
 .gd-main.is-done .gd-wrap { width: 100%; padding-top: 40px; padding-bottom: 40px; }
 .gd-main.is-done .gd-solo .vf-done { margin-top: 0; }
+
+/* Home, founder's note portrait on phones and touch screens: the picture stays
+   still. The slow zoom-and-drift animation shimmers and jumps on mobile. */
+@media (hover: none), (max-width: 640px) {
+  .founders-portrait-wrap img {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
