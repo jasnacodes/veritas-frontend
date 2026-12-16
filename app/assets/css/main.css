@@ -4208,3 +4208,13 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 @media (min-width: 641px) and (max-width: 1032px) {
   .ai-page .ai-wrap.di-care { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 24px !important; }
 }
+
+/* Image hover: a slow, slight zoom in and out while the mouse is on the picture.
+   Applies to the side images on treatment pages and to every editorial card (home, procedure, aftercare). */
+@keyframes img-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.ai-push-media:hover img,
+.ai-suit-media:hover img,
+.editorial-card:hover img { animation: img-breathe 3.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ai-push-media:hover img, .ai-suit-media:hover img, .editorial-card:hover img { animation: none; }
+}
