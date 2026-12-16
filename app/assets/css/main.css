@@ -3227,8 +3227,8 @@ html:has(body.ai-page) { scroll-padding-top: 140px; }
 /* ---- Implantology page: Dior big-image layout ---- */
 .ai-push { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; background: var(--bg-white); }
 .ai-push-media { position: relative; overflow: hidden; background: var(--bg-greige); min-height: 420px; }
-.ai-push-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-editorial); }
-.ai-push:hover .ai-push-media img { transform: scale(1.02); }
+.ai-push-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-editorial); }
+.ai-push-media:hover img { transform: scale(1.035); }
 .ai-push-copy { display: flex; flex-direction: column; justify-content: center; padding: 72px clamp(28px, 7vw, 120px); max-width: 720px; }
 .ai-push-reverse .ai-push-media { order: 2; }
 .ai-push-reverse .ai-push-copy { margin-left: auto; }
@@ -4193,8 +4193,8 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 .ai-suit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; max-width: 1480px; margin: 0 auto; padding: 0 24px; }
 .ai-suit-lists { padding: 0 clamp(0px, 4vw, 64px); }
 .ai-suit-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg-greige); }
-.ai-suit-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-editorial); }
-.ai-suit:hover .ai-suit-media img { transform: scale(1.02); }
+.ai-suit-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-editorial); }
+.ai-suit-media:hover img { transform: scale(1.035); }
 .ai-suit .ai-intro { margin-top: 0; margin-bottom: 0; }
 @media (max-width: 1032px) { .ai-suit { padding: 56px 0 64px; } .ai-suit-lists { padding: 0; } }
 @media (max-width: 640px) {
