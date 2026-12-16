@@ -1,5 +1,5 @@
 <!-- Top header.
-     variant="home": transparent over the hero, hides on scroll down and returns on scroll up.
+     variant="home": transparent over the hero, solid once scrolled. It never hides.
      variant="page": always solid, with Doctors and Book links. -->
 <template>
   <header id="site-header" class="site-header" :class="stateClass" role="banner">
@@ -51,36 +51,19 @@ const props = defineProps({
 
 const ui = useUi()
 const atTop = ref(true)
-const hidden = ref(false)
-const visible = ref(false)
-let lastY = 0
 
+// The header (with the menu button) never hides. On the home page it is transparent
+// over the hero and turns solid white once the page is scrolled.
 const stateClass = computed(() => {
   if (props.variant !== 'home') return 'sticky-visible'
-  return { 'at-top': atTop.value, 'header-hidden': hidden.value, 'sticky-visible': visible.value }
+  return atTop.value ? 'at-top' : 'sticky-visible'
 })
 
 function onScroll() {
-  const y = window.scrollY
-  if (y <= 20) {
-    atTop.value = true
-    hidden.value = false
-    visible.value = false
-  } else {
-    atTop.value = false
-    if (y > lastY && y > 120) {
-      hidden.value = true
-      visible.value = false
-    } else if (y < lastY) {
-      hidden.value = false
-      visible.value = true
-    }
-  }
-  lastY = y
+  atTop.value = window.scrollY <= 20
 }
 
 onMounted(() => {
-  lastY = window.scrollY
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
 })
