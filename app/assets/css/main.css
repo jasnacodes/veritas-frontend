@@ -3452,11 +3452,15 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
   .ai-page .di-steps-2-3 > li:nth-child(-n+2) .step-media { aspect-ratio: 16 / 10; }
 }
 
-/* Procedure (tablet): same structure as desktop — 2 wide pictures, then 3 below */
+/* Procedure (tablet): same sizes as the home page.
+   2 wide pictures (16:10, 348x218), then the 3 below at the home "3 in a row" size (3:3.85, 2 across, about 348x447) */
 @media (min-width: 641px) and (max-width: 1032px) {
-  .ai-page .ai-steps.di-steps-2-3 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 36px 14px !important; }
-  .ai-page .di-steps-2-3 > li { grid-column: span 2; }
-  .ai-page .di-steps-2-3 > li:nth-child(-n+2) { grid-column: span 3; }
+  .ai-page .ai-steps.di-steps-2-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 24px !important; }
+  .ai-page .di-steps-2-3 > li { grid-column: auto; }
+  .ai-page .di-steps-2-3 > li:nth-child(-n+2) .step-media { aspect-ratio: 16 / 10; }
+}
+/* Procedure (phone): one per row. The 2 wide pictures are 16:10 (342x214), the other 3 are 3:3.85 (342x439) */
+@media (max-width: 640px) {
   .ai-page .di-steps-2-3 > li:nth-child(-n+2) .step-media { aspect-ratio: 16 / 10; }
 }
 
@@ -4179,4 +4183,19 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 @media (max-width: 640px) {
   .ai-push-16x10 { grid-template-columns: 1fr; }
   .ai-push-16x10 .ai-push-copy { padding: 36px 0 56px; }
+}
+
+/* Suitability (Dental Implants): centred heading on top, lists and a 16:10 image below.
+   Same size and spacing as the home page 2-in-a-row cards: desktop 684x428, tablet 348x218, mobile 342x214. */
+.ai-suit { background: var(--bg-white); padding: 72px 0 80px; }
+.ai-suit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+.ai-suit-lists { padding: 0 clamp(0px, 4vw, 64px); }
+.ai-suit-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg-greige); }
+.ai-suit-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-editorial); }
+.ai-suit:hover .ai-suit-media img { transform: scale(1.02); }
+.ai-suit .ai-intro { margin-top: 0; margin-bottom: 0; }
+@media (max-width: 1032px) { .ai-suit { padding: 56px 0 64px; } .ai-suit-lists { padding: 0; } }
+@media (max-width: 640px) {
+  .ai-suit-grid { grid-template-columns: 1fr; gap: 28px; }
+  .ai-suit-media { order: -1; }
 }
