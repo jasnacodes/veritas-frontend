@@ -4376,3 +4376,11 @@ body.ai-page main:not(.di-page) { gap: 72px; }
   .doctors-grid .doctor-card:not(.is-expanded) .doctor-name { font-size: 1.0625rem; line-height: 1.25; }
   .doctors-grid .doctor-card:not(.is-expanded) .doctor-card-actions { flex-wrap: wrap; gap: 8px; }
 }
+/* Tablet and desktop: a thin line and space separate the doctor's text from the Book button */
+@media (min-width: 641px) {
+  .doctors-grid .doctor-card:not(.is-expanded) .doctor-card-actions {
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+  }
+}
