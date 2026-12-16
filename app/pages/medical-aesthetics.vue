@@ -10,7 +10,7 @@
     />
 
     <section id="overview" class="ai-push ai-section ai-push-16x10">
-      <div class="ai-push-media"><img src="/assets/derma-atelier.jpg" alt="Dermatology atelier at Veritas" /></div>
+      <div class="ai-push-media"><img src="/assets/interiors/aesthetics-overview-consult.jpg" alt="Specialist talking through a treatment plan with a patient" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
         <h2 class="ai-h2">What is medical aesthetics?</h2>
