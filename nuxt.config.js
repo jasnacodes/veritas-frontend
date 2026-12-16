@@ -7,7 +7,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   devtools: { enabled: false },
 
-  css: ['~/assets/css/main.css', '~/assets/css/nuxt.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/nuxt.css', '~/assets/css/responsive.css'],
 
   // Components are grouped in folders but used by their own name, e.g. <SiteHeader />
   components: [{ path: '~/components', pathPrefix: false }],

@@ -1,0 +1,125 @@
+/* ==========================================================================
+   GLOBAL RESPONSIVE LAYER
+   Loaded after main.css. One place for breakpoints, page spacing tokens and
+   the helper classes every page can use.
+
+   CHECKPOINTS (test every change at all nine: npm run check:responsive)
+     Phone small        360 x 740     Android
+     Phone              390 x 844     iPhone 13-15
+     Phone large        430 x 932     iPhone Pro Max
+     Tablet portrait    768 x 1024    iPad
+     Tablet landscape  1024 x 768     iPad landscape
+     Laptop small      1280 x 800     13" laptop
+     Laptop            1366 x 768     most common laptop
+     Laptop / desktop  1440 x 900     MacBook, monitors
+     Desktop           1920 x 1080    full HD monitor
+
+   BREAKPOINTS (media queries cannot read variables, so use these numbers)
+     phone    max-width: 640px      (covers 360, 390, 430)
+     tablet   641px to 1032px       (covers 768, and 1024 up to 1032)
+     desktop  min-width: 1033px     (covers 1280, 1366, 1440, 1920)
+   Do not add other breakpoints. Use clamp() for anything in between.
+   ========================================================================== */
+
+:root {
+  /* Page frame, same values the home page uses */
+  --page-max: 1480px;
+  --page-gutter: 24px;
+
+  /* Vertical rhythm between sections (matches the treatment pages) */
+  --section-gap: 72px;
+  --heading-label-gap: 10px;
+  --heading-content-gap: 36px;
+
+  /* Breakpoint reference, for scripts and docs only */
+  --bp-phone: 640px;
+  --bp-tablet: 1032px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-gap: 56px;
+    --heading-content-gap: 28px;
+  }
+}
+
+/* ---------- Safe defaults on every screen ---------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+video, canvas, iframe {
+  max-width: 100%;
+}
+
+/* Long words and emails never push the page wider than the screen */
+h1, h2, h3, h4, p, li, a, label {
+  overflow-wrap: break-word;
+}
+
+/* Grid and flex children may shrink below their content width */
+.grid-fit > *, .flex-fit > * {
+  min-width: 0;
+}
+
+/* ---------- Layout helpers ---------- */
+
+/* Centred page column with the standard side space */
+.page-frame {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+  box-sizing: border-box;
+}
+
+/* Show or hide by device group */
+@media (max-width: 640px) {
+  .hide-phone { display: none !important; }
+}
+@media (min-width: 641px) and (max-width: 1032px) {
+  .hide-tablet { display: none !important; }
+}
+@media (min-width: 1033px) {
+  .hide-desktop { display: none !important; }
+}
+@media (min-width: 641px) {
+  .only-phone { display: none !important; }
+}
+@media (max-width: 640px), (min-width: 1033px) {
+  .only-tablet { display: none !important; }
+}
+@media (max-width: 1032px) {
+  .only-desktop { display: none !important; }
+}
+
+/* Columns that follow the device: 1 on phone, 2 on tablet, 3 on desktop */
+.cols-auto {
+  display: grid;
+  gap: var(--heading-content-gap) var(--page-gutter);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1032px) {
+  .cols-auto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cols-auto { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Touch screens: comfortable tap size for plain links and buttons in text */
+@media (hover: none) and (pointer: coarse) {
+  .tap-target { min-height: 44px; min-width: 44px; }
+}
+
+/* Tablet: the side-by-side image grows to the height of the text next to it,
+   so there is no empty space above or below the picture. Phones stack the
+   image at 16:10 and desktop keeps 16:10, so neither is changed. */
+@media (min-width: 641px) and (max-width: 1032px) {
+  .ai-push-16x10 .ai-push-media {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 218px;
+  }
+}
