@@ -139,7 +139,7 @@
     </section>
 
     <!-- Doctor: full-bleed 50/50 push, portrait on the right -->
-    <DoctorHighlight
+    <DoctorHighlight doctor="dr-rawa"
       image="/assets/dr-rawa-taher.jpg"
       alt="Dr. Rawa Taher"
       heading="Your implantologist"

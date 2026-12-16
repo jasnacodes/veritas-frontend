@@ -112,7 +112,7 @@
       </div>
     </section>
 
-    <DoctorHighlight
+    <DoctorHighlight doctor="dr-camille"
       image="/assets/doctors/dr-camille.jpg"
       alt="Dr. Camille Laurent, DDS"
       heading="Your aesthetic dentist"

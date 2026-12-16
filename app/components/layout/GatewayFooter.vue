@@ -1,54 +1,12 @@
 <!-- Home page footer: marquee, location, hours, links and social -->
 <template>
   <footer class="gateway-footer" role="contentinfo" aria-label="Veritas Polyclinic Dubai Footer">
-    <!-- Ambient Marquee Ticker -->
-    <div class="gateway-marquee" aria-hidden="true">
-      <div class="gateway-marquee-track">
-        <span>VERITAS POLYCLINIC DUBAI</span><span>·</span>
-        <span>DUTCH EXPERTISE IN IMPLANT &amp; AESTHETIC DENTISTRY</span><span>·</span>
-        <span>CLINICAL &amp; AESTHETIC DERMATOLOGY</span><span>·</span>
-        <span>BODY · MIND · SMILE</span><span>·</span>
-        <span>PRIVATE MALE &amp; FEMALE LOUNGES</span><span>·</span>
-        <span>VERITAS POLYCLINIC DUBAI</span><span>·</span>
-        <span>DUTCH EXPERTISE IN IMPLANT &amp; AESTHETIC DENTISTRY</span><span>·</span>
-        <span>CLINICAL &amp; AESTHETIC DERMATOLOGY</span><span>·</span>
-        <span>BODY · MIND · SMILE</span><span>·</span>
-      </div>
-    </div>
+    <ClinicMarquee />
 
     <div class="gateway-footer-inner">
       <!-- 3 Dynamic Interactive Location, Concierge & Clinic Cards -->
       <div class="gateway-footer-grid">
-        <div class="footer-dynamic-card">
-          <p class="eyebrow dark">DUBAI FLAGSHIP LOCATION</p>
-          <h3 class="footer-card-heading">Veritas Polyclinic Dubai</h3>
-          <p class="footer-card-copy">
-            Al Wasl Road &amp; Jumeirah Medical Corridor, Dubai, United Arab Emirates. Step-free private entrance with complimentary valet arrival and dedicated Male &amp; Female waiting lounges.
-          </p>
-          <NuxtLink to="/interiors" class="sweeping-link dark">Explore 3D Clinic Interiors</NuxtLink>
-        </div>
-
-        <div class="footer-dynamic-card">
-          <p class="eyebrow dark">CLINICAL HOURS &amp; CONCIERGE</p>
-          <h3 class="footer-card-heading">Private Appointments</h3>
-          <p class="footer-card-copy">
-            Monday – Saturday · 09:00 – 21:00 GST<br />
-            Direct Line: +971 4 555 0190<br />
-            Concierge: concierge@veritaspolyclinic.ae
-          </p>
-          <NuxtLink to="/doctors" class="sweeping-link dark">Check Live Suite Availability</NuxtLink>
-        </div>
-
-        <div class="footer-dynamic-card">
-          <p class="eyebrow dark">CLINICAL UNIVERSES</p>
-          <h3 class="footer-card-heading">Explore the Polyclinic</h3>
-          <ul class="footer-link-list" style="margin-bottom:14px;">
-            <li><a href="/#signature-curations">Advanced Implantology &amp; Aesthetic Dentistry</a></li>
-            <li><a href="/#signature-curations">Medical Aesthetics &amp; Dermatology</a></li>
-            <li><NuxtLink to="/doctors">Dutch &amp; International Medical Board</NuxtLink></li>
-            <li><NuxtLink to="/journey">5-Stage Patient Journey</NuxtLink></li>
-          </ul>
-        </div>
+        <ClinicInfoCards />
       </div>
 
       <!-- Dynamic Social Media Dock (Instagram, YouTube, LinkedIn, TikTok, Facebook, X) -->

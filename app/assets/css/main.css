@@ -4092,10 +4092,13 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 .dior-underline-field.is-invalid .dior-underline-textarea,
 .dior-underline-field.is-invalid .custom-select-trigger { border-bottom-color: #A2453A; }
 .dior-booking-doc-role-line { font-size: 0.75rem; color: #4E6864; margin: 0; font-weight: 500; }
-.dior-booking-treatments .bk-acc-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-.dior-booking-treatments button { width: 100%; text-align: left; padding: 8px 0 8px 14px; font-size: 0.8125rem; color: var(--ink-primary); border-left: 2px solid transparent; transition: padding-left 0.25s var(--ease-editorial), border-color 0.25s var(--ease-ui), color 0.25s var(--ease-ui); }
-.dior-booking-treatments button:hover { padding-left: 20px; border-left-color: #B6B9BC; }
-.dior-booking-treatments button.selected { border-left-color: #4E6864; color: #4E6864; font-weight: 500; }
+.dior-booking-treatments .bk-acc-list { list-style: none; padding: 0 2px 18px; display: flex; flex-direction: column; gap: 2px; }
+.dior-booking-treatments li { position: relative; display: block; }
+.dior-booking-treatments li::before { content: ''; position: absolute; left: 2px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #5B6D6A; transition: background 0.25s var(--ease-ui), transform 0.25s var(--ease-editorial); }
+.dior-booking-treatments li:hover::before, .dior-booking-treatments li:has(.selected)::before { background: #4E6864; transform: scale(1.3); }
+.dior-booking-treatments button { width: 100%; text-align: left; padding: 8px 0 8px 18px; font-size: 0.8125rem; color: var(--ink-primary); transition: padding-left 0.25s var(--ease-editorial), color 0.25s var(--ease-ui); }
+.dior-booking-treatments button:hover { padding-left: 24px; }
+.dior-booking-treatments button.selected { color: #4E6864; font-weight: 500; }
 .dior-locked-value { border-bottom: 1px solid #B6B9BC; padding: 8px 2px 10px; margin: 0; font-size: 0.875rem; color: var(--ink-primary); }
 .dior-change-doctor { align-self: flex-start; margin-top: 6px; font-size: 0.75rem; }
 
@@ -4148,3 +4151,18 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 .gd-solo .vf-done .vf-tick { margin-left: auto; margin-right: auto; }
 .gd-solo .vf-done .gd-btn { display: inline-flex; margin: 0 auto; }
 @media (max-width: 640px) { .gd-solo .vf-done { margin-top: 28px; } }
+
+/* Booking page: moving band, then the three clinic cards in a row (3 / 2 / 1 columns) */
+.dior-info-band { background: var(--bg-white); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); }
+.dior-info-inner { max-width: 1360px; margin: 0 auto; padding: 56px 24px 72px; }
+.dior-info-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; }
+@media (max-width: 1032px) {
+  .dior-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .dior-info-grid > :nth-child(3) { grid-column: 1 / -1; }
+  .dior-info-inner { padding: 44px 24px 56px; }
+}
+@media (max-width: 640px) {
+  .dior-info-grid { grid-template-columns: 1fr; gap: 16px; }
+  .dior-info-grid > :nth-child(3) { grid-column: auto; }
+  .dior-info-inner { padding: 32px 16px 44px; }
+}

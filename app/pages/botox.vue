@@ -124,7 +124,7 @@
       </div>
     </section>
 
-    <DoctorHighlight
+    <DoctorHighlight doctor="dr-nadia"
       image="/assets/doctors/dr-nadia.jpg"
       alt="Dr. Nadia Al-Mansoor"
       heading="Your aesthetic doctor"

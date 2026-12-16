@@ -1,4 +1,5 @@
-<!-- "Your doctor" section on the treatment pages: large portrait, short note and booking links. -->
+<!-- "Your doctor" section on the treatment pages: large portrait, short note and booking links.
+     doctor = the doctor's id (e.g. "dr-rawa"); Book a Visit opens the booking page for that doctor. -->
 <template>
   <section id="doctors" class="founders-note-section ai-doctor" aria-label="Doctors">
     <div class="founders-note-inner">
@@ -14,7 +15,7 @@
           <p class="founders-credentials">{{ credentials }}</p>
         </div>
         <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
-          <NuxtLink to="/doctors" class="dior-btn-primary" style="display:inline-flex; align-items:center;">Book a Visit</NuxtLink>
+          <NuxtLink :to="bookLink" class="dior-btn-primary" style="display:inline-flex; align-items:center;">Book a Visit</NuxtLink>
           <NuxtLink to="/doctors" class="sweeping-link dark">Meet the Medical Board</NuxtLink>
         </div>
       </div>
@@ -23,7 +24,8 @@
 </template>
 
 <script setup>
-defineProps({
+const props = defineProps({
+  doctor: { type: String, default: '' },
   image: { type: String, required: true },
   alt: { type: String, default: '' },
   eyebrow: { type: String, default: 'Doctors' },
@@ -32,4 +34,6 @@ defineProps({
   name: { type: String, required: true },
   credentials: { type: String, default: '' }
 })
+
+const bookLink = computed(() => (props.doctor ? { path: '/book', query: { doctor: props.doctor } } : '/doctors'))
 </script>

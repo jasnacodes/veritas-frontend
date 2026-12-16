@@ -22,15 +22,6 @@
       <div><dt>DHA License</dt><dd>{{ doctor.dha || '[DHA license no.]' }}</dd></div>
     </dl>
 
-    <details v-if="doctor.treatments?.length" class="bk-acc dior-booking-treatments" open>
-      <summary>Treatments by {{ doctor.shortName || doctor.name }}</summary>
-      <ul class="bk-acc-list">
-        <li v-for="t in doctor.treatments" :key="t">
-          <button type="button" :class="{ selected: t === selected }" @click="emit('pick', t)">{{ t }}</button>
-        </li>
-      </ul>
-    </details>
-
     <template v-if="doctor.profile">
       <details class="bk-acc">
         <summary>Experience</summary>
@@ -41,12 +32,21 @@
         <ProfileTimeline :rows="doctor.profile.edu" />
       </details>
       <details class="bk-acc">
-        <summary>Areas of focus</summary>
+        <summary>Treatments</summary>
         <ul class="bk-acc-list bk-acc-dots">
           <li v-for="f in doctor.profile.focus" :key="f">{{ f }}</li>
         </ul>
       </details>
     </template>
+
+    <details v-if="doctor.treatments?.length" class="bk-acc dior-booking-treatments" open>
+      <summary>Areas of focus</summary>
+      <ul class="bk-acc-list">
+        <li v-for="t in doctor.treatments" :key="t">
+          <button type="button" :class="{ selected: t === selected }" @click="emit('pick', t)">{{ t }}</button>
+        </li>
+      </ul>
+    </details>
   </aside>
 </template>
 

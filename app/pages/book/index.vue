@@ -74,6 +74,16 @@
         </div>
       </div>
     </section>
+
+    <!-- Moving band first, then the clinic cards in a row -->
+    <section class="dior-info-band" aria-label="Clinic information">
+      <ClinicMarquee />
+      <div class="dior-info-inner">
+        <div class="dior-info-grid">
+          <ClinicInfoCards />
+        </div>
+      </div>
+    </section>
   </main>
 </template>
 
