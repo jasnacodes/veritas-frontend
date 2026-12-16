@@ -1,0 +1,35 @@
+<!-- "Your doctor" section on the treatment pages: large portrait, short note and booking links. -->
+<template>
+  <section id="doctors" class="founders-note-section ai-doctor" aria-label="Doctors">
+    <div class="founders-note-inner">
+      <div class="founders-portrait-wrap">
+        <img :src="image" :alt="alt || name" />
+      </div>
+      <div class="founders-note-content">
+        <p class="eyebrow dark">{{ eyebrow }}</p>
+        <h2 class="founders-note-heading">{{ heading }}</h2>
+        <p class="founders-note-body">{{ body }}</p>
+        <div class="founders-signature-block">
+          <p class="founders-name">{{ name }}</p>
+          <p class="founders-credentials">{{ credentials }}</p>
+        </div>
+        <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
+          <NuxtLink to="/doctors" class="dior-btn-primary" style="display:inline-flex; align-items:center;">Book a Visit</NuxtLink>
+          <NuxtLink to="/doctors" class="sweeping-link dark">Meet the Medical Board</NuxtLink>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup>
+defineProps({
+  image: { type: String, required: true },
+  alt: { type: String, default: '' },
+  eyebrow: { type: String, default: 'Doctors' },
+  heading: { type: String, required: true },
+  body: { type: String, default: '' },
+  name: { type: String, required: true },
+  credentials: { type: String, default: '' }
+})
+</script>

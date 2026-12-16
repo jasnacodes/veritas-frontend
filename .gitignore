@@ -68,3 +68,36 @@ ftp-config.json
 deploy.local.*
 *apikey*
 *token*.txt
+
+# ── Nuxt / Vite / tooling caches (all regenerated) ────────────────
+.nuxt*
+!.nuxtrc
+.vite
+.turbo
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+.temp
+.tmp
+*.pid
+*.tgz
+
+# ── Package manager debug logs ────────────────────────────────────
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ── Hosting CLI folders (can hold project and account ids) ────────
+.vercel
+.netlify
+.wrangler
+.firebase
+.amplify
+
+# ── Local environment overrides and test output ───────────────────
+*.local
+.env.local
+playwright-report/
+test-results/
+.playwright-mcp/

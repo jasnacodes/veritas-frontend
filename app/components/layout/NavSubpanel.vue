@@ -1,0 +1,133 @@
+<!-- Second-level menu panel (e.g. Advanced Implantology → Dental Implants) with two photos.
+     Photo sizes are worked out from the space left beside the menu, as in the prototype. -->
+<template>
+  <aside
+    ref="panelEl"
+    class="nav-subpanel"
+    :class="{ open: !!menu, 'photos-fill': fill, 'photos-compact': compact }"
+    :style="panelStyle"
+    role="dialog"
+    aria-modal="false"
+    :aria-label="menu ? menu.title + ' treatments' : 'Treatments'"
+    :aria-hidden="String(!menu)"
+  >
+    <div class="subpanel-top">
+      <button class="drawer-close-btn subpanel-back" aria-label="Back to menu" @click="emit('close')">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 1L3 7l6 6" /></svg>
+        <span>Back</span>
+      </button>
+    </div>
+
+    <div v-if="menu" ref="gridEl" class="subpanel-grid" :style="gridStyle">
+      <div ref="listColEl" class="subpanel-list-col">
+        <p class="eyebrow dark subpanel-eyebrow">{{ menu.eyebrow || 'DENTISTRY & IMPLANTS' }}</p>
+        <h2 class="subpanel-title">{{ menu.title }}</h2>
+        <ul class="subpanel-list">
+          <li v-for="(label, i) in menu.items" :key="label" :style="{ '--i': i }">
+            <NuxtLink :to="menu.anchors[label] || menu.page" class="subpanel-link" @click="emit('navigate')">
+              <span>{{ label }}</span>
+              <span aria-hidden="true">&rsaquo;</span>
+            </NuxtLink>
+          </li>
+        </ul>
+        <NuxtLink :to="menu.page" class="sweeping-link dark subpanel-all" @click="emit('navigate')">Discover {{ menu.title }}</NuxtLink>
+      </div>
+
+      <div ref="mediaEl" class="subpanel-media-col" :style="{ marginTop: mediaTop + 'px' }">
+        <NuxtLink
+          v-for="f in menu.features"
+          :key="f.title"
+          :to="menu.page"
+          class="subpanel-feature"
+          @click="emit('navigate')"
+        >
+          <div class="subpanel-feature-img"><img :src="f.image" :alt="f.title" /></div>
+          <p class="subpanel-feature-title">{{ f.title }}</p>
+          <p class="subpanel-feature-caption">{{ f.caption }}</p>
+        </NuxtLink>
+      </div>
+    </div>
+  </aside>
+</template>
+
+<script setup>
+import { submenus } from '#shared/data/navigation'
+
+const props = defineProps({ menuKey: { type: String, default: null } })
+const emit = defineEmits(['close', 'navigate'])
+
+const menu = computed(() => (props.menuKey ? submenus[props.menuKey] : null))
+
+const panelEl = ref(null)
+const gridEl = ref(null)
+const listColEl = ref(null)
+const mediaEl = ref(null)
+
+const size = reactive({ w: 190, h: 190, n: 2, gap: null })
+const mediaTop = ref(0)
+const fill = computed(() => (menu.value?.features.length || 2) >= 2)
+const compact = computed(() => Math.min(size.w, size.h) < 150)
+const panelStyle = computed(() => ({ '--sub-photo': size.w + 'px', '--sub-photo-h': size.h + 'px', '--sub-count': size.n }))
+const gridStyle = computed(() => (size.gap ? { '--sub-gap': size.gap + 'px' } : {}))
+
+// Same maths as the prototype's sizeSubpanelPhotos()
+function sizePhotos() {
+  const panel = panelEl.value, grid = gridEl.value, listCol = listColEl.value, media = mediaEl.value
+  if (!panel || !grid || !listCol || !media || !menu.value) return
+  const n = menu.value.features.length || 2
+  const gap = 12
+  const cs = getComputedStyle(grid)
+  const padV = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+  const padH = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+  const usableH = grid.clientHeight - padV
+  let w, h
+  mediaTop.value = 0
+
+  if (window.innerWidth > 860) {
+    // photos stacked beside the list
+    const drawerRight = 12 + Math.min(370, window.innerWidth - 24) + 10
+    const room = window.innerWidth - drawerRight - 12 - padH - listCol.offsetWidth - 14
+    const GAP_WANTED = 240
+    const GAP_MIN = 60
+    const wantH = (usableH - gap * (n - 1)) / n
+    const photoW = Math.min(wantH, Math.max(140, room - GAP_MIN))
+    const colGap = Math.max(GAP_MIN, Math.min(GAP_WANTED, room - photoW))
+    size.gap = colGap
+    const roomW = room - colGap
+    const panelR = panel.getBoundingClientRect()
+    h = (panelR.height - gap * (n + 1)) / n
+    mediaTop.value = panelR.top + gap - media.getBoundingClientRect().top
+    w = Math.min(h, roomW)
+    h = Math.min(h, Math.round(w * 1.3))
+  } else {
+    // photos side by side under the list
+    size.gap = null
+    const rowGap = parseFloat(cs.rowGap) || 22
+    const leftH = usableH - listCol.offsetHeight - rowGap
+    w = (grid.clientWidth - padH - gap * (n - 1)) / n
+    w = Math.min(w, Math.max(120, leftH))
+    h = w
+  }
+  size.w = Math.max(80, Math.floor(w))
+  size.h = Math.max(80, Math.floor(h))
+  size.n = n
+}
+
+watch(menu, async (m) => {
+  if (!m) return
+  await nextTick()
+  requestAnimationFrame(sizePhotos)
+})
+
+function onResize() { if (menu.value) sizePhotos() }
+function onKey(e) { if (e.key === 'Escape' && menu.value) emit('close') }
+
+onMounted(() => {
+  window.addEventListener('resize', onResize)
+  document.addEventListener('keydown', onKey)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', onResize)
+  document.removeEventListener('keydown', onKey)
+})
+</script>

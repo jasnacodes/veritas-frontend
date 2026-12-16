@@ -1,0 +1,190 @@
+<template>
+  <main id="top">
+    <PageHero
+      :crumbs="[{ label: 'HOME', to: '/' }, { label: 'TREATMENTS' }, { label: 'ADVANCED IMPLANTOLOGY', to: '/advanced-implantology' }]"
+      eyebrow="DENTAL IMPLANTS"
+      title="Dental Implants"
+      subtitle="A fixed, natural looking replacement for missing teeth, planned on a 3D scan and placed by an experienced implant dentist."
+      label="Dental Implants"
+      :facts="['Replaces one, several or all teeth', 'Planned on a 3D scan', 'Local anaesthesia, sedation available']"
+    />
+
+    <section id="overview" class="ai-push ai-section">
+      <div class="ai-push-media"><img src="/assets/implantology/hero-dental-implants.jpg" alt="Dental implant treatment at Veritas" style="object-position:60% 50%;" /></div>
+      <div class="ai-push-copy">
+        <p class="eyebrow dark">Overview</p>
+        <h2 class="ai-h2">What is a dental implant?</h2>
+        <p class="ai-body">A dental implant is a small titanium post placed in the jawbone to replace the root of a missing tooth. Once it has bonded with the bone, it supports a crown, bridge or denture that looks and works like a natural tooth.</p>
+        <a href="#process" class="sweeping-link dark">See the procedure</a>
+      </div>
+    </section>
+
+    <section id="suitability" class="ai-push ai-push-reverse ai-section">
+      <div class="ai-push-media"><img src="/assets/interiors/dental-room-2-consult.jpg" alt="Dentist reviewing the scan with a patient" /></div>
+      <div class="ai-push-copy">
+        <p class="eyebrow dark">Suitability</p>
+        <h2 class="ai-h2">Is this treatment right for you?</h2>
+        <p class="ai-body">Your dentist will confirm suitability at consultation. This is general information, not a diagnosis.</p>
+        <h3 class="ai-h3 di-sub">It may suit</h3>
+        <ul class="ai-list">
+          <li>Adults with one or more missing teeth</li>
+          <li>Adults with loose or uncomfortable dentures</li>
+          <li>Patients with healthy gums, or gum disease under control</li>
+        </ul>
+        <h3 class="ai-h3 di-sub">Tell your dentist about</h3>
+        <ul class="ai-list">
+          <li>Smoking</li>
+          <li>Diabetes or other medical conditions</li>
+          <li>Medicines that affect bone or healing</li>
+          <li>Limited bone in the jaw</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="process" class="ai-section">
+      <div class="hero-section ai-banner">
+        <div class="hero-media-wrap"><img class="hero-media" src="/assets/interiors/oral-surgery-1.jpg" alt="Implant surgery suite at Veritas" style="object-position:center 60%;" /><div class="hero-scrim"></div></div>
+        <div class="hero-overlay-content">
+          <p class="eyebrow">The procedure</p>
+          <h2 class="hero-title ai-banner-title">How it is done, step by step</h2>
+        </div>
+      </div>
+      <div class="ai-wrap">
+        <ol class="ai-steps di-steps-5 di-steps-2-3">
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-consultation.jpg" alt="Specialist explaining a 3D scan" loading="lazy" /></div><h3 class="ai-h3">Consultation and 3D scan</h3><p>Examination, medical history and a 3D scan of your jaw.</p></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/private-office-consult.jpg" alt="Treatment plan in a private office" loading="lazy" /></div><h3 class="ai-h3">Treatment plan</h3><p>A written plan with options, timings and costs before anything begins.</p></li>
+          <li><div class="editorial-card step-media"><img src="/assets/implantology/scene-implant-suite.jpg" alt="Implant placement in the implant suite" loading="lazy" /></div><h3 class="ai-h3">Implant placement</h3><p>The implant is placed under local anaesthesia, with sedation if you prefer. [confirm]</p></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/lounge-arch-glass.jpg" alt="Resting in the Veritas lounge" loading="lazy" /></div><h3 class="ai-h3">Healing</h3><p>The bone bonds with the implant over several weeks to months. A temporary tooth may be fitted.</p></li>
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-portrait.jpg" alt="Natural smile with the final crown" loading="lazy" /></div><h3 class="ai-h3">Final crown</h3><p>Your custom crown, bridge or denture is fitted and your bite is checked.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="prepare" class="ai-push ai-push-reverse ai-section">
+      <div class="ai-push-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Specialist explaining how to prepare for implant treatment" /></div>
+      <div class="ai-push-copy">
+        <p class="eyebrow dark">Before your procedure</p>
+        <h2 class="ai-h2">How to prepare</h2>
+        <p class="ai-body">A little preparation helps your procedure and recovery go smoothly. Your dentist will give you personal instructions.</p>
+        <ul class="ai-list">
+          <li><strong class="di-li-t">Share your medical history.</strong> Tell us about any medicines, allergies and conditions such as diabetes or heart problems.</li>
+          <li><strong class="di-li-t">Finish other dental care.</strong> Any gum treatment or extractions your dentist recommends are done first.</li>
+          <li><strong class="di-li-t">Stop smoking.</strong> Stopping before and after treatment supports healing. Ask us how long. [confirm]</li>
+          <li><strong class="di-li-t">On the day.</strong> Eat a light meal unless told otherwise, and arrange a lift home if you have sedation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="precautions" class="ai-push ai-section">
+      <div class="ai-push-media"><img src="/assets/interiors/dermatology-suite.jpg" alt="Doctor explaining the risks of implant treatment to a patient" /></div>
+      <div class="ai-push-copy">
+        <p class="eyebrow dark">Precautions</p>
+        <h2 class="ai-h2">Things to know</h2>
+        <p class="ai-body">Implant treatment is a surgical procedure. Your dentist will explain the risks that apply to you before you decide.</p>
+        <ul class="ai-list">
+          <li>Swelling, bruising and discomfort for a few days</li>
+          <li>Infection around the implant</li>
+          <li>In a small number of cases, the implant does not bond with the bone</li>
+          <li>Nerve or sinus involvement, which is assessed on the 3D scan beforehand</li>
+        </ul>
+        <h3 class="ai-h3 di-sub">Call the clinic if you have</h3>
+        <ul class="ai-list">
+          <li>Bleeding that does not stop with gentle pressure</li>
+          <li>Swelling that gets worse after the third day</li>
+          <li>A fever or severe pain</li>
+        </ul>
+        <p class="ai-body" style="margin-top:18px;">[+971 4 XXX XXXX]</p>
+      </div>
+    </section>
+
+    <section id="aftercare" class="ai-section">
+      <div class="ai-section-head">
+        <p class="eyebrow dark">Aftercare</p>
+        <h2 class="section-heading-serif">Looking after your implant</h2>
+      </div>
+      <div class="ai-wrap di-care">
+        <div><div class="editorial-card step-media"><img src="/assets/veritas-lounge-clients.jpg" alt="Resting in the lounge after treatment" loading="lazy" /></div><h3 class="ai-h3">First 24 hours</h3><ul class="ai-list">
+          <li>Bite gently on gauze to control bleeding</li>
+          <li>Use a cold compress on the cheek</li>
+          <li>Avoid hot drinks, rinsing and smoking</li>
+          <li>Choose soft, cool foods</li>
+        </ul></div>
+        <div><div class="editorial-card step-media"><img src="/assets/interiors/dental-room-1-curved-glass.jpg" alt="Review visit in Dental Room 1" loading="lazy" /></div><h3 class="ai-h3">The first weeks</h3><ul class="ai-list">
+          <li>Rinse gently with warm salt water from day two [confirm]</li>
+          <li>Brush carefully around the area</li>
+          <li>Take any medicines as prescribed</li>
+          <li>Attend your review visit</li>
+        </ul></div>
+        <div><div class="editorial-card step-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Healthy, natural smile" loading="lazy" /></div><h3 class="ai-h3">For the long term</h3><ul class="ai-list">
+          <li>Brush twice a day and clean between your teeth</li>
+          <li>Keep regular checkups and hygiene visits</li>
+          <li>Wear a night guard if you grind your teeth</li>
+          <li>Avoid chewing very hard objects</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- Doctor: full-bleed 50/50 push, portrait on the right -->
+    <DoctorHighlight
+      image="/assets/dr-rawa-taher.jpg"
+      alt="Dr. Rawa Taher"
+      heading="Your implantologist"
+      body="Plans every implant on 3D scans and guides you from first consultation to final crown."
+      name="Dr. Rawa Taher"
+      credentials="Implantologist · Founder"
+    />
+
+    <section id="faqs" class="ai-section ai-faq-wrap">
+      <div class="ai-wrap ai-narrow">
+        <p class="eyebrow dark ai-center">Questions</p>
+        <h2 class="section-heading-serif">Dental implants FAQ</h2>
+        <div class="ai-faq">
+          <details><summary>Does it hurt?</summary><p>The procedure is done under local anaesthesia, so you should feel pressure rather than pain. Mild soreness for a few days afterwards is normal and is usually managed with simple pain relief.</p></details>
+          <details><summary>How long does the whole treatment take?</summary><p>It depends on your case. Healing usually takes several weeks to a few months before the final tooth is fitted. Your plan will give you a timeline.</p></details>
+          <details><summary>How long do implants last?</summary><p>With good home care and regular checkups, implants can last for many years. Your dentist will explain the factors that affect this for you.</p></details>
+          <details><summary>Am I suitable for implants?</summary><p>Most adults with good general health can be considered. A consultation and 3D scan show whether you have enough bone and whether any extra steps are needed.</p></details>
+          <details><summary>How much do dental implants cost?</summary><p>The cost depends on how many implants you need and any extra treatment. You will receive a written quote after your consultation.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call back -->
+    <section id="book" class="ai-greige ai-section">
+      <div class="ai-wrap ai-cta">
+        <div class="ai-cta-copy">
+          <p class="eyebrow dark">Not sure where to start?</p>
+          <h2 class="ai-h2">Start with a conversation</h2>
+          <p class="ai-lead" style="text-align:left;">You do not need to know which treatment you want. Book a relaxed 30 minute consultation and we will guide you.</p>
+          <p class="ai-cta-talk">Talk to our team today</p>
+          <p class="ai-cta-contact">[+971 5X XXX XXXX]<br />[hello@domain]</p>
+        </div>
+        <form class="booking-form ai-form" id="ai-callback-form">
+          <h3 class="ai-h3">Request a call back</h3>
+          <label>Full name<input class="dior-input" type="text" name="name" required /></label>
+          <label>Email<input class="dior-input" type="email" name="email" required /></label>
+          <label>Phone<input class="dior-input" type="tel" name="phone" required /></label>
+          <label>Treatment of interest
+            <select class="dior-input" name="treatment">
+              <option>Dental Implants</option>
+              <option>Full Mouth Dental Implants</option>
+              <option>Same Day Dental Implants</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label class="ai-check"><input type="checkbox" required /> I agree to be contacted by the clinic.</label>
+          <button type="submit" class="dior-btn-primary">Request a Call Back</button>
+          <p class="form-feedback" id="ai-callback-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+</template>
+
+<script setup>
+definePageMeta({'bodyClass': 'ai-page'})
+
+useSeoMeta({
+  title: "Dental Implants — VERITAS POLYCLINIC DUBAI",
+  description: "A fixed, natural looking replacement for missing teeth, planned on a 3D scan and placed by an experienced implant dentist."
+})
+</script>

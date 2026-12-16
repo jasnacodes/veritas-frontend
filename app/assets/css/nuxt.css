@@ -1,0 +1,4 @@
+/* Small additions for the Nuxt version (links that used to be buttons or articles) */
+a.subpanel-feature { display: block; color: inherit; text-decoration: none; }
+a.subpanel-link { color: inherit; text-decoration: none; }
+.gd-btn:disabled { opacity: 0.6; cursor: wait; }
