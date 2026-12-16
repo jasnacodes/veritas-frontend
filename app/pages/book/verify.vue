@@ -1,7 +1,7 @@
 <!-- Booking step 3 (CSR): enter the 6 digit email code. A correct code saves the booking
      and shows the confirmation. The WhatsApp message is sent when reception confirms. -->
 <template>
-  <main v-if="doctor" class="gd-main">
+  <main v-if="doctor" class="gd-main" :class="{ 'is-done': refCode }">
     <section class="gd-wrap" aria-label="Verify your email">
       <NuxtLink v-if="!refCode" to="/book/details" class="gd-back sweeping-link dark">&larr; Back to your details</NuxtLink>
 

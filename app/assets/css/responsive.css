@@ -243,3 +243,16 @@ h1, h2, h3, h4, p, li, a, label {
   .dior-booking-container #booking-form-container,
   .bk-backdrop { transition: none; }
 }
+
+/* Booking steps 2 and 3 (details, verify and the confirmation): the page starts
+   below the 80px fixed header, so nothing hides under it. The confirmation is
+   centred in the space above the footer. */
+.gd-main { padding-top: 80px; }
+.gd-main.is-done {
+  min-height: 70svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gd-main.is-done .gd-wrap { width: 100%; padding-top: 40px; padding-bottom: 40px; }
+.gd-main.is-done .gd-solo .vf-done { margin-top: 0; }
