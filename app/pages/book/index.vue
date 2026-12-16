@@ -34,7 +34,7 @@
               <UnderlineField id="booking-last-input" v-model="form.last" label="*Last Name" hide-label placeholder="*Last Name" autocomplete="family-name" :maxlength="40" :invalid="invalid === 'last'" :filter="lettersOnly" />
             </div>
 
-            <div class="dior-field-single">
+            <div class="dior-field-half">
               <div class="dior-underline-field">
                 <label id="booking-doctor-label">*Specialist</label>
                 <p class="dior-locked-value" aria-labelledby="booking-doctor-label">{{ doctor.name }}</p>
@@ -42,18 +42,21 @@
               </div>
             </div>
 
-            <div class="dior-field-row-2">
+            <!-- <div class="dior-field-row-2">
               <UnderlineField id="booking-email-input" v-model="form.email" label="*E-mail" hide-label placeholder="*E-mail" type="email" autocomplete="email" :invalid="invalid === 'email'" />
               <UnderlineField id="booking-phone-input" v-model="form.phone" label="*Mobile Phone" hide-label placeholder="*Mobile Phone (e.g. 050 123 4567)" type="tel" inputmode="tel" autocomplete="tel" :maxlength="16" :invalid="invalid === 'phone'" :filter="numbersOnly" />
-            </div>
+            </div> -->
 
             <h2 class="dior-form-section-title">Your request &amp; availability</h2>
 
-            <div class="dior-field-row-2">
+            <div class="dior-field-half">
               <div class="dior-underline-field" :class="{ 'is-invalid': invalid === 'treatment' }">
                 <label id="booking-treatment-label">*Subject / Clinical Focus</label>
                 <DiorSelect v-model="treatment" :options="treatmentOptions" labelledby="booking-treatment-label" placeholder="Select a treatment" />
               </div>
+            </div>
+
+            <div class="dior-field-half">
               <UnderlineField id="booking-date-input" v-model="date" label="*Preferred Date" type="date" :min="today" @change="keepFutureDate" />
             </div>
 
