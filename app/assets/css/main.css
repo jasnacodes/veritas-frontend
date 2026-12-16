@@ -4209,14 +4209,20 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
   .ai-page .ai-wrap.di-care { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 24px !important; }
 }
 
-/* Image hover: a slow, slight zoom in and out while the mouse is on the picture.
-   Applies to the side images on treatment pages and to every editorial card (home, procedure, aftercare). */
-@keyframes img-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-.ai-push-media:hover img,
-.ai-suit-media:hover img,
-.editorial-card:hover img { animation: img-breathe 3.6s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .ai-push-media:hover img, .ai-suit-media:hover img, .editorial-card:hover img { animation: none; }
+/* Image hover: one smooth, slight zoom in when the mouse is on the picture, and a smooth zoom back out when it leaves.
+   (No looping animation, so nothing jumps when the mouse moves away.) Phones (640px and below) and touch screens do not zoom. */
+.ai-push-media img, .ai-suit-media img, .editorial-card img {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition: transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (hover: hover) {
+  .ai-push-media:hover img, .ai-suit-media:hover img, .editorial-card:hover img { transform: scale(1.04) translateZ(0); }
+}
+@media (hover: none), (max-width: 640px), (prefers-reduced-motion: reduce) {
+  .ai-push-media img, .ai-suit-media img, .editorial-card img { transition: none; will-change: auto; }
+  .ai-push-media:hover img, .ai-suit-media:hover img, .editorial-card:hover img { transform: none; }
 }
 
 /* Dental Implants procedure: step title and text sit on the picture, in white */
@@ -4228,4 +4234,10 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 @media (max-width: 640px) {
   .di-steps-over .step-over-text { left: 16px; right: 16px; bottom: 16px; }
   .di-steps-over .step-over-text p { font-size: 0.8125rem; line-height: 1.5; }
+}
+
+/* Phones and touch screens: no hover zoom on any picture (founder portrait, doctor cards, booking doctor photo) */
+@media (hover: none), (max-width: 640px) {
+  .founders-portrait-wrap:hover img, .doctor-carousel-card:hover img, .dior-booking-doc-media:hover img,
+  .subpanel-feature:hover .subpanel-feature-img img, #specialists .editorial-card:hover img, .doctor-card:hover .doctor-card-media img { transform: none; }
 }
