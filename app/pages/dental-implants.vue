@@ -64,18 +64,22 @@
       </div>
     </section>
 
-    <section id="prepare" class="ai-push ai-push-reverse ai-section ai-push-16x10">
-      <div class="ai-push-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Specialist explaining how to prepare for implant treatment" /></div>
-      <div class="ai-push-copy">
+    <section id="prepare" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Before your procedure</p>
-        <h2 class="ai-h2">How to prepare</h2>
-        <p class="ai-body">A little preparation helps your procedure and recovery go smoothly. Your dentist will give you personal instructions.</p>
-        <ul class="ai-list">
-          <li><strong class="di-li-t">Share your medical history.</strong> Tell us about any medicines, allergies and conditions such as diabetes or heart problems.</li>
-          <li><strong class="di-li-t">Finish other dental care.</strong> Any gum treatment or extractions your dentist recommends are done first.</li>
-          <li><strong class="di-li-t">Stop smoking.</strong> Stopping before and after treatment supports healing. Ask us how long. [confirm]</li>
-          <li><strong class="di-li-t">On the day.</strong> Eat a light meal unless told otherwise, and arrange a lift home if you have sedation.</li>
-        </ul>
+        <h2 class="section-heading-serif">How to prepare</h2>
+        <p class="ai-intro">A little preparation helps your procedure and recovery go smoothly. Your dentist will give you personal instructions.</p>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-lists">
+          <ul class="ai-list">
+            <li><strong class="di-li-t">Share your medical history.</strong> Tell us about any medicines, allergies and conditions such as diabetes or heart problems.</li>
+            <li><strong class="di-li-t">Finish other dental care.</strong> Any gum treatment or extractions your dentist recommends are done first.</li>
+            <li><strong class="di-li-t">Stop smoking.</strong> Stopping before and after treatment supports healing. Ask us how long. [confirm]</li>
+            <li><strong class="di-li-t">On the day.</strong> Eat a light meal unless told otherwise, and arrange a lift home if you have sedation.</li>
+          </ul>
+        </div>
+        <div class="ai-suit-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Specialist explaining how to prepare for implant treatment" /></div>
       </div>
     </section>
 
