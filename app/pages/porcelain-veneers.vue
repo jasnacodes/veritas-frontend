@@ -1,5 +1,5 @@
 <template>
-  <main id="top">
+  <main id="top" class="di-page">
     <PageHero
       :crumbs="[{ label: 'HOME', to: '/' }, { label: 'TREATMENTS' }, { label: 'AESTHETIC DENTISTRY', to: '/aesthetic-dentistry' }]"
       eyebrow="PORCELAIN VENEERS"
@@ -9,7 +9,7 @@
       :facts="['Custom shade and shape', 'Digital smile preview', 'Stain resistant porcelain']"
     />
 
-    <section id="overview" class="ai-push ai-section">
+    <section id="overview" class="ai-push ai-section ai-push-16x10">
       <div class="ai-push-media"><img src="/assets/dental-couture.jpg" alt="Hand-finished porcelain veneers" style="object-position:50% 50%;" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
@@ -54,50 +54,58 @@
         </div>
       </div>
       <div class="ai-wrap">
-        <ol class="ai-steps di-steps-5 di-steps-2-3">
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/dental-room-2-consult.jpg" alt="Consultation and smile assessment" loading="lazy" /></div><h3 class="ai-h3">Consultation</h3><p>Your goals, an examination, photos and a smile assessment.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/smile-design.jpg" alt="Digital smile design" loading="lazy" /></div><h3 class="ai-h3">Smile design</h3><p>A digital preview, with options and costs in writing.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/dental-room-1-curved-glass.jpg" alt="Preparation in Dental Room 1" loading="lazy" /></div><h3 class="ai-h3">Preparation</h3><p>A thin layer of enamel may be removed and impressions or scans taken. [confirm]</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/veritas-consultation.jpg" alt="Reviewing the 3D smile plan" loading="lazy" /></div><h3 class="ai-h3">Temporary veneers</h3><p>Temporary veneers may be fitted while your porcelain veneers are made.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Bright, natural smile after fitting" loading="lazy" /></div><h3 class="ai-h3">Fitting</h3><p>Your veneers are bonded, the bite is checked and a review visit is booked.</p></li>
+        <ol class="ai-steps di-steps-5 di-steps-2-3 di-steps-over">
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/dental-room-2-consult.jpg" alt="Consultation and smile assessment" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Consultation</h3><p>Your goals, an examination, photos and a smile assessment.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/smile-design.jpg" alt="Digital smile design" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Smile design</h3><p>A digital preview, with options and costs in writing.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/dental-room-1-curved-glass.jpg" alt="Preparation in Dental Room 1" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Preparation</h3><p>A thin layer of enamel may be removed and impressions or scans taken. [confirm]</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-consultation.jpg" alt="Reviewing the 3D smile plan" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Temporary veneers</h3><p>Temporary veneers may be fitted while your porcelain veneers are made.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Bright, natural smile after fitting" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Fitting</h3><p>Your veneers are bonded, the bite is checked and a review visit is booked.</p></div></div></li>
         </ol>
       </div>
     </section>
 
-    <section id="prepare" class="ai-push ai-push-reverse ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/private-office-consult.jpg" alt="Talking through your smile goals before treatment" /></div>
-      <div class="ai-push-copy">
+    <section id="prepare" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Before your treatment</p>
-        <h2 class="ai-h2">How to prepare</h2>
-        <p class="ai-body">A little preparation helps your treatment go smoothly. Your dentist will give you personal instructions.</p>
-        <ul class="ai-list">
-          <li><strong class="di-li-t">Agree your smile goals.</strong> Bring photos of smiles you like and tell us what you would change.</li>
-          <li><strong class="di-li-t">Finish other dental care.</strong> Any fillings or gum treatment are completed first.</li>
-          <li><strong class="di-li-t">Consider whitening first.</strong> If you want brighter teeth, whitening is usually done before the shade is chosen.</li>
-          <li><strong class="di-li-t">On the day.</strong> Eat beforehand, as your mouth may be numb for a few hours.</li>
-        </ul>
+        <h2 class="section-heading-serif">How to prepare</h2>
+        <p class="ai-intro">A little preparation helps your treatment go smoothly. Your dentist will give you personal instructions.</p>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-lists">
+          <ul class="ai-list">
+    <li><strong class="di-li-t">Agree your smile goals.</strong> Bring photos of smiles you like and tell us what you would change.</li>
+    <li><strong class="di-li-t">Finish other dental care.</strong> Any fillings or gum treatment are completed first.</li>
+    <li><strong class="di-li-t">Consider whitening first.</strong> If you want brighter teeth, whitening is usually done before the shade is chosen.</li>
+    <li><strong class="di-li-t">On the day.</strong> Eat beforehand, as your mouth may be numb for a few hours.</li>
+  </ul>
+        </div>
+        <div class="ai-suit-media"><img src="/assets/interiors/private-office-consult.jpg" alt="Talking through your smile goals before treatment" /></div>
       </div>
     </section>
 
-    <section id="precautions" class="ai-push ai-section">
-      <div class="ai-push-media"><img src="/assets/dentist-xray-review.jpg" alt="Dentist reviewing an X-ray" style="object-position:center 30%;" /></div>
-      <div class="ai-push-copy">
+    <section id="precautions" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Precautions</p>
-        <h2 class="ai-h2">Things to know</h2>
-        <p class="ai-body">Veneers usually involve removing a small amount of enamel, which cannot be replaced. Your dentist will explain what applies to you.</p>
-        <ul class="ai-list">
-          <li>Temporary sensitivity to hot and cold</li>
-          <li>A veneer can chip or come loose</li>
-          <li>Enamel removed for veneers cannot be replaced</li>
-          <li>Veneers may need replacing over time</li>
-        </ul>
-        <h3 class="ai-h3 di-sub">Call the clinic if you have</h3>
-        <ul class="ai-list">
-          <li>A veneer that is loose or has come off</li>
-          <li>Pain when biting</li>
-          <li>Sensitivity that does not settle after a few weeks</li>
-        </ul>
-        <p class="ai-body" style="margin-top:18px;">[+971 4 XXX XXXX]</p>
+        <h2 class="section-heading-serif">Things to know</h2>
+        <p class="ai-intro">Veneers usually involve removing a small amount of enamel, which cannot be replaced. Your dentist will explain what applies to you.</p>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-media"><img src="/assets/porcelain-veneers-shade-check.jpg" alt="Dentist checking the shade of porcelain veneers with a patient" style="object-position:50% 45%;" /></div>
+        <div class="ai-suit-lists">
+          <ul class="ai-list">
+            <li>Temporary sensitivity to hot and cold</li>
+            <li>A veneer can chip or come loose</li>
+            <li>Enamel removed for veneers cannot be replaced</li>
+            <li>Veneers may need replacing over time</li>
+          </ul>
+          <h3 class="ai-h3 di-sub">Call the clinic if you have</h3>
+          <ul class="ai-list">
+            <li>A veneer that is loose or has come off</li>
+            <li>Pain when biting</li>
+            <li>Sensitivity that does not settle after a few weeks</li>
+          </ul>
+          <p class="ai-body" style="margin-top:18px;">[+971 4 XXX XXXX]</p>
+        </div>
       </div>
     </section>
 
@@ -105,6 +113,7 @@
       <div class="ai-section-head">
         <p class="eyebrow dark">Aftercare</p>
         <h2 class="section-heading-serif">Looking after your smile</h2>
+        <p class="ai-intro">Good care helps your veneers last. Your dentist will give you personal instructions after treatment.</p>
       </div>
       <div class="ai-wrap di-care">
         <div><div class="editorial-card step-media"><img src="/assets/interiors/lounge-arch-glass.jpg" alt="Relaxing in the lounge" loading="lazy" /></div><h3 class="ai-h3">First 24 hours</h3><ul class="ai-list">
