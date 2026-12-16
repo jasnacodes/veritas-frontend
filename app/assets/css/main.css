@@ -4218,3 +4218,14 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 @media (prefers-reduced-motion: reduce) {
   .ai-push-media:hover img, .ai-suit-media:hover img, .editorial-card:hover img { animation: none; }
 }
+
+/* Dental Implants procedure: step title and text sit on the picture, in white */
+.di-steps-over .step-media { margin-bottom: 0; }
+.di-steps-over .card-scrim { background: linear-gradient(to top, rgba(20, 22, 24, 0.78) 0%, rgba(20, 22, 24, 0.45) 45%, rgba(20, 22, 24, 0) 75%); }
+.di-steps-over .step-over-text { position: absolute; left: 20px; right: 20px; bottom: 22px; text-align: center; z-index: 2; pointer-events: none; }
+.di-steps-over .step-over-text .ai-h3 { font-size: 1.25rem; color: var(--bg-white); margin-bottom: 6px; }
+.di-steps-over .step-over-text p { font-size: 0.875rem; line-height: 1.6; color: var(--bg-white); margin: 0; }
+@media (max-width: 640px) {
+  .di-steps-over .step-over-text { left: 16px; right: 16px; bottom: 16px; }
+  .di-steps-over .step-over-text p { font-size: 0.8125rem; line-height: 1.5; }
+}
