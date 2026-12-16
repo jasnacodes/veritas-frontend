@@ -3,7 +3,7 @@
 <template>
   <main v-if="doctor" class="gd-main">
     <section class="gd-wrap" aria-label="Verify your email">
-      <NuxtLink v-if="!refCode" to="/book/details" class="gd-back sweeping-link dark">&larr; Back to guest details</NuxtLink>
+      <NuxtLink v-if="!refCode" :to="{ path: '/book', query: { doctor: booking.doctor } }" class="gd-back sweeping-link dark">&larr; Back to your details</NuxtLink>
 
       <div class="gd-grid">
         <!-- Confirmation -->
@@ -35,7 +35,7 @@
               <button type="button" class="sweeping-link dark gd-switch-btn" :disabled="wait > 0" @click="resend">Resend code</button>
               <span class="vf-timer">{{ timerText }}</span>
             </p>
-            <NuxtLink to="/book/details" class="sweeping-link dark">Change email</NuxtLink>
+            <NuxtLink :to="{ path: '/book', query: { doctor: booking.doctor } }" class="sweeping-link dark">Change email</NuxtLink>
           </div>
           <p v-if="!usingLaravel" class="vf-demo">[Sample API: any 6 digits will verify.]</p>
         </div>
@@ -81,7 +81,7 @@ onMounted(async () => {
   load()
   booking.value = { ...state.value }
   if (!hasAppointment.value) return navigateTo('/doctors', { replace: true })
-  if (!booking.value.guest?.email) return navigateTo('/book/details', { replace: true })
+  if (!booking.value.guest?.email) return navigateTo({ path: '/book', query: { doctor: booking.value.doctor } }, { replace: true })
   try {
     doctor.value = await api.getDoctor(booking.value.doctor)
   } catch {

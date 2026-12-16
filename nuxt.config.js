@@ -54,16 +54,16 @@ export default defineNuxtConfig({
 
     // SSR: managed in Filament, must update instantly
     '/doctors': { ssr: true },
+    '/book': { ssr: true },
     '/book/**': { ssr: true },
 
     // CSR: private steps, no SEO value
-    '/book/details': { ssr: false },
     '/book/verify': { ssr: false },
 
     // Old prototype addresses keep working
     '/index.html': { redirect: '/' },
-    '/book.html': { redirect: '/doctors' },
-    '/guest-details.html': { redirect: '/doctors' },
+    '/book.html': { redirect: '/book' },
+    '/guest-details.html': { redirect: '/book' },
     '/verify.html': { redirect: '/doctors' },
     '/advanced-implantology.html': { redirect: '/advanced-implantology' },
     '/aesthetic-dentistry.html': { redirect: '/aesthetic-dentistry' },
