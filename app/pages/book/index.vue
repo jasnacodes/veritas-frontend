@@ -15,7 +15,17 @@
       <div v-if="doctor" class="dior-booking-container">
         <SpecialistPanel :doctor="doctor" :summary="summary" :selected="treatment" @pick="treatment = $event" />
 
-        <div id="booking-form-container">
+        <!-- Phone (640px and below): this block is a bottom sheet that slides up when "Book Appointment" is tapped.
+             Tablet and desktop show it beside the doctor details as before. -->
+        <div
+          id="booking-form-container"
+          :class="{ 'is-open': sheetOpen }"
+          :role="isPhone ? 'dialog' : null"
+          :aria-modal="isPhone && sheetOpen ? 'true' : null"
+          aria-label="Reservation details"
+          @keydown.esc="closeSheet"
+        >
+          <button ref="closeBtn" type="button" class="bk-sheet-close" aria-label="Close reservation details" @click="closeSheet">&times;</button>
           <h2 class="dior-form-heading">Reservation Details</h2>
           <p class="dior-required-note">*Required fields</p>
 
@@ -58,7 +68,7 @@
             <div class="dior-field-single">
               <span class="dior-underline-label" style="display:block; margin-bottom:8px;">*Available Suite Times (Dubai GST)</span>
               <ClientOnly>
-                <SlotPicker v-model="time" :doctor-id="doctorId" :date="date" />
+                <SlotPicker v-if="!isPhone || sheetOpen" v-model="time" :doctor-id="doctorId" :date="date" />
                 <template #fallback><div class="slot-grid"><p class="bk-no-slots">Checking availability…</p></div></template>
               </ClientOnly>
             </div>
@@ -71,6 +81,11 @@
             <p class="gd-error bk-error" role="alert">{{ error }}</p>
             <button type="submit" class="dior-btn-primary" style="min-width:160px;" >Proceed to Booking</button>
           </form>
+        </div>
+
+        <div class="bk-backdrop" :class="{ 'is-open': sheetOpen }" aria-hidden="true" @click="closeSheet" />
+        <div class="bk-open-bar">
+          <button type="button" class="dior-btn-primary" @click="openSheet">Book Appointment</button>
         </div>
       </div>
     </section>
@@ -122,6 +137,47 @@ const time = ref('')
 const invalid = ref('')
 const error = ref('')
 
+// Phone bottom sheet. Slots are only requested once the sheet is open.
+const isPhone = ref(false)
+const sheetOpen = ref(false)
+const closeBtn = ref(null)
+let phoneQuery = null
+
+function openSheet() {
+  if (sheetOpen.value) return
+  // Scroll the doctor card up under the header first, then lock the page.
+  // The sheet is 75% of the screen, or less if that would cover the card.
+  const card = document.querySelector('.dior-booking-doc-card')
+  if (card) {
+    card.scrollIntoView({ behavior: 'instant', block: 'start' })
+    const room = Math.round(card.getBoundingClientRect().bottom) + 8
+    document.getElementById('booking-form-container')?.style.setProperty('--bk-sheet-h', `min(75dvh, calc(100dvh - ${room}px))`)
+  }
+  sheetOpen.value = true
+  document.documentElement.classList.add('bk-lock')
+  history.pushState({ bk: 1 }, '', location.href)
+  nextTick(() => closeBtn.value?.focus({ preventScroll: true }))
+}
+
+function closeSheet(fromPop = false) {
+  if (!sheetOpen.value) return
+  sheetOpen.value = false
+  document.documentElement.classList.remove('bk-lock')
+  if (fromPop !== true && history.state?.bk) history.back()
+}
+
+const onPop = () => closeSheet(true)
+const onPhoneChange = () => {
+  isPhone.value = phoneQuery.matches
+  if (!phoneQuery.matches) closeSheet(false)
+}
+
+onBeforeUnmount(() => {
+  document.documentElement.classList.remove('bk-lock')
+  window.removeEventListener('popstate', onPop)
+  phoneQuery?.removeEventListener('change', onPhoneChange)
+})
+
 const titleOptions = ['Mr', 'Ms', 'Mrs', 'Dr'].map((v) => ({ value: v, label: v }))
 const treatmentOptions = computed(() => [...(doctor.value?.treatments || []), NOT_SURE_TREATMENT].map((v) => ({ value: v, label: v })))
 const summary = computed(() => (date.value ? `${date.value} · ${time.value || '—'} GST` : ''))
@@ -134,13 +190,22 @@ watch([() => form.first, () => form.last, treatment, time], () => {
 })
 
 onMounted(() => {
+  phoneQuery = window.matchMedia('(max-width: 640px)')
+  isPhone.value = phoneQuery.matches
+  phoneQuery.addEventListener('change', onPhoneChange)
+  window.addEventListener('popstate', onPop)
+
   // Coming back from the verify step keeps the earlier choices for the same doctor
   load()
   const b = booking.value
   if (b.doctor !== doctorId) return
   if (b.treatment) treatment.value = b.treatment
   if (b.date && b.date >= today) date.value = b.date
-  if (b.time) time.value = b.time
+  if (b.time) {
+    time.value = b.time
+    // Back from the details step on a phone: reopen the sheet with the choices filled in
+    if (isPhone.value) nextTick(openSheet)
+  }
   const g = b.guest
   if (g) {
     Object.assign(form, {
@@ -167,6 +232,8 @@ function check() {
   if (!bad) return true
   invalid.value = bad.key
   error.value = ['first', 'last'].includes(bad.key) && !form[bad.key].trim() ? 'Please fill in the highlighted field.' : bad.msg
+  // In the phone sheet the message can sit below the visible part: bring it into view
+  nextTick(() => document.querySelector('.bk-error')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
   return false
 }
 
@@ -184,6 +251,7 @@ function submit() {
     name: `${form.first.trim()} ${form.last.trim()}`,
     notes: form.notes.trim()
   })
+  closeSheet(true)
   navigateTo('/book/details')
 }
 </script>

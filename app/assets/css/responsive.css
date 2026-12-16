@@ -140,15 +140,9 @@ h1, h2, h3, h4, p, li, a, label {
   .ai-products-over .product-over-text { bottom: 18px; }
 }
 
-/* Booking page, tablet (641px to 1032px): doctor details on one side, booking
-   form on the other. A compact specialist card (round photo beside the name)
-   sits on top of the doctor details. */
-@media (min-width: 641px) and (max-width: 1032px) {
-  .dior-booking-container {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 32px;
-    align-items: start;
-  }
+/* Booking page, tablet and phone: a compact specialist card (round photo beside
+   the name). */
+@media (max-width: 1032px) {
   .dior-booking-aside { position: static; }
   .dior-booking-container .dior-booking-doc-card {
     display: grid;
@@ -157,6 +151,7 @@ h1, h2, h3, h4, p, li, a, label {
     gap: 0 16px;
     padding: 16px;
     margin-bottom: 24px;
+    scroll-margin-top: 88px;
   }
   .dior-booking-doc-card .dior-booking-doc-header { display: none; }
   .dior-booking-doc-card .dior-booking-doc-media {
@@ -167,33 +162,84 @@ h1, h2, h3, h4, p, li, a, label {
   .dior-booking-doc-card .dior-booking-doc-details { padding: 0; }
 }
 
-/* Booking page, phone: a small specialist card, then the Reservation Details
-   form, then the doctor details below it. */
+/* Tablet (641px to 1032px): doctor details on one side, booking form on the other. */
+@media (min-width: 641px) and (max-width: 1032px) {
+  .dior-booking-container {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .bk-sheet-close, .bk-backdrop, .bk-open-bar { display: none; }
+}
+@media (min-width: 1033px) {
+  .bk-sheet-close, .bk-backdrop, .bk-open-bar { display: none; }
+}
+
+/* Phone (640px and below): the doctor card and details show first, with a
+   Book Appointment bar fixed at the bottom. Tapping it slides the Reservation
+   Details up from the bottom as a sheet, 75% of the screen high. The doctor
+   card stays visible above the sheet. */
 @media (max-width: 640px) {
   .dior-booking-container { gap: 0; }
-  .dior-booking-aside { display: contents; }
+  .dior-booking-page { padding-bottom: 96px; }
 
-  .dior-booking-container .dior-booking-doc-card {
-    order: 0;
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    margin-bottom: 36px;
+  .bk-open-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg-white);
+    border-top: 1px solid var(--border-hairline);
   }
-  .dior-booking-doc-card .dior-booking-doc-header { grid-column: 1 / -1; }
-  .dior-booking-doc-card .dior-booking-doc-media {
-    grid-column: 1;
-    grid-row: 2;
-    width: 112px;
-    aspect-ratio: 3 / 4;
-  }
-  .dior-booking-doc-card .dior-booking-doc-details {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: center;
-    padding: 12px 20px;
-  }
+  .bk-open-bar .dior-btn-primary { width: 100%; }
 
-  .dior-booking-container #booking-form-container { order: 1; margin-bottom: 48px; }
-  .dior-booking-aside > :not(.dior-booking-doc-card) { order: 2; }
+  .bk-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(20, 22, 24, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s var(--ease-ui), visibility 0s linear 0.3s;
+  }
+  .bk-backdrop.is-open { opacity: 1; visibility: visible; transition: opacity 0.3s var(--ease-ui); }
+
+  .dior-booking-container #booking-form-container {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 80;
+    height: var(--bk-sheet-h, 75dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg-white);
+    padding: 28px 20px calc(24px + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -8px 32px rgba(20, 22, 24, 0.18);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.38s;
+  }
+  .dior-booking-container #booking-form-container.is-open {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .bk-sheet-close {
+    position: absolute;
+    top: 8px; right: 12px;
+    width: 40px; height: 40px;
+    background: none; border: 0;
+    font-size: 1.75rem; line-height: 1;
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+  #booking-form-container .dior-btn-primary {
+    position: sticky;
+    bottom: 0;
+  }
+  html.bk-lock, html.bk-lock body { overflow: hidden; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .dior-booking-container #booking-form-container,
+  .bk-backdrop { transition: none; }
 }
