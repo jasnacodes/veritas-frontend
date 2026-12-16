@@ -47,7 +47,7 @@
 
     <section id="process" class="ai-section">
       <div class="hero-section ai-banner">
-        <div class="hero-media-wrap"><img class="hero-media" src="/assets/interiors/oral-surgery-1.jpg" alt="Implant surgery suite at Veritas" style="object-position:center 60%;" /><div class="hero-scrim"></div></div>
+        <div class="hero-media-wrap"><img class="hero-media" src="/assets/interiors/implant-procedure-hero.jpg" alt="Dentist performing implant treatment on a patient with the X-ray on screen" style="object-position:center 35%;" /><div class="hero-scrim"></div></div>
         <div class="hero-overlay-content">
           <p class="eyebrow">The procedure</p>
           <h2 class="hero-title ai-banner-title">How it is done, step by step</h2>
