@@ -377,7 +377,6 @@
       <h2 class="section-heading-serif">Inside the 3D Suites &amp; Clinical Rituals</h2>
       <div class="grid-2-col">
         <div class="video-clip-card" data-mini-reel="dental">
-          <span class="video-clip-badge"><span class="live-pulse-dot"></span> Film I · Dental &amp; Oral Surgery</span>
           <div class="cinema-reel" id="mini-reel-1">
             <div class="reel-slide active"><img src="/assets/veritas-consultation.jpg" alt="Dental consultation suite" /></div>
             <div class="reel-slide"><img src="/assets/smile-design.jpg" alt="3D Smile design and veneers" /></div>
@@ -391,7 +390,6 @@
         </div>
 
         <div class="video-clip-card" data-mini-reel="derma">
-          <span class="video-clip-badge"><span class="live-pulse-dot"></span> Film II · Dermatology &amp; Lounges</span>
           <div class="cinema-reel" id="mini-reel-2">
             <div class="reel-slide active"><img src="/assets/veritas-lounge-clients.jpg" alt="VIP waiting lounge with clients" /></div>
             <div class="reel-slide"><img src="/assets/derma-atelier.jpg" alt="Dermatology suite" /></div>
