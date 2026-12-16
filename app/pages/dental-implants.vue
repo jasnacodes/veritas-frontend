@@ -64,7 +64,7 @@
       </div>
     </section>
 
-    <section id="prepare" class="ai-push ai-push-reverse ai-section">
+    <section id="prepare" class="ai-push ai-push-reverse ai-section ai-push-16x10">
       <div class="ai-push-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Specialist explaining how to prepare for implant treatment" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Before your procedure</p>

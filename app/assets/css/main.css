@@ -4178,10 +4178,12 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 .ai-push-16x10 .ai-push-copy { padding-top: 56px; padding-bottom: 56px; }
 @media (max-width: 1032px) {
   .ai-push-16x10 { grid-template-columns: 1fr 1fr; }
+  .ai-push-16x10.ai-push-reverse .ai-push-media { order: 2; }
   .ai-push-16x10 .ai-push-copy { padding: 32px 0; }
 }
 @media (max-width: 640px) {
   .ai-push-16x10 { grid-template-columns: 1fr; }
+  .ai-push-16x10.ai-push-reverse .ai-push-media { order: 0; }
   .ai-push-16x10 .ai-push-copy { padding: 36px 0 56px; }
 }
 
