@@ -41,7 +41,7 @@
             <li>Medical conditions or medicines</li>
           </ul>
         </div>
-        <div class="ai-suit-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Dentist discussing the smile plan" /></div>
+        <div class="ai-suit-media"><img src="/assets/interiors/veneers-preview-consult.jpg" alt="Dentist showing a patient a porcelain veneer smile preview on a tablet" /></div>
       </div>
     </section>
 
