@@ -4316,3 +4316,19 @@ body.ai-page main:not(.di-page) { gap: 72px; }
 /* Precautions on every treatment page: heading spacing follows the home page, like Suitability
    (10px label to title, 14px title to intro, 36px from the heading block to the picture) */
 .ai-page #precautions .ai-suit-grid { padding-top: 0; }
+
+/* Suitability lists: the point under the mouse (or finger) slides a little to the right, and slides back when you move on */
+.ai-page #suitability .ai-list li {
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), color 0.3s var(--ease-ui);
+  will-change: transform;
+}
+@media (hover: hover) {
+  .ai-page #suitability .ai-list li:hover { transform: translateX(10px); color: var(--ink-primary); }
+}
+@media (hover: none) {
+  .ai-page #suitability .ai-list li:active { transform: translateX(8px); color: var(--ink-primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-page #suitability .ai-list li { transition: none; }
+  .ai-page #suitability .ai-list li:hover, .ai-page #suitability .ai-list li:active { transform: none; }
+}
