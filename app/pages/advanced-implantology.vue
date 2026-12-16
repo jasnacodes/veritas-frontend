@@ -59,7 +59,7 @@
             <li>To see whether implant surgery is right for you, your practitioner will examine your mouth and review your X-rays.</li>
           </ul>
         </div>
-        <div class="ai-suit-media"><img src="/assets/interiors/dental-room-2-consult.jpg" alt="Reviewing the X-ray with the patient" /></div>
+        <div class="ai-suit-media"><img src="/assets/interiors/suite-xray-consult.jpg" alt="Dentist reviewing the X-ray with a patient in a consultation suite" /></div>
       </div>
     </section>
 
