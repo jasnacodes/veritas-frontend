@@ -4251,3 +4251,31 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 @media (min-width: 641px) and (max-width: 1032px) {
   .ai-page .ai-products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 24px !important; }   /* 3 in a row becomes 2 across, like home */
 }
+
+/* 50px of white above and below the picture block in the image-and-text sections
+   (Dental Implants and Advanced Implantology: overview, suitability, prepare, precautions, aftercare) */
+.ai-push-16x10 { padding-top: 50px; padding-bottom: 50px; }
+.ai-suit-grid { padding-top: 50px; padding-bottom: 50px; }
+
+/* Dental Implants page: 80px of white above and below the picture block */
+.di-page .ai-push-16x10 { padding-top: 80px; padding-bottom: 80px; }
+.di-page .ai-suit-grid { padding-top: 80px; padding-bottom: 80px; }
+
+/* Dental Implants page: no gap between sections, so no band of another colour shows between them.
+   The sections that had no padding of their own get some, so the text does not touch the next section. */
+body.ai-page main.di-page { gap: 0; }
+.di-page #process .ai-wrap { padding-bottom: 72px; }
+.di-page #aftercare { padding-bottom: 72px; }
+@media (max-width: 1032px) {
+  .di-page #process .ai-wrap { padding-bottom: 48px; }
+  .di-page #aftercare { padding-bottom: 48px; }
+}
+
+/* Dental Implants header: 80px of section background under the three facts, before the next section
+   (an earlier rule sets the bottom padding to 0 with !important, so this one needs it too) */
+.di-page .subpage-hero { padding-bottom: 80px !important; }
+
+/* Dental Implants page: sections alternate white and light grey (the header's grey), down to precautions:
+   overview white, suitability grey, how to prepare white, precautions grey */
+.di-page #overview, .di-page #prepare { background: var(--bg-white); }
+.di-page #suitability, .di-page #precautions { background: var(--bg-canvas); }

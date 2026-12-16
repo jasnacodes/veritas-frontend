@@ -1,5 +1,5 @@
 <template>
-  <main id="top">
+  <main id="top" class="di-page">
     <PageHero
       :crumbs="[{ label: 'HOME', to: '/' }, { label: 'TREATMENTS' }, { label: 'ADVANCED IMPLANTOLOGY', to: '/advanced-implantology' }]"
       eyebrow="DENTAL IMPLANTS"
