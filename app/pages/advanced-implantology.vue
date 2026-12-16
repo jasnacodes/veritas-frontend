@@ -22,27 +22,6 @@
       </div>
     </section>
 
-    <!-- One-stage or two-phase: two big editorial images -->
-    <section id="options" class="ai-section ai-duo-wrap">
-      <div class="ai-section-head">
-        <p class="eyebrow dark">Treatment options</p>
-        <h2 class="section-heading-serif">One stage or two phase</h2>
-        <p class="ai-intro">A distinction is made between one stage and two phase treatment.</p>
-      </div>
-      <div class="ai-duo">
-        <article class="ai-duo-item">
-          <div class="editorial-card ai-tall"><img src="/assets/implantology/treatment-room.jpg" alt="Specialist examining a patient in the treatment room" style="object-position:62% center" /><div class="card-scrim"></div>
-            <div class="card-overlay-bottom"><h3 class="campaign-split-title">One stage procedure</h3></div></div>
-          <p class="ai-body ai-duo-text">The implant is placed in a single treatment. It has a part anchored in the bone and a part that protrudes above the gum, forming one unit. After a certain period, a crown, bridge or denture is made on the protruding part.</p>
-        </article>
-        <article class="ai-duo-item">
-          <div class="editorial-card ai-tall"><img src="/assets/interiors/dermatology-suite.jpg" alt="Private planning office" /><div class="card-scrim"></div>
-            <div class="card-overlay-bottom"><h3 class="campaign-split-title">Two phase treatment</h3></div></div>
-          <p class="ai-body ai-duo-text">In the first phase the implant is placed in the bone and covered with gum tissue again. Several months later, once it has integrated into the bone, a post (abutment) is placed on it. A few weeks after that, the crown, bridge or denture is placed on the abutment.</p>
-        </article>
-      </div>
-    </section>
-
     <!-- Available treatments: Dior product grid with big portrait images -->
     <section id="treatments" class="ai-section ai-grid-wrap">
       <div class="ai-section-head">
@@ -50,27 +29,18 @@
         <h2 class="section-heading-serif">Available treatment options</h2>
         <p class="ai-intro ai-note">Only treatments offered at Veritas Clinic are listed. [Confirm list with the clinic.]</p>
       </div>
-      <div class="ai-products">
+      <div class="ai-products ai-products-over">
         <article class="ai-product" id="dental-implants">
-          <div class="editorial-card ai-portrait"><img src="/assets/implantology/dental-suite-1-v2.jpg" alt="Dentist with a smiling patient in the Veritas dental suite" style="object-position:72% center" /></div>
-          <p class="ai-product-eyebrow">Implants / Tooth replacement</p>
-          <h3 class="ai-product-title">Dental Implants</h3>
-          <p class="ai-product-desc">A titanium implant that replaces the root of a missing tooth and supports a crown, bridge or denture.</p>
-          <NuxtLink to="/dental-implants" class="sweeping-link dark">Explore more</NuxtLink>
+          <div class="editorial-card ai-portrait"><img src="/assets/implantology/dental-suite-1-v2.jpg" alt="Dentist with a smiling patient in the Veritas dental suite" style="object-position:72% center" /><div class="card-scrim"></div>
+            <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Tooth replacement</p><h3 class="ai-product-title">Dental Implants</h3><NuxtLink to="/dental-implants" class="sweeping-link light">Explore more</NuxtLink></div></div>
         </article>
         <article class="ai-product" id="full-mouth">
-          <div class="editorial-card ai-portrait"><img src="/assets/veritas-consultation.jpg" alt="Specialist explaining a 3D scan of the teeth to a patient" style="object-position:47% center" /></div>
-          <p class="ai-product-eyebrow">Implants / Full arch</p>
-          <h3 class="ai-product-title">Full Mouth Dental Implants</h3>
-          <p class="ai-product-desc">A fixed set of teeth on implants for patients missing most or all of their teeth.</p>
-          <NuxtLink to="/doctors" class="sweeping-link dark">Explore more</NuxtLink>
+          <div class="editorial-card ai-portrait"><img src="/assets/veritas-consultation.jpg" alt="Specialist explaining a 3D scan of the teeth to a patient" style="object-position:47% center" /><div class="card-scrim"></div>
+            <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Full arch</p><h3 class="ai-product-title">Full Mouth Dental Implants</h3><NuxtLink to="/doctors" class="sweeping-link light">Explore more</NuxtLink></div></div>
         </article>
         <article class="ai-product" id="same-day">
-          <div class="editorial-card ai-portrait"><img src="/assets/implantology/hero-same-day-implants.jpg" alt="Same-day dental implants" /></div>
-          <p class="ai-product-eyebrow">Implants / Immediate</p>
-          <h3 class="ai-product-title">Same Day Dental Implants</h3>
-          <p class="ai-product-desc">Implant placement with temporary teeth fitted on the same day, when your bone and gums are suitable.</p>
-          <NuxtLink to="/doctors" class="sweeping-link dark">Explore more</NuxtLink>
+          <div class="editorial-card ai-portrait"><img src="/assets/implantology/hero-same-day-implants.jpg" alt="Same-day dental implants" /><div class="card-scrim"></div>
+            <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Immediate</p><h3 class="ai-product-title">Same Day Dental Implants</h3><NuxtLink to="/doctors" class="sweeping-link light">Explore more</NuxtLink></div></div>
         </article>
       </div>
     </section>
@@ -136,7 +106,6 @@
         <div class="ai-suit-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Patient talking with the implant dentist about aftercare" /></div>
         <div class="ai-suit-lists">
           <p class="ai-body">Plaque and tartar on the implant and on the crown, bridge or prosthesis can inflame the gums around it. Left untreated, this can lead to bone loss and loss of the implant.</p>
-          <p class="ai-body">That is why clear instructions on cleaning your implants, mouth and prosthesis are part of the treatment. A dental hygienist usually checks your home care regularly and adjusts it where needed.</p>
           <div class="ai-timeline">
           <div><p class="ai-time">First 2.5 months</p><p>No load on the implant while it integrates and heals.</p></div>
           <div><p class="ai-time">After 4 months</p><p>The implant is sufficiently integrated.</p></div>
