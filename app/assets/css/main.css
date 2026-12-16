@@ -4166,3 +4166,17 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
   .dior-info-grid > :nth-child(3) { grid-column: auto; }
   .dior-info-inner { padding: 32px 16px 44px; }
 }
+
+/* Overview image (Dental Implants) uses the same size as the home page 2-in-a-row cards:
+   16:10, 24px side space, 24px gap. Desktop 684x428, tablet 348x218 (side by side), mobile 342x214 (stacked). */
+.ai-push-16x10 { min-height: 0; max-width: 1480px; margin-left: auto; margin-right: auto; padding: 0 24px; column-gap: 24px; }
+.ai-push-16x10 .ai-push-media { aspect-ratio: 16 / 10; min-height: 0; align-self: center; }
+.ai-push-16x10 .ai-push-copy { padding-top: 56px; padding-bottom: 56px; }
+@media (max-width: 1032px) {
+  .ai-push-16x10 { grid-template-columns: 1fr 1fr; }
+  .ai-push-16x10 .ai-push-copy { padding: 32px 0; }
+}
+@media (max-width: 640px) {
+  .ai-push-16x10 { grid-template-columns: 1fr; }
+  .ai-push-16x10 .ai-push-copy { padding: 36px 0 56px; }
+}

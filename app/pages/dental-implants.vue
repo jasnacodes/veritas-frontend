@@ -9,7 +9,7 @@
       :facts="['Replaces one, several or all teeth', 'Planned on a 3D scan', 'Local anaesthesia, sedation available']"
     />
 
-    <section id="overview" class="ai-push ai-section">
+    <section id="overview" class="ai-push ai-section ai-push-16x10">
       <div class="ai-push-media"><img src="/assets/implantology/hero-dental-implants.jpg" alt="Dental implant treatment at Veritas" style="object-position:60% 50%;" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
