@@ -4307,3 +4307,8 @@ body.ai-page main:not(.di-page) { gap: 72px; }
 
 /* Aftercare columns: no extra top padding, so the space under the heading is the home page 36px */
 .ai-page .ai-wrap.di-care { padding-top: 0; }
+
+/* Suitability on all six treatment pages: heading spacing follows the home page.
+   Small label 10px above the title, 36px from the title (or its intro line) to the content below. */
+.ai-page #suitability .ai-suit-grid { padding-top: 0; }
+.ai-page #suitability .ai-push-copy .ai-h2 { margin-bottom: 36px; }
