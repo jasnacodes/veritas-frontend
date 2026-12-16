@@ -1,5 +1,5 @@
 <template>
-  <main id="top">
+  <main id="top" class="ad-page ma-page">
     <!-- Page header (same style as the Doctors page) -->
     <PageHero
       :crumbs="[{ label: 'HOME', to: '/' }, { label: 'TREATMENTS' }]"
@@ -9,7 +9,7 @@
       label="Medical Aesthetics"
     />
 
-    <section id="overview" class="ai-push ai-section">
+    <section id="overview" class="ai-push ai-section ai-push-16x10">
       <div class="ai-push-media"><img src="/assets/derma-atelier.jpg" alt="Dermatology atelier at Veritas" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
@@ -52,20 +52,16 @@
       </div>
     </section>
 
-    <section id="suitability" class="ai-section ai-suit">
-      <div class="ai-section-head">
+    <section id="suitability" class="ai-push ai-push-reverse ai-section ai-push-16x10">
+      <div class="ai-push-media"><img src="/assets/veritas-lounge-clients.jpg" alt="Clients relaxing in the Veritas lounge" /></div>
+      <div class="ai-push-copy">
         <p class="eyebrow dark">Suitability</p>
-        <h2 class="section-heading-serif">Who is medical aesthetics for?</h2>
-      </div>
-      <div class="ai-suit-grid">
-        <div class="ai-suit-lists">
-          <ul class="ai-list">
+        <h2 class="ai-h2">Who is medical aesthetics for?</h2>
+        <ul class="ai-list">
             <li>Adults who want to refresh their appearance or improve skin concerns such as lines, volume loss, acne or pigmentation.</li>
             <li>Some treatments are not suitable during pregnancy or breastfeeding, or with certain medical conditions. Tell us about your health and medicines.</li>
             <li>At your consultation the doctor assesses your skin and explains which treatments, if any, are right for you.</li>
           </ul>
-        </div>
-        <div class="ai-suit-media"><img src="/assets/veritas-lounge-clients.jpg" alt="Clients relaxing in the Veritas lounge" /></div>
       </div>
     </section>
 
@@ -93,7 +89,7 @@
         <p class="eyebrow dark">The suites</p>
         <h2 class="section-heading-serif">Inside our skin suites</h2>
       </div>
-      <div class="ai-gallery ai-gallery-2 ai-gallery-tall">
+      <div class="ai-gallery ai-gallery-2">
         <figure class="editorial-card"><img src="/assets/hero-clinic.jpg" alt="Calm recovery lounge at Veritas" /><div class="card-scrim"></div>
           <figcaption class="card-overlay-bottom"><span class="card-label-title">Recovery Lounge</span></figcaption></figure>
         <figure class="editorial-card"><img src="/assets/interiors/lounge-dutch-excellence.jpg" alt="Veritas lounge" /><div class="card-scrim"></div>
@@ -101,17 +97,21 @@
       </div>
     </section>
 
-    <section id="aftercare" class="ai-push ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/dermatology-suite.jpg" alt="Patient talking with the doctor about aftercare" /></div>
-      <div class="ai-push-copy">
+    <section id="aftercare" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Aftercare</p>
-        <h2 class="ai-h2">Caring for your skin after treatment</h2>
-        <p class="ai-body">Mild redness, swelling or small bruises can appear after injections or skin treatments. These usually settle within a few days.</p>
-        <p class="ai-body">Protect your skin with sunscreen, follow the aftercare advice the doctor gives you, and contact us if anything worries you.</p>
-        <div class="ai-timeline">
+        <h2 class="section-heading-serif">Caring for your skin after treatment</h2>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-media"><img src="/assets/interiors/dermatology-suite.jpg" alt="Patient talking with the doctor about aftercare" /></div>
+        <div class="ai-suit-lists">
+          <p class="ai-body">Mild redness, swelling or small bruises can appear after injections or skin treatments. These usually settle within a few days.</p>
+          <p class="ai-body">Protect your skin with sunscreen, follow the aftercare advice the doctor gives you, and contact us if anything worries you.</p>
+          <div class="ai-timeline">
           <div><p class="ai-time">First 24 hours</p><p>No intense exercise, sauna or massaging the treated area.</p></div>
           <div><p class="ai-time">After 2 weeks</p><p>Anti wrinkle results are fully visible; review visit.</p></div>
           <div><p class="ai-time">Every 3 to 6 months</p><p>Maintenance treatments, depending on the treatment.</p></div>
+        </div>
         </div>
       </div>
     </section>

@@ -4294,3 +4294,13 @@ body.ai-page main.di-page { gap: 0; }
 @media (max-width: 640px) {
   .ai-products-over .product-over-text { left: 16px; right: 16px; bottom: 18px; }
 }
+
+/* All treatment pages: heading spacing follows the home page.
+   72px above a section, 10px from the small label to the title, 36px from the title to the content.
+   (Dental Implants and Porcelain Veneers keep no gap between sections, so their sections touch; the section's own
+   72px top padding gives the same space above the heading.) */
+body.ai-page main:not(.di-page) { gap: 72px; }
+.ai-page .ai-suit { padding-top: 72px; }
+.ai-page .ai-section-head { margin-bottom: 0; }
+.ai-page .ai-section-head .section-heading-serif { margin-bottom: 36px; }
+.ai-page .ai-section-head .ai-intro { margin: -22px auto 36px; }
