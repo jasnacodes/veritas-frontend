@@ -4349,3 +4349,30 @@ body.ai-page main:not(.di-page) { gap: 72px; }
 .di-steps-over .step-over-text {
   text-shadow: 0 0 2px rgba(20, 22, 24, 0.85), 0 1px 4px rgba(20, 22, 24, 0.8), 0 2px 14px rgba(20, 22, 24, 0.75);
 }
+
+/* Our Doctors: the whole card is the same size as the home page "3 in a row" images (3:4).
+   The name and buttons sit on the photo. An opened profile keeps its own layout. */
+.doctors-grid { align-items: start; }
+.doctors-grid .doctor-card:not(.is-expanded) { position: relative; aspect-ratio: 3 / 4; border: 0; overflow: hidden; }
+.doctors-grid .doctor-card:not(.is-expanded) .doctor-card-media { position: absolute !important; inset: 0; aspect-ratio: auto; }  /* the card sets position inline */
+.doctors-grid .doctor-card:not(.is-expanded) .doctor-card-body {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  padding: 72px 24px 22px;
+  background: linear-gradient(to top, rgba(20, 22, 24, 0.85) 0%, rgba(20, 22, 24, 0.62) 55%, rgba(20, 22, 24, 0) 100%);
+}
+.doctors-grid .doctor-card:not(.is-expanded) .doctor-eyebrow,
+.doctors-grid .doctor-card:not(.is-expanded) .doctor-name,
+.doctors-grid .doctor-card:not(.is-expanded) .doctor-role,
+.doctors-grid .doctor-card:not(.is-expanded) .more-info-arrow-btn { color: var(--bg-white); }
+.doctors-grid .doctor-card:not(.is-expanded) .more-info-arrow-btn { background-image: linear-gradient(var(--bg-white), var(--bg-white)); }
+.doctors-grid .doctor-card:not(.is-expanded) .doctor-book-btn { background: var(--bg-white); color: var(--ink-primary); }
+/* Narrow tablet cards: only the name and buttons, so the face stays clear */
+@media (min-width: 641px) and (max-width: 1032px) {
+  .doctors-grid .doctor-card:not(.is-expanded) .doctor-eyebrow,
+  .doctors-grid .doctor-card:not(.is-expanded) .doctor-role { display: none; }
+  .doctors-grid .doctor-card:not(.is-expanded) .doctor-card-body { padding: 48px 12px 14px; }
+  .doctors-grid .doctor-card:not(.is-expanded) .doctor-name { font-size: 1.0625rem; line-height: 1.25; }
+  .doctors-grid .doctor-card:not(.is-expanded) .doctor-card-actions { flex-wrap: wrap; gap: 8px; }
+}
