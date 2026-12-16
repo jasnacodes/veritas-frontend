@@ -4,10 +4,10 @@
 <template>
   <main>
     <section class="subpage-hero white-hero" style="padding: 132px 24px 52px;" aria-label="Book a private consultation">
-      <p class="eyebrow dark">PRIVATE CONCIERGE RESERVATION · VERITAS POLYCLINIC DUBAI</p>
+      <p class="eyebrow dark">PRIVATE CONSULTATION · VERITAS POLYCLINIC DUBAI</p>
       <h1 class="subpage-title">Book a Private Consultation</h1>
       <p class="subpage-subtitle">
-        Select your specialist, check live Dubai suite availability, and reserve your preferred Male or Female VIP lounge.
+        Select your specialist, check live Dubai suite availability, and reserve your preferred time slot.
       </p>
     </section>
 
@@ -34,15 +34,11 @@
               <UnderlineField id="booking-last-input" v-model="form.last" label="*Last Name" hide-label placeholder="*Last Name" autocomplete="family-name" :maxlength="40" :invalid="invalid === 'last'" :filter="lettersOnly" />
             </div>
 
-            <div class="dior-field-row-2">
+            <div class="dior-field-single">
               <div class="dior-underline-field">
                 <label id="booking-doctor-label">*Specialist</label>
                 <p class="dior-locked-value" aria-labelledby="booking-doctor-label">{{ doctor.name }}</p>
                 <NuxtLink to="/doctors" class="sweeping-link dark dior-change-doctor">Choose a different doctor</NuxtLink>
-              </div>
-              <div class="dior-underline-field">
-                <label id="booking-lounge-label">*Preferred Lounge</label>
-                <DiorSelect v-model="form.lounge" :options="loungeOptions" labelledby="booking-lounge-label" />
               </div>
             </div>
 
@@ -69,10 +65,10 @@
               </ClientOnly>
             </div>
 
-            <div class="dior-field-single">
+            <!-- <div class="dior-field-single">
               <UnderlineField id="booking-notes-input" v-model="form.notes" label="Your message (optional)" textarea :maxlength="360" placeholder="Share any clinical goals, preferred language, or valet arrival notes..." />
               <p class="char-counter">{{ 360 - form.notes.length }} characters or less are remaining</p>
-            </div>
+            </div> -->
 
             <p class="gd-error bk-error" role="alert">{{ error }}</p>
             <button type="submit" class="dior-btn-primary" style="min-width:160px;" :disabled="sending">{{ sending ? 'Sending…' : 'Submit' }}</button>
@@ -111,7 +107,7 @@ const tomorrow = (() => {
   return d.toISOString().slice(0, 10)
 })()
 
-const form = reactive({ title: 'Mr', first: '', last: '', email: '', phone: '', lounge: 'Female VIP Lounge', notes: '' })
+const form = reactive({ title: 'Mr', first: '', last: '', email: '', phone: '', notes: '' })
 const treatment = ref('')
 const date = ref(tomorrow)
 const time = ref('')
@@ -120,9 +116,8 @@ const error = ref('')
 const sending = ref(false)
 
 const titleOptions = ['Mr', 'Ms', 'Mrs', 'Dr'].map((v) => ({ value: v, label: v }))
-const loungeOptions = ['Female VIP Lounge', 'Male VIP Lounge', 'Private Consultation Office'].map((v) => ({ value: v, label: v }))
 const treatmentOptions = computed(() => [...(doctor.value?.treatments || []), NOT_SURE_TREATMENT].map((v) => ({ value: v, label: v })))
-const summary = computed(() => (date.value ? `${date.value} · ${time.value || '—'} GST · ${form.lounge}` : ''))
+const summary = computed(() => (date.value ? `${date.value} · ${time.value || '—'} GST` : ''))
 
 const lettersOnly = (v) => v.replace(/[^A-Za-zÀ-ɏ؀-ۿ .'-]/g, '')
 const numbersOnly = (v) => v.replace(/(?!^\+)[^0-9 ]/g, '')
@@ -148,7 +143,6 @@ onMounted(() => {
       last: g.lastName || '',
       email: g.email || '',
       phone: g.phone || '',
-      lounge: g.lounge || form.lounge,
       notes: g.notes || ''
     })
   }
@@ -186,7 +180,6 @@ async function submit() {
     name: `${form.first.trim()} ${form.last.trim()}`,
     phone: formatUaeMobile(form.phone),
     email: form.email.trim(),
-    lounge: form.lounge,
     notes: form.notes.trim()
   }
   const appointment = { doctor: doctorId, treatment: treatment.value, date: date.value, time: time.value }
