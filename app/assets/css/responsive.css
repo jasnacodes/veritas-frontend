@@ -113,13 +113,16 @@ h1, h2, h3, h4, p, li, a, label {
   .tap-target { min-height: 44px; min-width: 44px; }
 }
 
-/* Tablet: the side-by-side image grows to the height of the text next to it,
-   so there is no empty space above or below the picture. Phones stack the
-   image at 16:10 and desktop keeps 16:10, so neither is changed. */
+/* Tablet (768 and 1024): wherever an image sits beside text, the image grows
+   to the full height of the text, so the text never runs past the picture.
+   The picture never gets shorter than about 16:10. Phones stack the image at
+   16:10 and desktop keeps 16:10, so neither is changed. */
 @media (min-width: 641px) and (max-width: 1032px) {
-  .ai-push-16x10 .ai-push-media {
+  .ai-push-16x10 .ai-push-media,
+  .ai-suit-grid .ai-suit-media {
     align-self: stretch;
     aspect-ratio: auto;
-    min-height: 218px;
+    min-height: 30vw;
   }
+  .ai-suit-grid { align-items: stretch; }
 }
