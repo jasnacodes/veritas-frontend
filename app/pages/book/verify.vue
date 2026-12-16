@@ -5,13 +5,13 @@
     <section class="gd-wrap" aria-label="Verify your email">
       <NuxtLink v-if="!refCode" to="/book/details" class="gd-back sweeping-link dark">&larr; Back to your details</NuxtLink>
 
-      <div class="gd-grid">
+      <div class="gd-grid gd-solo">
         <!-- Confirmation -->
         <div v-if="refCode" class="gd-done vf-done">
           <span class="vf-tick" aria-hidden="true" />
           <p class="gd-appt-eyebrow">RESERVATION CONFIRMED · {{ refCode }}</p>
           <h1 class="gd-title" style="margin-top:12px;">{{ guestName ? 'THANK YOU, ' + guestName.toUpperCase() : 'WELCOME BACK' }}</h1>
-          <p class="gd-sub" style="max-width:440px; margin:12px 0 32px;">
+          <p class="gd-sub" style="max-width:440px; margin:12px auto 32px;">
             Your email is verified and your appointment with {{ doctor.name }} is reserved. Once the confirmation is ready, we will send the details to your WhatsApp.
           </p>
           <NuxtLink to="/" class="gd-btn" style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">Return to Veritas Home</NuxtLink>
@@ -40,7 +40,6 @@
           <p v-if="!usingLaravel" class="vf-demo">[Sample API: any 6 digits will verify.]</p>
         </div>
 
-        <AppointmentCard :doctor="doctor" :treatment="booking.treatment" :date="booking.date" :time="booking.time" />
       </div>
     </section>
   </main>

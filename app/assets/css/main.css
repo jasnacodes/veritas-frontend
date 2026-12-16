@@ -4124,3 +4124,27 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
   color: var(--ink-primary);
   padding-left: 20px;
 }
+
+/* Contact details step: white doctor card, as tall as the form so its bottom lines up with the Send Code button */
+.gd-appt { background: var(--bg-white); border: 1px solid var(--border-hairline); }
+@media (min-width: 901px) {
+  .gd-grid.is-matched { align-items: stretch; }
+  .gd-grid.is-matched .gd-appt { position: static; display: flex; flex-direction: column; }
+  .gd-grid.is-matched .gd-appt img { flex: 1 1 0; width: 100%; height: auto; min-height: 150px; aspect-ratio: auto; }
+}
+/* Card without the doctor's photo (contact details step) */
+.gd-appt.no-photo .gd-appt-body { padding: 28px 28px 30px; }
+@media (max-width: 900px) { .gd-appt.no-photo { display: block; } }
+
+/* Verify step has no card: one centred column */
+.gd-grid.gd-solo { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.gd-grid.gd-solo .gd-title, .gd-grid.gd-solo .gd-sub { text-align: center; }
+.gd-grid.gd-solo .gd-btn { align-self: center; }
+.gd-grid.gd-solo .vf-code { justify-content: center; }
+.gd-grid.gd-solo .vf-links { justify-content: space-between; }
+
+/* Confirmation message: centred, with room above */
+.gd-solo .vf-done { text-align: center; margin-top: 56px; }
+.gd-solo .vf-done .vf-tick { margin-left: auto; margin-right: auto; }
+.gd-solo .vf-done .gd-btn { display: inline-flex; margin: 0 auto; }
+@media (max-width: 640px) { .gd-solo .vf-done { margin-top: 28px; } }

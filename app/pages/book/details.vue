@@ -5,7 +5,7 @@
     <section class="gd-wrap" aria-label="Guest details">
       <NuxtLink :to="{ path: '/book', query: { doctor: doctor.id } }" class="gd-back sweeping-link dark">&larr; Change date or time</NuxtLink>
 
-      <div class="gd-grid">
+      <div class="gd-grid is-matched">
         <div>
           <h1 class="gd-title">{{ returning ? 'WELCOME BACK' : 'CONTACT DETAILS' }}</h1>
           <p class="gd-sub">
@@ -21,16 +21,16 @@
             <p class="gd-error" role="alert">{{ error }}</p>
             <button type="submit" class="gd-btn" :disabled="sending">{{ sending ? 'Sending…' : 'Send Code to Email' }}</button>
           </form>
-
-          <div class="gd-switch">
-            <p>{{ returning ? 'First visit to Veritas?' : 'Booked with us before?' }}</p>
-            <button type="button" class="sweeping-link dark gd-switch-btn" @click="toggleReturning">
-              {{ returning ? 'Enter your details' : 'Use your email' }}
-            </button>
-          </div>
         </div>
 
-        <AppointmentCard :doctor="doctor" :treatment="booking.treatment" :date="booking.date" :time="booking.time" />
+        <AppointmentCard :doctor="doctor" :photo="false" :treatment="booking.treatment" :date="booking.date" :time="booking.time" />
+      </div>
+
+      <div class="gd-switch">
+        <p>{{ returning ? 'First visit to Veritas?' : 'Booked with us before?' }}</p>
+        <button type="button" class="sweeping-link dark gd-switch-btn" @click="toggleReturning">
+          {{ returning ? 'Enter your details' : 'Use your email' }}
+        </button>
       </div>
     </section>
   </main>
