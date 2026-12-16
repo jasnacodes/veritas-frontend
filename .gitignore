@@ -1,9 +1,7 @@
 # ── Secrets: never commit ─────────────────────────────────────────
-# Environment files hold API URLs, keys and tokens. Only the example
-# file (no real values) is committed.
+# Environment files hold API URLs, keys and tokens. None are committed.
 .env
 .env.*
-!.env.example
 *.env
 
 # Keys, certificates and credential files
