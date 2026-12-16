@@ -4304,3 +4304,6 @@ body.ai-page main:not(.di-page) { gap: 72px; }
 .ai-page .ai-section-head { margin-bottom: 0; }
 .ai-page .ai-section-head .section-heading-serif { margin-bottom: 36px; }
 .ai-page .ai-section-head .ai-intro { margin: -22px auto 36px; }
+
+/* Aftercare columns: no extra top padding, so the space under the heading is the home page 36px */
+.ai-page .ai-wrap.di-care { padding-top: 0; }

@@ -1,4 +1,4 @@
-<!-- Left side menu: department switch, treatment categories, site links and the reduced-motion switch.
+<!-- Left side menu: treatment categories, site links and the reduced-motion switch.
      Categories with a submenu open the second-level panel (NavSubpanel). -->
 <template>
   <aside
@@ -22,7 +22,7 @@
     <div class="drawer-scroll">
       <nav class="drawer-categories" aria-label="Primary Categories">
         <ul>
-          <li v-for="item in drawerCategories[pillar]" :key="item.label">
+          <li v-for="item in categories" :key="item.label">
             <button
               class="drawer-cat-btn"
               :class="{ 'is-active': item.submenu && openMenu === item.submenu }"
@@ -60,22 +60,6 @@
         </li>
       </ul>
     </div>
-
-    <div class="drawer-pillar-footer">
-      <div class="pillar-pill-group" role="tablist" aria-label="Polyclinic Department">
-        <button
-          v-for="p in pillars"
-          :key="p.key"
-          class="pillar-pill"
-          :class="{ active: pillar === p.key }"
-          role="tab"
-          :aria-selected="String(pillar === p.key)"
-          @click="switchPillar(p.key)"
-        >
-          {{ p.label }}
-        </button>
-      </div>
-    </div>
   </aside>
 
   <NavSubpanel :menu-key="openMenu" @close="openMenu = null" @navigate="close" />
@@ -85,13 +69,10 @@
 import { drawerCategories } from '#shared/data/navigation'
 
 const ui = useUi()
-const pillar = ref('dental')
 const openMenu = ref(null)
 
-const pillars = [
-  { key: 'dental', label: 'Dentistry & Implants' },
-  { key: 'derma', label: 'Clinical Dermatology' }
-]
+// One list for every treatment area with its own panel (no Dentistry / Dermatology switch, no Vital & Sterilization Care link)
+const categories = [...drawerCategories.dental, ...drawerCategories.derma].filter((item) => item.submenu)
 
 function choose(item) {
   if (item.submenu) {
@@ -100,11 +81,6 @@ function choose(item) {
   }
   close()
   ui.openTreatment(item.targetId)
-}
-
-function switchPillar(key) {
-  pillar.value = key
-  openMenu.value = null
 }
 
 function close() {

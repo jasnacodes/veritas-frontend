@@ -96,7 +96,10 @@ function sizePhotos() {
     const roomW = room - colGap
     const panelR = panel.getBoundingClientRect()
     h = (panelR.height - gap * (n + 1)) / n
-    mediaTop.value = panelR.top + gap - media.getBoundingClientRect().top
+    // Work out where the photos start WITHOUT the margin already applied, so switching from one
+    // submenu to another gives the same 12px above the first photo as the first time the panel opens.
+    const appliedTop = parseFloat(getComputedStyle(media).marginTop) || 0
+    mediaTop.value = panelR.top + gap - (media.getBoundingClientRect().top - appliedTop)
     w = Math.min(h, roomW)
     h = Math.min(h, Math.round(w * 1.3))
   } else {

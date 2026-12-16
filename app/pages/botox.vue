@@ -1,5 +1,5 @@
 <template>
-  <main id="top">
+  <main id="top" class="di-page">
     <PageHero
       :crumbs="[{ label: 'HOME', to: '/' }, { label: 'TREATMENTS' }, { label: 'MEDICAL AESTHETICS', to: '/medical-aesthetics' }]"
       eyebrow="BOTOX"
@@ -9,7 +9,7 @@
       :facts="['Quick appointment', 'No downtime for most people', 'Doctor led, natural results']"
     />
 
-    <section id="overview" class="ai-push ai-section">
+    <section id="overview" class="ai-push ai-section ai-push-16x10">
       <div class="ai-push-media"><img src="/assets/veritas-smile-portrait.jpg" alt="Natural, refreshed look after treatment" style="object-position:50% 30%;" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
@@ -54,50 +54,58 @@
         </div>
       </div>
       <div class="ai-wrap">
-        <ol class="ai-steps di-steps-5 di-steps-2-3">
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/reception-emerald-wide.jpg" alt="Arrival at Veritas reception" loading="lazy" /></div><h3 class="ai-h3">Consultation</h3><p>Your goals, a facial assessment and your medical history.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/hero-clinic.jpg" alt="Calm consultation space" loading="lazy" /></div><h3 class="ai-h3">Treatment plan</h3><p>The areas and number of units, with costs in writing.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/lounge-arch-glass.jpg" alt="Preparing in the lounge" loading="lazy" /></div><h3 class="ai-h3">Preparation</h3><p>Skin is cleansed and the injection points are marked.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/vital-room.jpg" alt="Treatment with the doctor" loading="lazy" style="object-position:78% center" /></div><h3 class="ai-h3">Treatment</h3><p>Small injections with a fine needle, usually in a short visit. [confirm]</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Refreshed, natural result" loading="lazy" /></div><h3 class="ai-h3">Review</h3><p>A review after about two weeks to check the result. [confirm]</p></li>
+        <ol class="ai-steps di-steps-5 di-steps-2-3 di-steps-over">
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/reception-emerald-wide.jpg" alt="Arrival at Veritas reception" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Consultation</h3><p>Your goals, a facial assessment and your medical history.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/hero-clinic.jpg" alt="Calm consultation space" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Treatment plan</h3><p>The areas and number of units, with costs in writing.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/lounge-arch-glass.jpg" alt="Preparing in the lounge" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Preparation</h3><p>Skin is cleansed and the injection points are marked.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/vital-room.jpg" alt="Treatment with the doctor" loading="lazy" style="object-position:78% center" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Treatment</h3><p>Small injections with a fine needle, usually in a short visit. [confirm]</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Refreshed, natural result" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Review</h3><p>A review after about two weeks to check the result. [confirm]</p></div></div></li>
         </ol>
       </div>
     </section>
 
-    <section id="prepare" class="ai-push ai-push-reverse ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/private-office-consult.jpg" alt="Doctor reviewing your medical history and medicines before treatment" /></div>
-      <div class="ai-push-copy">
+    <section id="prepare" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Before your treatment</p>
-        <h2 class="ai-h2">How to prepare</h2>
-        <p class="ai-body">A little preparation helps your treatment go smoothly. Your doctor will give you personal instructions.</p>
-        <ul class="ai-list">
-          <li><strong class="di-li-t">Share your history.</strong> Tell us about any medicines, allergies and past treatments.</li>
-          <li><strong class="di-li-t">Avoid blood thinners if advised.</strong> Some supplements and painkillers can increase bruising; ask your doctor first.</li>
-          <li><strong class="di-li-t">Plan around events.</strong> Results take several days to appear, so book well before an event.</li>
-          <li><strong class="di-li-t">On the day.</strong> Arrive with clean skin and no makeup if possible.</li>
-        </ul>
+        <h2 class="section-heading-serif">How to prepare</h2>
+        <p class="ai-intro">A little preparation helps your treatment go smoothly. Your doctor will give you personal instructions.</p>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-lists">
+          <ul class="ai-list">
+    <li><strong class="di-li-t">Share your history.</strong> Tell us about any medicines, allergies and past treatments.</li>
+    <li><strong class="di-li-t">Avoid blood thinners if advised.</strong> Some supplements and painkillers can increase bruising; ask your doctor first.</li>
+    <li><strong class="di-li-t">Plan around events.</strong> Results take several days to appear, so book well before an event.</li>
+    <li><strong class="di-li-t">On the day.</strong> Arrive with clean skin and no makeup if possible.</li>
+  </ul>
+        </div>
+        <div class="ai-suit-media"><img src="/assets/interiors/private-office-consult.jpg" alt="Doctor reviewing your medical history and medicines before treatment" /></div>
       </div>
     </section>
 
-    <section id="precautions" class="ai-push ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/dermatology-suite.jpg" alt="Doctor explaining the precautions to a patient" /></div>
-      <div class="ai-push-copy">
+    <section id="precautions" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Precautions</p>
-        <h2 class="ai-h2">Things to know</h2>
-        <p class="ai-body">Botox is a medical treatment and must be given by a qualified doctor. Your doctor will explain what applies to you.</p>
-        <ul class="ai-list">
-          <li>Mild redness or bruising at injection points</li>
-          <li>Temporary headache</li>
-          <li>Uneven or heavier feeling in treated areas</li>
-          <li>Rarely, a drooping eyelid or brow</li>
-        </ul>
-        <h3 class="ai-h3 di-sub">Call the clinic if you have</h3>
-        <ul class="ai-list">
-          <li>Drooping of the eyelid or brow</li>
-          <li>Difficulty swallowing, speaking or breathing</li>
-          <li>Swelling or pain that worsens</li>
-        </ul>
-        <p class="ai-body" style="margin-top:18px;">[+971 4 XXX XXXX]</p>
+        <h2 class="section-heading-serif">Things to know</h2>
+        <p class="ai-intro">Botox is a medical treatment and must be given by a qualified doctor. Your doctor will explain what applies to you.</p>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-media"><img src="/assets/interiors/dermatology-suite.jpg" alt="Doctor explaining the precautions to a patient" /></div>
+        <div class="ai-suit-lists">
+          <ul class="ai-list">
+            <li>Mild redness or bruising at injection points</li>
+            <li>Temporary headache</li>
+            <li>Uneven or heavier feeling in treated areas</li>
+            <li>Rarely, a drooping eyelid or brow</li>
+          </ul>
+          <h3 class="ai-h3 di-sub">Call the clinic if you have</h3>
+          <ul class="ai-list">
+            <li>Drooping of the eyelid or brow</li>
+            <li>Difficulty swallowing, speaking or breathing</li>
+            <li>Swelling or pain that worsens</li>
+          </ul>
+          <p class="ai-body" style="margin-top:18px;">[+971 4 XXX XXXX]</p>
+        </div>
       </div>
     </section>
 
@@ -105,6 +113,7 @@
       <div class="ai-section-head">
         <p class="eyebrow dark">Aftercare</p>
         <h2 class="section-heading-serif">Looking after your skin</h2>
+        <p class="ai-intro">Good care in the first hours and days helps your result settle. Your doctor will give you personal instructions after treatment.</p>
       </div>
       <div class="ai-wrap di-care">
         <div><div class="editorial-card step-media"><img src="/assets/veritas-lounge-clients.jpg" alt="Resting after treatment" loading="lazy" /></div><h3 class="ai-h3">First 4 hours</h3><ul class="ai-list">

@@ -106,7 +106,6 @@
         <div class="ai-suit-media"><img src="/assets/interiors/dermatology-suite.jpg" alt="Patient talking with the doctor about aftercare" /></div>
         <div class="ai-suit-lists">
           <p class="ai-body">Mild redness, swelling or small bruises can appear after injections or skin treatments. These usually settle within a few days.</p>
-          <p class="ai-body">Protect your skin with sunscreen, follow the aftercare advice the doctor gives you, and contact us if anything worries you.</p>
           <div class="ai-timeline">
           <div><p class="ai-time">First 24 hours</p><p>No intense exercise, sauna or massaging the treated area.</p></div>
           <div><p class="ai-time">After 2 weeks</p><p>Anti wrinkle results are fully visible; review visit.</p></div>
