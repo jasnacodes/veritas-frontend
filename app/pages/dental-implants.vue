@@ -41,7 +41,7 @@
             <li>Limited bone in the jaw</li>
           </ul>
         </div>
-        <div class="ai-suit-media"><img src="/assets/interiors/dental-room-2-consult.jpg" alt="Dentist reviewing the scan with a patient" /></div>
+        <div class="ai-suit-media"><img src="/assets/interiors/implant-model-consult.jpg" alt="Dentist explaining a dental implant model and X-ray to a patient" /></div>
       </div>
     </section>
 

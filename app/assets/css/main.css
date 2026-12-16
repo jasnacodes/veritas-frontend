@@ -4333,3 +4333,21 @@ body.ai-page main:not(.di-page) { gap: 72px; }
   .ai-page #suitability .ai-list li { transition: none; }
   .ai-page #suitability .ai-list li:hover, .ai-page #suitability .ai-list li:active { transform: none; }
 }
+
+/* Aesthetic Dentistry treatment cards: the photos keep their original colour (no dark shade over them),
+   so the label, title and "Explore more" are dark to stay readable on the light photos. */
+.ad-page .ai-products-over .card-scrim { display: none; }
+.ad-page .ai-products-over .ai-product-eyebrow { color: var(--ink-hover); }
+.ad-page .ai-products-over .ai-product-title { color: var(--ink-primary); }
+.ad-page .ai-products-over .sweeping-link.light {
+  color: var(--ink-primary);
+  background-image: linear-gradient(var(--ink-primary), var(--ink-primary));
+}
+/* The Porcelain Veneers photo is dark behind the text (navy apron), so that card keeps white text */
+.ad-page #porcelain-veneers .ai-product-eyebrow { color: rgba(255, 255, 255, 0.9); }
+.ad-page #porcelain-veneers .ai-product-title { color: var(--bg-white); }
+.ad-page #porcelain-veneers .sweeping-link.light {
+  color: var(--bg-white);
+  background-image: linear-gradient(var(--bg-white), var(--bg-white));
+}
+.ad-page #porcelain-veneers .product-over-text { text-shadow: 0 1px 10px rgba(20, 22, 24, 0.55), 0 0 2px rgba(20, 22, 24, 0.35); }
