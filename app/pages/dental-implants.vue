@@ -109,6 +109,7 @@
       <div class="ai-section-head">
         <p class="eyebrow dark">Aftercare</p>
         <h2 class="section-heading-serif">Looking after your implant</h2>
+        <p class="ai-intro">Good care in the first days and weeks helps healing. Your dentist will give you personal instructions after treatment.</p>
       </div>
       <div class="ai-wrap di-care">
         <div><div class="editorial-card step-media"><img src="/assets/veritas-lounge-clients.jpg" alt="Resting in the lounge after treatment" loading="lazy" /></div><h3 class="ai-h3">First 24 hours</h3><ul class="ai-list">

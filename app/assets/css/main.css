@@ -4201,3 +4201,10 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
   .ai-suit-grid { grid-template-columns: 1fr; gap: 28px; }
   .ai-suit-media { order: -1; }
 }
+
+/* Aftercare (3 images): home page "3 in a row" shape, 3:3.85.
+   Desktop 3 across (448x575), tablet 2 across (about 348x447), phone 1 across (342x439). */
+.ai-page .di-care .step-media { aspect-ratio: 3 / 3.85; }
+@media (min-width: 641px) and (max-width: 1032px) {
+  .ai-page .ai-wrap.di-care { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 24px !important; }
+}
