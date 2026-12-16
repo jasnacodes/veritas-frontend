@@ -3455,8 +3455,9 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 /* Procedure (tablet): same sizes as the home page.
    2 wide pictures (16:10, 348x218), then the 3 below at the home "3 in a row" size (3:3.85, 2 across, about 348x447) */
 @media (min-width: 641px) and (max-width: 1032px) {
-  .ai-page .ai-steps.di-steps-2-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 24px !important; }
-  .ai-page .di-steps-2-3 > li { grid-column: auto; }
+  .ai-page .ai-steps.di-steps-2-3 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 36px 24px !important; }
+  .ai-page .di-steps-2-3 > li { grid-column: span 2; }
+  .ai-page .di-steps-2-3 > li:nth-child(-n+2) { grid-column: span 3; }
   .ai-page .di-steps-2-3 > li:nth-child(-n+2) .step-media { aspect-ratio: 16 / 10; }
 }
 /* Procedure (phone): one per row. The 2 wide pictures are 16:10 (342x214), the other 3 are 3:3.85 (342x439) */
@@ -4206,7 +4207,7 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
    Desktop 3 across (448x575), tablet 2 across (about 348x447), phone 1 across (342x439). */
 .ai-page .di-care .step-media { aspect-ratio: 3 / 3.85; }
 @media (min-width: 641px) and (max-width: 1032px) {
-  .ai-page .ai-wrap.di-care { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 24px !important; }
+  .ai-page .ai-wrap.di-care { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 36px 24px !important; }
 }
 
 /* Image hover: one smooth, slight zoom in when the mouse is on the picture, and a smooth zoom back out when it leaves.
@@ -4249,7 +4250,7 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 .ai-suit .sweeping-link { align-self: flex-start; margin-top: 8px; }
 .ai-suit-lists { display: flex; flex-direction: column; justify-content: center; }
 @media (min-width: 641px) and (max-width: 1032px) {
-  .ai-page .ai-products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 24px !important; }   /* 3 in a row becomes 2 across, like home */
+  .ai-page .ai-products { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 24px !important; }   /* 3 in a row stays 3 across on tablet */
 }
 
 /* 50px of white above and below the picture block in the image-and-text sections

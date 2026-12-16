@@ -126,3 +126,16 @@ h1, h2, h3, h4, p, li, a, label {
   }
   .ai-suit-grid { align-items: stretch; }
 }
+
+/* Treatment cards with the text on the photo (tablet and phone): only the
+   title and "Explore more" stay. The small label above the title is hidden
+   and the lines are tighter, so the text is not crowded on narrow cards. */
+@media (max-width: 1032px) {
+  .ai-products-over .ai-product-eyebrow { display: none; }
+  .ai-products-over .ai-product-title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .ai-products-over .product-over-text { bottom: 18px; }
+}
