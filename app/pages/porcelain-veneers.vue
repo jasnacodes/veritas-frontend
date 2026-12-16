@@ -19,25 +19,29 @@
       </div>
     </section>
 
-    <section id="suitability" class="ai-push ai-push-reverse ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Dentist discussing the smile plan" /></div>
-      <div class="ai-push-copy">
+    <section id="suitability" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Suitability</p>
-        <h2 class="ai-h2">Is this treatment right for you?</h2>
-        <p class="ai-body">Your dentist will confirm suitability at consultation. This is general information, not a diagnosis.</p>
-        <h3 class="ai-h3 di-sub">It may suit</h3>
-        <ul class="ai-list">
-          <li>Adults with discoloured teeth that do not respond to whitening</li>
-          <li>Patients with chipped, worn or uneven teeth</li>
-          <li>Patients with healthy teeth and gums</li>
-        </ul>
-        <h3 class="ai-h3 di-sub">Tell your dentist about</h3>
-        <ul class="ai-list">
-          <li>Teeth grinding or clenching</li>
-          <li>Tooth sensitivity</li>
-          <li>Gum problems or recent dental work</li>
-          <li>Medical conditions or medicines</li>
-        </ul>
+        <h2 class="section-heading-serif">Is this treatment right for you?</h2>
+        <p class="ai-intro">Your dentist will confirm suitability at consultation. This is general information, not a diagnosis.</p>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-lists">
+          <h3 class="ai-h3 di-sub">It may suit</h3>
+          <ul class="ai-list">
+            <li>Adults with discoloured teeth that do not respond to whitening</li>
+            <li>Patients with chipped, worn or uneven teeth</li>
+            <li>Patients with healthy teeth and gums</li>
+          </ul>
+          <h3 class="ai-h3 di-sub">Tell your dentist about</h3>
+          <ul class="ai-list">
+            <li>Teeth grinding or clenching</li>
+            <li>Tooth sensitivity</li>
+            <li>Gum problems or recent dental work</li>
+            <li>Medical conditions or medicines</li>
+          </ul>
+        </div>
+        <div class="ai-suit-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Dentist discussing the smile plan" /></div>
       </div>
     </section>
 

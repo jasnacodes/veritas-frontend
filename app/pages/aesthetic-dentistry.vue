@@ -1,5 +1,5 @@
 <template>
-  <main id="top">
+  <main id="top" class="ad-page">
     <!-- Page header (same style as the Doctors page) -->
     <PageHero
       :crumbs="[{ label: 'HOME', to: '/' }, { label: 'TREATMENTS' }]"
@@ -9,7 +9,7 @@
       label="Aesthetic Dentistry"
     />
 
-    <section id="overview" class="ai-push ai-section">
+    <section id="overview" class="ai-push ai-section ai-push-16x10">
       <div class="ai-push-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Close-up of a natural, bright smile" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
@@ -27,32 +27,23 @@
         <h2 class="section-heading-serif">Available treatment options</h2>
         <p class="ai-intro ai-note">Only treatments offered at Veritas Clinic are listed. [Confirm list with the clinic.]</p>
       </div>
-      <div class="ai-products">
+      <div class="ai-products ai-products-over">
         <article class="ai-product" id="porcelain-veneers">
-          <div class="editorial-card ai-portrait"><img src="/assets/implantology/scene-dental-suite.jpg" alt="Dentist matching the tooth shade for porcelain veneers" style="object-position:22% center" /></div>
-          <p class="ai-product-eyebrow">Veneers / Porcelain</p>
-          <h3 class="ai-product-title">Porcelain Veneers</h3>
-          <p class="ai-product-desc">Thin porcelain shells bonded to the front of the teeth to change their colour, shape or length.</p>
-          <NuxtLink to="/porcelain-veneers" class="sweeping-link dark">Explore more</NuxtLink>
+          <div class="editorial-card ai-portrait"><img src="/assets/implantology/scene-dental-suite.jpg" alt="Dentist matching the tooth shade for porcelain veneers" style="object-position:22% center" /><div class="card-scrim"></div>
+            <div class="product-over-text"><p class="ai-product-eyebrow">Veneers / Porcelain</p><h3 class="ai-product-title">Porcelain Veneers</h3><NuxtLink to="/porcelain-veneers" class="sweeping-link light">Explore more</NuxtLink></div></div>
         </article>
         <article class="ai-product" id="teeth-whitening">
-          <div class="editorial-card ai-portrait"><img src="/assets/dental-couture.jpg" alt="Bright, natural smile after teeth whitening" /></div>
-          <p class="ai-product-eyebrow">Whitening / Brightening</p>
-          <h3 class="ai-product-title">Teeth Whitening</h3>
-          <p class="ai-product-desc">Professional whitening under dental supervision to lift stains and brighten your natural teeth safely.</p>
-          <a href="#book" class="sweeping-link dark">Explore more</a>
+          <div class="editorial-card ai-portrait"><img src="/assets/dental-couture.jpg" alt="Bright, natural smile after teeth whitening" /><div class="card-scrim"></div>
+            <div class="product-over-text"><p class="ai-product-eyebrow">Whitening / Brightening</p><h3 class="ai-product-title">Teeth Whitening</h3><a href="#book" class="sweeping-link light">Explore more</a></div></div>
         </article>
         <article class="ai-product" id="clear-aligners">
-          <div class="editorial-card ai-portrait"><img src="/assets/smile-design.jpg" alt="Digital smile design for clear aligners" style="object-position:center" /></div>
-          <p class="ai-product-eyebrow">Alignment / Orthodontics</p>
-          <h3 class="ai-product-title">Clear Aligners</h3>
-          <p class="ai-product-desc">Nearly invisible, removable trays that gradually straighten your teeth, planned on a 3D scan.</p>
-          <a href="#book" class="sweeping-link dark">Explore more</a>
+          <div class="editorial-card ai-portrait"><img src="/assets/smile-design.jpg" alt="Digital smile design for clear aligners" style="object-position:center" /><div class="card-scrim"></div>
+            <div class="product-over-text"><p class="ai-product-eyebrow">Alignment / Orthodontics</p><h3 class="ai-product-title">Clear Aligners</h3><a href="#book" class="sweeping-link light">Explore more</a></div></div>
         </article>
       </div>
     </section>
 
-    <section id="suitability" class="ai-push ai-push-reverse ai-section">
+    <section id="suitability" class="ai-push ai-push-reverse ai-section ai-push-16x10">
       <div class="ai-push-media"><img src="/assets/interiors/dental-suite-dialogue.jpg" alt="Dentist discussing the smile plan with a patient" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Suitability</p>
@@ -97,17 +88,20 @@
       </div>
     </section>
 
-    <section id="aftercare" class="ai-push ai-section">
-      <div class="ai-push-media"><img src="/assets/veritas-smile-portrait.jpg" alt="Patient with a natural smile" /></div>
-      <div class="ai-push-copy">
+    <section id="aftercare" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Aftercare</p>
-        <h2 class="ai-h2">Caring for your new smile</h2>
-        <p class="ai-body">Veneers, bonding and crowns need the same care as natural teeth: brush twice a day, clean between your teeth and keep your regular checkups.</p>
-        <p class="ai-body">Coffee, tea, red wine and smoking can stain bonding and whitened teeth over time. A hygienist visit helps keep your smile bright.</p>
-        <div class="ai-timeline">
+        <h2 class="section-heading-serif">Caring for your new smile</h2>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-media"><img src="/assets/veritas-smile-portrait.jpg" alt="Patient with a natural smile" /></div>
+        <div class="ai-suit-lists">
+          <p class="ai-body">Veneers, bonding and crowns need the same care as natural teeth: brush twice a day, clean between your teeth and keep your regular checkups.</p>
+          <div class="ai-timeline">
           <div><p class="ai-time">First 48 hours</p><p>Avoid strongly coloured food and drinks after whitening.</p></div>
           <div><p class="ai-time">Every 6 months</p><p>Checkup and professional clean.</p></div>
           <div><p class="ai-time">Long term</p><p>Wear a night guard if you grind your teeth, to protect veneers.</p></div>
+        </div>
         </div>
       </div>
     </section>

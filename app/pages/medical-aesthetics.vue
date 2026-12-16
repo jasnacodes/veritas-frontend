@@ -52,16 +52,20 @@
       </div>
     </section>
 
-    <section id="suitability" class="ai-push ai-push-reverse ai-section">
-      <div class="ai-push-media"><img src="/assets/veritas-lounge-clients.jpg" alt="Clients relaxing in the Veritas lounge" /></div>
-      <div class="ai-push-copy">
+    <section id="suitability" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Suitability</p>
-        <h2 class="ai-h2">Who is medical aesthetics for?</h2>
-        <ul class="ai-list">
-          <li>Adults who want to refresh their appearance or improve skin concerns such as lines, volume loss, acne or pigmentation.</li>
-          <li>Some treatments are not suitable during pregnancy or breastfeeding, or with certain medical conditions. Tell us about your health and medicines.</li>
-          <li>At your consultation the doctor assesses your skin and explains which treatments, if any, are right for you.</li>
-        </ul>
+        <h2 class="section-heading-serif">Who is medical aesthetics for?</h2>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-lists">
+          <ul class="ai-list">
+            <li>Adults who want to refresh their appearance or improve skin concerns such as lines, volume loss, acne or pigmentation.</li>
+            <li>Some treatments are not suitable during pregnancy or breastfeeding, or with certain medical conditions. Tell us about your health and medicines.</li>
+            <li>At your consultation the doctor assesses your skin and explains which treatments, if any, are right for you.</li>
+          </ul>
+        </div>
+        <div class="ai-suit-media"><img src="/assets/veritas-lounge-clients.jpg" alt="Clients relaxing in the Veritas lounge" /></div>
       </div>
     </section>
 

@@ -19,25 +19,29 @@
       </div>
     </section>
 
-    <section id="suitability" class="ai-push ai-push-reverse ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/skin-analysis-consult.jpg" alt="Doctor talking a patient through a skin assessment" style="object-position:58% center;" /></div>
-      <div class="ai-push-copy">
+    <section id="suitability" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Suitability</p>
-        <h2 class="ai-h2">Is this treatment right for you?</h2>
-        <p class="ai-body">Your doctor will confirm suitability at consultation. This is general information, not a diagnosis.</p>
-        <h3 class="ai-h3 di-sub">It may suit</h3>
-        <ul class="ai-list">
-          <li>Adults with forehead lines, frown lines or crow’s feet</li>
-          <li>Patients who want to soften lines while keeping natural expression</li>
-          <li>Patients in good general health</li>
-        </ul>
-        <h3 class="ai-h3 di-sub">Tell your doctor about</h3>
-        <ul class="ai-list">
-          <li>Pregnancy or breastfeeding</li>
-          <li>Neuromuscular conditions</li>
-          <li>Previous injectable treatments</li>
-          <li>Medicines, including blood thinners</li>
-        </ul>
+        <h2 class="section-heading-serif">Is this treatment right for you?</h2>
+        <p class="ai-intro">Your doctor will confirm suitability at consultation. This is general information, not a diagnosis.</p>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-lists">
+          <h3 class="ai-h3 di-sub">It may suit</h3>
+          <ul class="ai-list">
+            <li>Adults with forehead lines, frown lines or crow’s feet</li>
+            <li>Patients who want to soften lines while keeping natural expression</li>
+            <li>Patients in good general health</li>
+          </ul>
+          <h3 class="ai-h3 di-sub">Tell your doctor about</h3>
+          <ul class="ai-list">
+            <li>Pregnancy or breastfeeding</li>
+            <li>Neuromuscular conditions</li>
+            <li>Previous injectable treatments</li>
+            <li>Medicines, including blood thinners</li>
+          </ul>
+        </div>
+        <div class="ai-suit-media"><img src="/assets/interiors/skin-analysis-consult.jpg" alt="Doctor talking a patient through a skin assessment" style="object-position:58% center;" /></div>
       </div>
     </section>
 
