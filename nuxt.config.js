@@ -58,6 +58,7 @@ export default defineNuxtConfig({
     '/book/**': { ssr: true },
 
     // CSR: private steps, no SEO value
+    '/book/details': { ssr: false },
     '/book/verify': { ssr: false },
 
     // Old prototype addresses keep working

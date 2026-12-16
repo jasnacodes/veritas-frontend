@@ -1,5 +1,5 @@
 <!-- Booking (SSR page, live time slots in the browser): the selected doctor's profile on the left and
-     the reservation form on the right. Submit emails a code, then /book/verify confirms the booking.
+     the reservation form on the right. Proceed to Booking goes to /book/details (email and mobile), then /book/verify confirms the booking.
      /book?doctor=dr-rawa opens it with that doctor chosen. -->
 <template>
   <main>
@@ -42,11 +42,6 @@
               </div>
             </div>
 
-            <!-- <div class="dior-field-row-2">
-              <UnderlineField id="booking-email-input" v-model="form.email" label="*E-mail" hide-label placeholder="*E-mail" type="email" autocomplete="email" :invalid="invalid === 'email'" />
-              <UnderlineField id="booking-phone-input" v-model="form.phone" label="*Mobile Phone" hide-label placeholder="*Mobile Phone (e.g. 050 123 4567)" type="tel" inputmode="tel" autocomplete="tel" :maxlength="16" :invalid="invalid === 'phone'" :filter="numbersOnly" />
-            </div> -->
-
             <h2 class="dior-form-section-title">Your request &amp; availability</h2>
 
             <div class="dior-field-half">
@@ -74,7 +69,7 @@
             </div> -->
 
             <p class="gd-error bk-error" role="alert">{{ error }}</p>
-            <button type="submit" class="dior-btn-primary" style="min-width:160px;" :disabled="sending">{{ sending ? 'Sending…' : 'Submit' }}</button>
+            <button type="submit" class="dior-btn-primary" style="min-width:160px;" >Proceed to Booking</button>
           </form>
         </div>
       </div>
@@ -110,22 +105,20 @@ const tomorrow = (() => {
   return d.toISOString().slice(0, 10)
 })()
 
-const form = reactive({ title: 'Mr', first: '', last: '', email: '', phone: '', notes: '' })
+const form = reactive({ title: 'Mr', first: '', last: '', notes: '' })
 const treatment = ref('')
 const date = ref(tomorrow)
 const time = ref('')
 const invalid = ref('')
 const error = ref('')
-const sending = ref(false)
 
 const titleOptions = ['Mr', 'Ms', 'Mrs', 'Dr'].map((v) => ({ value: v, label: v }))
 const treatmentOptions = computed(() => [...(doctor.value?.treatments || []), NOT_SURE_TREATMENT].map((v) => ({ value: v, label: v })))
 const summary = computed(() => (date.value ? `${date.value} · ${time.value || '—'} GST` : ''))
 
 const lettersOnly = (v) => v.replace(/[^A-Za-zÀ-ɏ؀-ۿ .'-]/g, '')
-const numbersOnly = (v) => v.replace(/(?!^\+)[^0-9 ]/g, '')
 
-watch([() => form.first, () => form.last, () => form.email, () => form.phone, treatment, time], () => {
+watch([() => form.first, () => form.last, treatment, time], () => {
   invalid.value = ''
   error.value = ''
 })
@@ -144,8 +137,6 @@ onMounted(() => {
       title: g.title || form.title,
       first: g.firstName || '',
       last: g.lastName || '',
-      email: g.email || '',
-      phone: g.phone || '',
       notes: g.notes || ''
     })
   }
@@ -159,43 +150,30 @@ function check() {
   const rules = [
     { key: 'first', ok: isValidName(form.first), msg: 'Please enter your first name using letters only.' },
     { key: 'last', ok: isValidName(form.last), msg: 'Please enter your last name using letters only.' },
-    { key: 'email', ok: isValidEmail(form.email), msg: 'Please enter a valid email address, for example name@example.com.' },
-    { key: 'phone', ok: isUaeMobile(form.phone), msg: 'Please enter a valid UAE mobile number, for example 050 123 4567.' },
     { key: 'treatment', ok: !!treatment.value, msg: 'Please select a treatment.' },
     { key: 'time', ok: !!time.value, msg: 'Please choose a time.' }
   ]
   const bad = rules.find((r) => !r.ok)
   if (!bad) return true
   invalid.value = bad.key
-  error.value = ['first', 'last', 'email', 'phone'].includes(bad.key) && !form[bad.key].trim() ? 'Please fill in the highlighted field.' : bad.msg
+  error.value = ['first', 'last'].includes(bad.key) && !form[bad.key].trim() ? 'Please fill in the highlighted field.' : bad.msg
   return false
 }
 
-async function submit() {
+function submit() {
   invalid.value = ''
   error.value = ''
   if (!check()) return
-  const guest = {
-    returning: false,
+  // Email and mobile are asked on the next step; keep everything chosen here
+  setAppointment({ doctor: doctorId, treatment: treatment.value, date: date.value, time: time.value })
+  setGuest({
+    ...booking.value.guest,
     title: form.title,
     firstName: form.first.trim(),
     lastName: form.last.trim(),
     name: `${form.first.trim()} ${form.last.trim()}`,
-    phone: formatUaeMobile(form.phone),
-    email: form.email.trim(),
     notes: form.notes.trim()
-  }
-  const appointment = { doctor: doctorId, treatment: treatment.value, date: date.value, time: time.value }
-  sending.value = true
-  try {
-    await api.sendCode({ ...guest, ...appointment })
-    setAppointment(appointment)
-    setGuest(guest)
-    await navigateTo('/book/verify')
-  } catch (err) {
-    error.value = apiErrorMessage(err)
-  } finally {
-    sending.value = false
-  }
+  })
+  navigateTo('/book/details')
 }
 </script>
