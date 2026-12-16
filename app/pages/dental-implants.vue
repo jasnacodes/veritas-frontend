@@ -79,25 +79,29 @@
       </div>
     </section>
 
-    <section id="precautions" class="ai-push ai-section">
-      <div class="ai-push-media"><img src="/assets/interiors/dermatology-suite.jpg" alt="Doctor explaining the risks of implant treatment to a patient" /></div>
-      <div class="ai-push-copy">
+    <section id="precautions" class="ai-section ai-suit">
+      <div class="ai-section-head">
         <p class="eyebrow dark">Precautions</p>
-        <h2 class="ai-h2">Things to know</h2>
-        <p class="ai-body">Implant treatment is a surgical procedure. Your dentist will explain the risks that apply to you before you decide.</p>
-        <ul class="ai-list">
-          <li>Swelling, bruising and discomfort for a few days</li>
-          <li>Infection around the implant</li>
-          <li>In a small number of cases, the implant does not bond with the bone</li>
-          <li>Nerve or sinus involvement, which is assessed on the 3D scan beforehand</li>
-        </ul>
-        <h3 class="ai-h3 di-sub">Call the clinic if you have</h3>
-        <ul class="ai-list">
-          <li>Bleeding that does not stop with gentle pressure</li>
-          <li>Swelling that gets worse after the third day</li>
-          <li>A fever or severe pain</li>
-        </ul>
-        <p class="ai-body" style="margin-top:18px;">[+971 4 XXX XXXX]</p>
+        <h2 class="section-heading-serif">Things to know</h2>
+        <p class="ai-intro">Implant treatment is a surgical procedure. Your dentist will explain the risks that apply to you before you decide.</p>
+      </div>
+      <div class="ai-suit-grid">
+        <div class="ai-suit-media"><img src="/assets/interiors/dermatology-suite.jpg" alt="Doctor explaining the risks of implant treatment to a patient" /></div>
+        <div class="ai-suit-lists">
+          <ul class="ai-list">
+            <li>Swelling, bruising and discomfort for a few days</li>
+            <li>Infection around the implant</li>
+            <li>In a small number of cases, the implant does not bond with the bone</li>
+            <li>Nerve or sinus involvement, which is assessed on the 3D scan beforehand</li>
+          </ul>
+          <h3 class="ai-h3 di-sub">Call the clinic if you have</h3>
+          <ul class="ai-list">
+            <li>Bleeding that does not stop with gentle pressure</li>
+            <li>Swelling that gets worse after the third day</li>
+            <li>A fever or severe pain</li>
+          </ul>
+          <p class="ai-body" style="margin-top:18px;">[+971 4 XXX XXXX]</p>
+        </div>
       </div>
     </section>
 
