@@ -266,3 +266,28 @@ h1, h2, h3, h4, p, li, a, label {
     transform: none;
   }
 }
+
+/* All six treatment pages on phones: every section has 60px above and 60px
+   below its content, and no extra gap between sections. The inner blocks give
+   up their own outer spacing so the 60px is exact. */
+@media (max-width: 640px) {
+  body.ai-page main { gap: 0 !important; }
+  body.ai-page main .subpage-hero { padding-bottom: 60px !important; }
+  body.ai-page main > section.ai-section,
+  body.ai-page main > section#process,
+  body.ai-page main > section#doctors {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+  body.ai-page main > section > :first-child,
+  body.ai-page main > section .ai-suit-grid,
+  body.ai-page main > section > :first-child > :first-child { margin-top: 0 !important; padding-top: 0 !important; }
+  body.ai-page main > section > :last-child,
+  body.ai-page main > section .ai-suit-lists > :last-child,
+  body.ai-page main > section .ai-suit-lists > :last-child > :last-child,
+  body.ai-page main > section .ai-suit-grid,
+  body.ai-page main > section .ai-push-copy,
+  body.ai-page main > section > :last-child > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+}
