@@ -54,12 +54,12 @@
         </div>
       </div>
       <div class="ai-wrap">
-        <ol class="ai-steps di-steps-5 di-steps-2-3">
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/reception-emerald-wide.jpg" alt="Arrival at Veritas reception" loading="lazy" /></div><h3 class="ai-h3">Consultation</h3><p>Your goals, a facial assessment and your medical history.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/hero-clinic.jpg" alt="Calm consultation space" loading="lazy" /></div><h3 class="ai-h3">Treatment plan</h3><p>The areas and number of units, with costs in writing.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/lounge-arch-glass.jpg" alt="Preparing in the lounge" loading="lazy" /></div><h3 class="ai-h3">Preparation</h3><p>Skin is cleansed and the injection points are marked.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/vital-room.jpg" alt="Treatment with the doctor" loading="lazy" style="object-position:78% center" /></div><h3 class="ai-h3">Treatment</h3><p>Small injections with a fine needle.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Refreshed, natural result" loading="lazy" /></div><h3 class="ai-h3">Review</h3></li>
+        <ol class="ai-steps di-steps-5 di-steps-2-3 di-steps-over">
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/reception-emerald-wide.jpg" alt="Arrival at Veritas reception" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="hero-title ai-banner-title">Consultation</h3><p>Your goals, a facial assessment and your medical history.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/hero-clinic.jpg" alt="Calm consultation space" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="hero-title ai-banner-title">Treatment plan</h3><p>The areas and number of units, with costs in writing.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/lounge-arch-glass.jpg" alt="Preparing in the lounge" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="hero-title ai-banner-title">Preparation</h3><p>Skin is cleansed and the injection points are marked.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/vital-room.jpg" alt="Treatment with the doctor" loading="lazy" style="object-position:78% center" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="hero-title ai-banner-title">Treatment</h3><p>Small injections with a fine needle.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Refreshed, natural result" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="hero-title ai-banner-title">Review</h3></div></div></li>
         </ol>
       </div>
     </section>

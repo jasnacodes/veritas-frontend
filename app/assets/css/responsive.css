@@ -369,7 +369,7 @@ body.ai-page main > section > :last-child:not(.ai-push-copy) > :last-child { mar
 :is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .modal-desc { font-family: var(--font-sans) !important; font-weight: 400 !important; font-size: 0.9375rem !important; line-height: 1.75 !important; letter-spacing: normal !important; }
 /* Small body text: 14px, line height 1.65 */
 :is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-steps p:not(.ai-body),
-:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .step-over-text p,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .step-over-text p:not(.eyebrow),
 :is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-timeline p:not(.ai-time),
 :is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-product-desc,
 :is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .di-facts li,
@@ -400,3 +400,12 @@ body.ai-page main > section > :last-child:not(.ai-push-copy) > :last-child { mar
 :is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-form-heading,
 :is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .hero-title.ai-banner-title { font-size: 1.5rem !important; line-height: 34px !important; letter-spacing: -0.03rem !important; }
 }
+
+/* Procedure steps: heading in white text over a shaded photo, like the procedure banner */
+.ai-page #process .di-steps-over .card-scrim {
+  display: block;
+  background: linear-gradient(to top, rgba(20, 22, 24, 0.82) 0%, rgba(20, 22, 24, 0.55) 35%, rgba(20, 22, 24, 0) 65%);
+}
+.ai-page #process .di-steps-over .step-over-text .hero-title { color: var(--bg-white); margin: 0 0 6px; }
+/* The words on the photo are real text: let the mouse select and copy them */
+.ai-page #process .di-steps-over .step-over-text { pointer-events: auto; }

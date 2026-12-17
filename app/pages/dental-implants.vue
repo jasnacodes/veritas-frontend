@@ -47,19 +47,26 @@
 
     <section id="process" class="ai-section">
       <div class="hero-section ai-banner">
-        <div class="hero-media-wrap"><img class="hero-media" src="/assets/interiors/implant-procedure-hero.jpg" alt="Dentist performing implant treatment on a patient with the X-ray on screen" style="object-position:center 35%;" /><div class="hero-scrim"></div></div>
+        <div class="hero-media-wrap">
+          <img class="hero-media" src="/assets/interiors/implant-procedure-hero.jpg" alt="Dentist performing implant treatment on a patient with the X-ray on screen" style="object-position:center 35%;" />
+          <div class="hero-scrim"></div>
+        </div>
         <div class="hero-overlay-content">
           <p class="eyebrow">The procedure</p>
           <h2 class="hero-title ai-banner-title">How it is done, step by step</h2>
         </div>
       </div>
       <div class="ai-wrap">
-        <ol class="ai-steps di-steps-5 di-steps-2-3">
-          <li><div class="editorial-card step-media"><img src="/assets/veritas-consultation.jpg" alt="Specialist explaining a 3D scan" loading="lazy" /></div><h3 class="ai-h3">Consultation and 3D scan</h3><p>Examination, medical history and a 3D scan of your jaw.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/private-office-consult.jpg" alt="Treatment plan in a private office" loading="lazy" /></div><h3 class="ai-h3">Treatment plan</h3><p>A written plan with options, timings and costs before anything begins.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/implantology/scene-implant-suite.jpg" alt="Implant placement in the implant suite" loading="lazy" /></div><h3 class="ai-h3">Implant placement</h3><p>The implant is placed under local anaesthesia.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/lounge-arch-glass.jpg" alt="Resting in the Veritas lounge" loading="lazy" /></div><h3 class="ai-h3">Healing</h3><p>The bone bonds with the implant over several weeks to months.</p></li>
-          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-portrait.jpg" alt="Natural smile with the final crown" loading="lazy" /></div><h3 class="ai-h3">Final crown</h3></li>
+        <ol class="ai-steps di-steps-5 di-steps-2-3 di-steps-over">
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-consultation.jpg" alt="Specialist explaining a 3D scan" loading="lazy" />
+            <div class="card-scrim"></div>
+            <div class="step-over-text">
+              <h3 class="hero-title ai-banner-title">Consultation and 3D scan</h3><p>Examination, medical history and a 3D scan of your jaw.</p></div>
+            </div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/private-office-consult.jpg" alt="Treatment plan in a private office" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="hero-title ai-banner-title">Treatment plan</h3><p>A written plan with options, timings and costs before anything begins.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/implantology/scene-implant-suite.jpg" alt="Implant placement in the implant suite" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="hero-title ai-banner-title">Implant placement</h3><p>The implant is placed under local anaesthesia.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/lounge-arch-glass.jpg" alt="Resting in the Veritas lounge" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="hero-title ai-banner-title">Healing</h3><p>The bone bonds with the implant over several weeks to months.</p></div></div></li>
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-portrait.jpg" alt="Natural smile with the final crown" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="hero-title ai-banner-title">Final crown</h3><p>Your custom crown, bridge or denture is fitted and your bite is checked</p></div></div></li>
         </ol>
       </div>
     </section>
