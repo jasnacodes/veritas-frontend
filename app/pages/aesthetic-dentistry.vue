@@ -59,7 +59,7 @@
     <!-- Process: full-bleed image banner, then the steps -->
     <section id="process" class="ai-section">
       <div class="hero-section ai-banner">
-        <div class="hero-media-wrap"><img class="hero-media" src="/assets/interiors/implant-suite-bright.jpg" alt="Dentist with a patient in a bright Veritas dental suite" style="object-position:center 55%;" /><div class="hero-scrim"></div></div>
+        <div class="hero-media-wrap"><img class="hero-media" src="/assets/interiors/aesthetic-procedure-banner.jpg" alt="Dentist in a surgical gown treating a patient" style="object-position:center 55%;" /><div class="hero-scrim"></div></div>
         <div class="hero-overlay-content">
           <p class="eyebrow">Process</p>
           <h2 class="hero-title ai-banner-title">How does a smile makeover work?</h2>
