@@ -409,3 +409,8 @@ body.ai-page main > section > :last-child:not(.ai-push-copy) > :last-child { mar
 .ai-page #process .di-steps-over .step-over-text .hero-title { color: var(--bg-white); margin: 0 0 6px; }
 /* The words on the photo are real text: let the mouse select and copy them */
 .ai-page #process .di-steps-over .step-over-text { pointer-events: auto; }
+
+/* Dental Implants, Porcelain Veneers and Botox: tighter bullet lists, so the
+   text stays closer to the height of the picture beside it. */
+body.ai-page main.di-page .ai-list { gap: 8px; }
+body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
