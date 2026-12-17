@@ -267,19 +267,23 @@ h1, h2, h3, h4, p, li, a, label {
   }
 }
 
-/* All six treatment pages on phones: every section has 60px above and 60px
-   below its content, and no extra gap between sections. The inner blocks give
-   up their own outer spacing so the 60px is exact. */
-@media (max-width: 640px) {
+/* All six treatment pages on phones and tablets: the sections follow each other
+   with no extra gap, and each has the same space above and below its content
+   (--section-pad). The inner blocks give up their own outer spacing so the
+   numbers are exact.
+     phone   60px above and below each section
+     tablet  50px above and below, so 100px between two sections */
+@media (max-width: 1032px) {
+  body.ai-page { --section-pad: 50px; }
   body.ai-page main { gap: 0 !important; }
-  body.ai-page main .subpage-hero { padding-bottom: 60px !important; }
+  body.ai-page main .subpage-hero { padding-bottom: var(--section-pad) !important; }
   body.ai-page main > section.ai-section,
   body.ai-page main > section#process,
   body.ai-page main > section#doctors {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
-    padding-top: 60px !important;
-    padding-bottom: 60px !important;
+    padding-top: var(--section-pad) !important;
+    padding-bottom: var(--section-pad) !important;
   }
   body.ai-page main > section > :first-child,
   body.ai-page main > section .ai-suit-grid,
@@ -290,4 +294,13 @@ h1, h2, h3, h4, p, li, a, label {
   body.ai-page main > section .ai-suit-grid,
   body.ai-page main > section .ai-push-copy,
   body.ai-page main > section > :last-child > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+}
+
+@media (max-width: 640px) {
+  body.ai-page { --section-pad: 60px; }
+}
+
+/* Tablet: image and text sit side by side, so the text block also gives up its top spacing. */
+@media (min-width: 641px) and (max-width: 1032px) {
+  body.ai-page main > section .ai-push-copy { padding-top: 0 !important; }
 }
