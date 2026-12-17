@@ -54,12 +54,12 @@
         </div>
       </div>
       <div class="ai-wrap">
-        <ol class="ai-steps di-steps-5 di-steps-2-3 di-steps-over">
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/dental-room-2-consult.jpg" alt="Consultation and smile assessment" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Consultation</h3><p>Your goals, an examination, photos and a smile assessment.</p></div></div></li>
-          <li><div class="editorial-card step-media"><img src="/assets/smile-design.jpg" alt="Digital smile design" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Smile design</h3><p>A digital preview, with options and costs in writing.</p></div></div></li>
-          <li><div class="editorial-card step-media"><img src="/assets/interiors/dental-room-1-curved-glass.jpg" alt="Preparation in Dental Room 1" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Preparation</h3><p>A thin layer of enamel may be removed.</p></div></div></li>
-          <li><div class="editorial-card step-media"><img src="/assets/veritas-consultation.jpg" alt="Reviewing the 3D smile plan" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Temporary veneers</h3><p>Temporary veneers may be fitted.</p></div></div></li>
-          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Bright, natural smile after fitting" loading="lazy" /><div class="card-scrim"></div><div class="step-over-text"><h3 class="ai-h3">Fitting</h3></div></div></li>
+        <ol class="ai-steps di-steps-5 di-steps-2-3">
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/dental-room-2-consult.jpg" alt="Consultation and smile assessment" loading="lazy" /></div><h3 class="ai-h3">Consultation</h3><p>Your goals, an examination, photos and a smile assessment.</p></li>
+          <li><div class="editorial-card step-media"><img src="/assets/smile-design.jpg" alt="Digital smile design" loading="lazy" /></div><h3 class="ai-h3">Smile design</h3><p>A digital preview, with options and costs in writing.</p></li>
+          <li><div class="editorial-card step-media"><img src="/assets/interiors/dental-room-1-curved-glass.jpg" alt="Preparation in Dental Room 1" loading="lazy" /></div><h3 class="ai-h3">Preparation</h3><p>A thin layer of enamel may be removed.</p></li>
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-consultation.jpg" alt="Reviewing the 3D smile plan" loading="lazy" /></div><h3 class="ai-h3">Temporary veneers</h3><p>Temporary veneers may be fitted.</p></li>
+          <li><div class="editorial-card step-media"><img src="/assets/veritas-smile-closeup.jpg" alt="Bright, natural smile after fitting" loading="lazy" /></div><h3 class="ai-h3">Fitting</h3></li>
         </ol>
       </div>
     </section>

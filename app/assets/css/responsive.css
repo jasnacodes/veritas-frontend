@@ -316,3 +316,87 @@ body.ai-page main > section > :last-child:not(.ai-push-copy) > :last-child { mar
 @media (min-width: 1033px) {
   body.ai-page main > section .ai-push-copy { padding-top: 0 !important; }
 }
+
+/* ==========================================================================
+   Home page typography (HOME-TYPOGRAPHY.pdf) on the treatment pages, Our Doctors
+   with the doctor profile, and the booking steps. Type only: no layout or colour.
+   Home page, header and footer are not affected.
+   ========================================================================== */
+/* Main heading: 32/42, tablet and phone 24/34 */
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .subpage-title,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-h2,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .section-heading-serif,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-title,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-form-heading,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .hero-title.ai-banner-title { font-family: var(--font-serif) !important; font-weight: 400 !important; font-size: 2rem !important; line-height: 42px !important; letter-spacing: -0.04rem !important; }
+/* Subheading (name): 24/30. Includes the doctor profile name */
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) h3.ai-h3:not(.step-over-text h3),
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-time,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .founders-name,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .modal-title,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-booking-doc-details h3,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-appt-doc,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-form-section-title { font-family: var(--font-serif) !important; font-weight: 400 !important; font-size: 1.5rem !important; line-height: 30px !important; letter-spacing: normal !important; }
+/* Card title on pictures: 26/32 */
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .step-over-text h3.ai-h3,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-product-title,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .card-label-title { font-family: var(--font-serif) !important; font-weight: 400 !important; font-size: 1.625rem !important; line-height: 32px !important; letter-spacing: normal !important; }
+/* Doctor card: name 20/26, role as caption */
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .doctor-card .doctor-name { font-family: var(--font-serif) !important; font-weight: 400 !important; font-size: 1.25rem !important; line-height: 26px !important; letter-spacing: normal !important; }
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .doctor-card .doctor-role { font-family: var(--font-sans) !important; font-weight: 400 !important; font-size: 0.72rem !important; line-height: 16px !important; letter-spacing: 0.03em !important; }
+/* Eyebrow (small uppercase label): 12/14 */
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .eyebrow,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-product-eyebrow,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .doctor-eyebrow,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-booking-doc-header,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-appt-eyebrow,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .vf-step,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .bk-doctor-meta dt,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .bk-acc summary,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-appt-list dt,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .modal-specs dt { font-family: var(--font-sans) !important; font-weight: 400 !important; font-size: 0.75rem !important; line-height: 14px !important; letter-spacing: 0.1em !important; text-transform: uppercase !important; }
+/* Body paragraph: 15px, line height 1.75 */
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .subpage-subtitle,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-intro,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-body,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-lead,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-list li,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-faq p,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .founders-note-body,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-sub,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-switch p,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-appt-list dd,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .modal-desc { font-family: var(--font-sans) !important; font-weight: 400 !important; font-size: 0.9375rem !important; line-height: 1.75 !important; letter-spacing: normal !important; }
+/* Small body text: 14px, line height 1.65 */
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-steps p:not(.ai-body),
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .step-over-text p,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-timeline p:not(.ai-time),
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-product-desc,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .di-facts li,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-booking-doc-details p,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-booking-bio p,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .bk-acc-list li,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .bk-acc-list span:not(.bk-acc-year),
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .bk-doctor-meta dd,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .doctor-expanded-panel > div > p:not(.eyebrow):not(.modal-desc),
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .modal-specs dd { font-family: var(--font-sans) !important; font-weight: 400 !important; font-size: 0.875rem !important; line-height: 1.65 !important; letter-spacing: normal !important; }
+/* Link and button text: 14px, weight 500 */
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .sweeping-link,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-btn-primary,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-btn-secondary,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-btn,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-back,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .more-info-arrow-btn,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .arrow-icon { font-family: var(--font-sans) !important; font-weight: 500 !important; font-size: 0.875rem !important; line-height: 20px !important; letter-spacing: 0.01em !important; }
+/* Credentials and captions: 13px */
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .founders-credentials,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-appt-role,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-cta-talk { font-family: var(--font-sans) !important; font-weight: 400 !important; font-size: 0.8125rem !important; line-height: 18px !important; letter-spacing: 0.03em !important; }
+@media (max-width: 1032px) {
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .subpage-title,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .ai-h2,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .section-heading-serif,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .gd-title,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .dior-form-heading,
+:is(body.ai-page main, main.gd-main, main:has(.doctors-grid), main:has(.dior-booking-container)) .hero-title.ai-banner-title { font-size: 1.5rem !important; line-height: 34px !important; letter-spacing: -0.03rem !important; }
+}
