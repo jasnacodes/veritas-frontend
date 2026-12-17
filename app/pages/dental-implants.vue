@@ -10,7 +10,7 @@
     />
 
     <section id="overview" class="ai-push ai-section ai-push-16x10">
-      <div class="ai-push-media"><img src="/assets/implantology/hero-dental-implants.jpg" alt="Dental implant treatment at Veritas" style="object-position:45% 50%;" /></div>
+      <div class="ai-push-media"><img src="/assets/implantology/dental-implants-overview.jpg" alt="Woman with a bright, natural smile" style="object-position:50% 30%;" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
         <h2 class="ai-h2">What is a dental implant?</h2>
