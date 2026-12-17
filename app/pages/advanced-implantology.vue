@@ -12,7 +12,7 @@
     <!-- Intro heading after the section links -->
     <!-- Overview: full-bleed 50/50 push -->
     <section id="overview" class="ai-push ai-section ai-push-16x10">
-      <div class="ai-push-media"><img src="/assets/interiors/dental-room-1-curved-glass.jpg" alt="Implant treatment in Dental Room 1" /></div>
+      <div class="ai-push-media"><img src="/assets/implantology/implant-consult-overview.jpg" alt="Dentist showing a patient a dental implant on a clear jaw model" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
         <h2 class="ai-h2">What is a dental implant?</h2>
@@ -29,7 +29,7 @@
         <h2 class="section-heading-serif">Available treatment options</h2>
         <p class="ai-intro ai-note">Only treatments offered at Veritas Clinic are listed. [Confirm list with the clinic.]</p>
       </div>
-      <div class="ai-products ai-products-over">
+      <div class="ai-products ai-products-over ai-products-bright">
         <article class="ai-product" id="dental-implants">
           <div class="editorial-card ai-portrait"><img src="/assets/implantology/dental-suite-1-v2.jpg" alt="Dentist with a smiling patient in the Veritas dental suite" style="object-position:72% center" /><div class="card-scrim"></div>
             <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Tooth replacement</p><h3 class="ai-product-title">Dental Implants</h3><NuxtLink to="/dental-implants" class="sweeping-link light">Explore more</NuxtLink></div></div>

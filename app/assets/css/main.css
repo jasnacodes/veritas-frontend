@@ -4336,12 +4336,14 @@ body.ai-page main:not(.di-page) { gap: 72px; }
 
 /* Aesthetic Dentistry treatment cards: the photos keep their original colour (no dark shade over them)
    and all three have white text. A shadow around the letters keeps them readable on the light photos. */
-.ad-page .ai-products-over .card-scrim { display: none; }
-.ad-page .ai-products-over .ai-product-eyebrow { color: var(--bg-white); }
-.ad-page .ai-products-over .product-over-text {
+.ad-page .ai-products-over .card-scrim, .ai-products-bright .card-scrim { display: none; }
+.ad-page .ai-products-over .ai-product-eyebrow, .ai-products-bright .ai-product-eyebrow { color: var(--bg-white); }
+.ad-page .ai-products-over .product-over-text, .ai-products-bright .product-over-text {
   text-shadow: 0 0 2px rgba(20, 22, 24, 0.7), 0 1px 4px rgba(20, 22, 24, 0.65), 0 2px 16px rgba(20, 22, 24, 0.6);
 }
-.ad-page .ai-products-over .sweeping-link { filter: drop-shadow(0 1px 3px rgba(20, 22, 24, 0.6)); }
+.ad-page .ai-products-over .sweeping-link, .ai-products-bright .sweeping-link { filter: drop-shadow(0 1px 3px rgba(20, 22, 24, 0.6)); }
+/* Advanced Implantology treatment cards: original colour, gently dimmed */
+.ai-products-bright .ai-portrait img { filter: brightness(0.86); }
 
 /* Procedure step photos (Dental Implants, Porcelain Veneers, Botox): bright, original colour.
    No dark shade over the picture; a shadow around the white letters keeps them readable. */
