@@ -20,7 +20,7 @@
         <!-- Code entry -->
         <div v-else>
           <p class="vf-step">STEP 3 OF 3</p>
-          <h1 class="gd-title">VERIFY YOUR EMAIL</h1>
+          <h1 class="gd-title">Verify Your Email</h1>
           <p class="gd-sub">Enter the 6 digit code we sent to <strong>{{ maskEmail(email) }}</strong>.</p>
 
           <form class="gd-form" novalidate @submit.prevent="verify">
