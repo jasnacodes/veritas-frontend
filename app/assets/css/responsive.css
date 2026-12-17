@@ -267,40 +267,52 @@ h1, h2, h3, h4, p, li, a, label {
   }
 }
 
-/* All six treatment pages on phones and tablets: the sections follow each other
-   with no extra gap, and each has the same space above and below its content
-   (--section-pad). The inner blocks give up their own outer spacing so the
-   numbers are exact.
-     phone   60px above and below each section
-     tablet  50px above and below, so 100px between two sections */
-@media (max-width: 1032px) {
-  body.ai-page { --section-pad: 50px; }
-  body.ai-page main { gap: 0 !important; }
-  body.ai-page main .subpage-hero { padding-bottom: var(--section-pad) !important; }
-  body.ai-page main > section.ai-section,
-  body.ai-page main > section#process,
-  body.ai-page main > section#doctors {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding-top: var(--section-pad) !important;
-    padding-bottom: var(--section-pad) !important;
-  }
-  body.ai-page main > section > :first-child,
-  body.ai-page main > section .ai-suit-grid,
-  body.ai-page main > section > :first-child > :first-child { margin-top: 0 !important; padding-top: 0 !important; }
-  body.ai-page main > section > :last-child,
+/* All six treatment pages: the sections follow each other with no extra gap,
+   and each has the same space above and below its content (--section-pad). The
+   inner blocks give up their own outer spacing so the numbers are exact.
+
+     screen                 above and below   between two sections
+     phone   (to 640)            60px               120px
+     tablet  (641 to 1032)       50px               100px
+     1280 and 1366               55px               110px
+     1440                        60px               120px
+     1920                        70px               140px
+
+   The 1440 and 1920 steps are the one exception to the three breakpoints
+   above, because each of these screens has its own spacing. */
+body.ai-page { --section-pad: 55px; }
+@media (min-width: 1440px) { body.ai-page { --section-pad: 60px; } }
+@media (min-width: 1920px) { body.ai-page { --section-pad: 70px; } }
+@media (max-width: 1032px) { body.ai-page { --section-pad: 50px; } }
+@media (max-width: 640px) { body.ai-page { --section-pad: 60px; } }
+
+body.ai-page main { gap: 0 !important; }
+body.ai-page main .subpage-hero { padding-bottom: var(--section-pad) !important; }
+body.ai-page main > section.ai-section,
+body.ai-page main > section#process,
+body.ai-page main > section#doctors {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: var(--section-pad) !important;
+  padding-bottom: var(--section-pad) !important;
+}
+body.ai-page main > section > :first-child:not(.ai-push-copy),
+body.ai-page main > section .ai-suit-grid,
+body.ai-page main > section > :first-child > :first-child { margin-top: 0 !important; padding-top: 0 !important; }
+body.ai-page main > section > :last-child:not(.ai-push-copy),
+body.ai-page main > section .ai-suit-grid,
+body.ai-page main > section > :last-child:not(.ai-push-copy) > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+
+/* Phone and desktop: the text block and lists also give up their outer spacing.
+   Tablet keeps it, because there the picture beside the text takes its height
+   from that block, and picture sizes must not change. */
+@media (max-width: 640px), (min-width: 1033px) {
+  body.ai-page main > section .ai-push-copy { padding-bottom: 0 !important; }
+  body.ai-page main > section .ai-push-copy > :last-child,
   body.ai-page main > section .ai-suit-lists > :last-child,
-  body.ai-page main > section .ai-suit-lists > :last-child > :last-child,
-  body.ai-page main > section .ai-suit-grid,
-  body.ai-page main > section .ai-push-copy,
-  body.ai-page main > section > :last-child > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+  body.ai-page main > section .ai-suit-lists > :last-child > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
 }
 
-@media (max-width: 640px) {
-  body.ai-page { --section-pad: 60px; }
-}
-
-/* Tablet: image and text sit side by side, so the text block also gives up its top spacing. */
-@media (min-width: 641px) and (max-width: 1032px) {
+@media (min-width: 1033px) {
   body.ai-page main > section .ai-push-copy { padding-top: 0 !important; }
 }
