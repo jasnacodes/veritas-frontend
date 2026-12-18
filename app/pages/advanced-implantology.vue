@@ -11,7 +11,7 @@
 
     <!-- Intro heading after the section links -->
     <!-- Overview: full-bleed 50/50 push -->
-    <section id="overview" class="ai-push ai-section ai-push-16x10">
+    <section id="overview" class="ai-push ai-section ai-push-16x10 ai-push-taupe">
       <div class="ai-push-media"><img src="/assets/implantology/implant-consult-overview.jpg" alt="Dentist showing a patient a dental implant on a clear jaw model" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
