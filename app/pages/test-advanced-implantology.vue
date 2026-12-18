@@ -69,7 +69,7 @@
         <div class="hero-media-wrap"><img class="hero-media" src="/assets/implantology/implant-consult-banner.jpg" alt="Dentist explaining a dental implant on a jaw model to a patient" style="object-position:center 55%;" /><div class="hero-scrim"></div></div>
         <div class="hero-overlay-content">
           <p class="eyebrow">Process</p>
-          <h2 class="hero-title ai-banner-title">How does implant placement work?</h2>
+          <h2 class="hero-title ai-banner-title">Implant placement</h2>
         </div>
       </div>
       <div class="step-show" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false">
