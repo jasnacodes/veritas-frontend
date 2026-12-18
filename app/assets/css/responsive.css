@@ -612,3 +612,5 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
 .ai-page #process .step-show-dot:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 @media (max-width: 640px) { .ai-page #process .step-show-dots { bottom: 12px; gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .ai-page #process .step-show-dot { transition: none; } }
+
+.ai-page #suites .suites-note-link { margin-top: 18px; }

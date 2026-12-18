@@ -110,6 +110,7 @@
           <p class="eyebrow dark">Our clinic</p>
           <h3 class="ai-h3 suites-note-title">Calm, private and planned around you</h3>
           <p class="ai-body suites-note-text">Every suite is set up with your comfort and privacy in mind.</p>
+          <NuxtLink to="/interiors" class="sweeping-link dark suites-note-link">Explore our clinic</NuxtLink>
         </div>
       </div>
     </section>
