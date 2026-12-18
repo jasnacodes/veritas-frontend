@@ -414,3 +414,193 @@ body.ai-page main > section > :last-child:not(.ai-push-copy) > :last-child { mar
    text stays closer to the height of the picture beside it. */
 body.ai-page main.di-page .ai-list { gap: 8px; }
 body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
+
+/* Advanced Implantology overview: soft beige background on the whole section.
+   Colour only, the size, layout and spacing are not changed. */
+.ai-page #overview.ai-push-taupe { background: #E9E4DD; }
+
+/* Test copy of Advanced Implantology, "Who are implants suitable for?": beige
+   section, the text sits on a square white block, and a smaller photo overlaps
+   the block by 50px (laptop and desktop). */
+.ai-page #suitability.ai-suit-card { background: #E9E4DD; }
+.ai-page #suitability.ai-suit-card .ai-suit-lists { background: #FFFFFF; padding: 32px 28px; }
+@media (min-width: 1033px) {
+  .ai-page #suitability.ai-suit-card .ai-suit-grid { grid-template-columns: minmax(0, 520px) minmax(0, 486px); justify-content: end; position: relative; right: min(80px, max(0px, 100vw - 1078px)); /* 80px left, less on narrow laptops so nothing leaves the screen */ }
+  .ai-page #suitability.ai-suit-card .ai-suit-lists { padding: 72px 104px 72px 64px; } /* extra room next to the photo */
+  .ai-page #suitability.ai-suit-card .ai-suit-media {
+    position: relative;
+    z-index: 1;
+    justify-self: end;
+    width: 560px; /* 74px wider than its column: reaches 50px under the block */
+  }
+}
+@media (min-width: 641px) and (max-width: 1032px) {
+  .ai-page #suitability.ai-suit-card .ai-suit-media { align-self: center; aspect-ratio: 16 / 10; min-height: 0; }
+}
+@media (max-width: 640px) {
+  .ai-page #suitability.ai-suit-card .ai-suit-lists { padding: 28px 22px; }
+}
+
+/* Test copy of Advanced Implantology, overview: same style as its suitability
+   section, mirrored. The text sits on a square white block, the photo is on the
+   left and reaches 50px under the block, and the whole block is moved 80px
+   to the right (less on narrow laptops). Section size and spacing are unchanged. */
+.ai-page #overview.ai-push-card .ai-push-copy { background: #FFFFFF; padding: 32px 28px !important; max-width: none; }
+@media (min-width: 1033px) {
+  .ai-page #overview.ai-push-card {
+    grid-template-columns: minmax(0, 486px) minmax(0, 520px);
+    justify-content: start;
+    padding-left: calc(24px + min(80px, max(0px, 100vw - 1240px)));
+    box-shadow: 0 0 0 100vmax #E9E4DD; /* beige stays edge to edge */
+    clip-path: inset(0 -100vmax);
+  }
+  .ai-page #overview.ai-push-card .ai-push-media {
+    position: relative;
+    z-index: 1;
+    justify-self: start;
+    width: 560px; /* 74px wider than its column: reaches 50px under the block */
+  }
+  .ai-page #overview.ai-push-card .ai-push-copy { padding: 72px 64px 72px 104px !important; } /* extra room next to the photo */
+}
+@media (min-width: 641px) and (max-width: 1032px) {
+  .ai-page #overview.ai-push-card .ai-push-media { align-self: center; aspect-ratio: 16 / 10; min-height: 0; }
+}
+@media (max-width: 640px) {
+  .ai-page #overview.ai-push-card .ai-push-copy { padding: 28px 22px !important; }
+}
+
+/* Tablet (641-1032): the same overlap as on laptop. The photo is wider than its
+   column by 74px, so it reaches 50px under the white block, and it stays
+   shorter than the block. Phones are not changed. */
+@media (min-width: 641px) and (max-width: 1032px) {
+  .ai-page #suitability.ai-suit-card .ai-suit-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .ai-page #suitability.ai-suit-card .ai-suit-lists { padding: 48px 78px 48px 28px; }
+  .ai-page #suitability.ai-suit-card .ai-suit-media { position: relative; z-index: 1; justify-self: end; width: calc(100% + 74px); }
+
+  .ai-page #overview.ai-push-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .ai-page #overview.ai-push-card .ai-push-copy { padding: 48px 28px 48px 78px !important; }
+  .ai-page #overview.ai-push-card .ai-push-media { position: relative; z-index: 1; justify-self: start; width: calc(100% + 74px); }
+}
+
+/* Test copy of Advanced Implantology, process: one big photo panel and one white
+   text card under it. Photo and text change together (fade), and stop while the
+   mouse is on them. All the photos are kept. */
+.ai-page #process .step-show {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 56px 24px 48px;
+  background: #E9E4DD;
+  box-shadow: 0 0 0 100vmax #E9E4DD; /* beige edge to edge */
+  clip-path: inset(0 -100vmax);
+}
+.ai-page #process .step-show { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 24px; }
+.ai-page #process .step-show-photos { position: relative; min-height: clamp(320px, 34vw, 520px); overflow: hidden; background: #D8D2CA; }
+.ai-page #process .step-show-photos img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 0.9s ease;
+}
+.ai-page #process .step-show-photos img.is-on { opacity: 1; }
+.ai-page #process .step-show-card { display: grid; align-content: center; background: #FFFFFF; padding: 40px 44px; }
+.ai-page #process .step-show-text { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0.6s; }
+.ai-page #process .step-show-text.is-on { opacity: 1; visibility: visible; }
+.ai-page #process .step-show-text .ai-h3 { margin-bottom: 12px; }
+.ai-page #process .step-show-text p { max-width: 760px; font-size: 0.9375rem; line-height: 1.75; color: var(--ink-hover); }
+.ai-page #process .step-show-dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: 4px; margin-top: 20px; }
+.ai-page #process .step-show-dots button {
+  width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; position: relative;
+}
+.ai-page #process .step-show-dots button::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%;
+  transform: translate(-50%, -50%); background: #B3AEA8; transition: background 0.3s, width 0.3s, border-radius 0.3s;
+}
+.ai-page #process .step-show-dots button.is-on::before { width: 26px; border-radius: 6px; background: #4E6864; }
+.ai-page #process .step-show-dots button:focus-visible { outline: 1px solid var(--ink-primary); outline-offset: 2px; }
+@media (max-width: 1032px) {
+  .ai-page #process .step-show { padding: 40px 24px 36px; }
+  .ai-page #process .step-show { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .ai-page #process .step-show-card { padding: 28px 28px; }
+}
+@media (max-width: 640px) {
+  .ai-page #process .step-show { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .ai-page #process .step-show-photos { aspect-ratio: 4 / 3; min-height: 0; }
+  .ai-page #process .step-show-card { padding: 24px 22px; }
+  .ai-page #process .step-show-dots { margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-page #process .step-show-photos img, .ai-page #process .step-show-text, .ai-page #process .step-show-dots button::before { transition: none; }
+}
+
+/* Test copy of Advanced Implantology, treatments: the Full Mouth Dental Implants
+   card is 100px shorter than the other two (less on narrow screens, at most
+   30% of its width). It keeps the same width, and sits level with the bottom, so the space is above it. */
+.ai-page .ai-product-short { container-type: inline-size; align-self: end; }
+.ai-page .ai-product-short .ai-portrait { aspect-ratio: auto; height: calc(100cqw * 4 / 3 - min(100px, 30cqw)); }
+
+/* Test copy of Advanced Implantology, "Inside our implant suites": big heading on
+   the left with a short paragraph on the right, then three equal columns like the
+   treatments section. Column 1: photo 100px shorter than a full card. Column 2: photo 100px
+   shorter again, level with the bottom. Column 3: text at the bottom. */
+.ai-page #suites { background: #F5F2EF; }
+.ai-page #suites .suites-head,
+.ai-page #suites .suites-grid { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+.ai-page #suites .suites-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 48px; align-items: start; margin-bottom: 36px; position: relative; }
+.ai-page #suites .suites-title { text-align: left; margin: 10px 0 0; }
+/* level with the big heading, a little lower, and set in from the right edge */
+.ai-page #suites .suites-intro { position: absolute; top: 40px; right: calc(24px + clamp(24px, 6vw, 96px)); width: 300px; max-width: calc(100% - 48px); margin: 0; text-align: left; } /* beside the heading, so it adds no height */
+.ai-page #suites .suites-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.ai-page #suites .suites-big { aspect-ratio: auto; height: calc(100cqw * 4 / 3 - min(100px, 30cqw)); margin: 0; }
+.ai-page #suites .suites-col { container-type: inline-size; min-width: 0; align-self: end; }
+.ai-page #suites .suites-small { aspect-ratio: auto; height: calc(100cqw * 4 / 3 - 2 * min(100px, 30cqw)); margin: 0; }
+.ai-page #suites .editorial-card img { width: 100%; height: 100%; object-fit: cover; }
+.ai-page #suites .suites-note { align-self: end; min-width: 0; }
+.ai-page #suites .suites-note-title { margin: 10px 0 12px; }
+.ai-page #suites .suites-note-text { margin: 0; max-width: 420px; }
+@media (max-width: 900px) {
+  .ai-page #suites .suites-head { grid-template-columns: minmax(0, 1fr); row-gap: 14px; margin-bottom: 36px; }
+  .ai-page #suites .suites-intro { position: static; width: auto; max-width: 300px; justify-self: start; margin: 0; }
+}
+@media (max-width: 640px) {
+  .ai-page #suites .suites-grid { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .ai-page #suites .suites-big, .ai-page #suites .suites-small { height: auto; aspect-ratio: 4 / 3; }
+  .ai-page #suites .suites-note { align-self: start; }
+  .ai-page #suites .suites-col { align-self: start; }
+}
+
+/* Test copy of Advanced Implantology, aftercare: two rows, like the reference.
+   Row 1: text on the left, photo on the right. Row 2: photo on the left, text
+   on the right. */
+.ai-page #aftercare.ai-after { background: #E9E4DD; }
+.ai-page #aftercare .after-rows { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+.ai-page #aftercare .after-row { display: grid; grid-template-columns: minmax(0, 1fr) 560px; } /* photo: the same 560px / 16:10 as the other photos on the page */
+.ai-page #aftercare .after-row:nth-child(2) { grid-template-columns: 560px minmax(0, 1fr); }
+.ai-page #aftercare .after-photo { position: relative; overflow: hidden; background: #D8D2CA; }
+.ai-page #aftercare .after-photo::before { content: ''; display: block; padding-top: 62.5%; } /* never shorter than 16:10 */
+.ai-page #aftercare .after-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ai-page #aftercare .after-text { display: flex; flex-direction: column; justify-content: center; padding: 40px clamp(28px, 5vw, 80px); }
+.ai-page #aftercare .after-text-tan { background: #E1D9CE; }
+.ai-page #aftercare .after-text-light { background: #F5F2EF; }
+.ai-page #aftercare .after-text .section-heading-serif { text-align: left; margin: 10px 0 16px; }
+.ai-page #aftercare .after-text .ai-body { margin: 0; }
+.ai-page #aftercare .after-list { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+.ai-page #aftercare .after-list .ai-time { margin: 0 0 4px; }
+.ai-page #aftercare .after-list p:not(.ai-time) { margin: 0; font-size: 0.9375rem; line-height: 1.75; color: var(--ink-hover); }
+.ai-page #aftercare .after-text .sweeping-link { align-self: flex-start; }
+@media (max-width: 1032px) {
+  .ai-page #aftercare .after-row,
+  .ai-page #aftercare .after-row:nth-child(2) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ai-page #aftercare .after-text { padding: 32px 28px; }
+}
+@media (max-width: 640px) {
+  .ai-page #aftercare .after-row,
+  .ai-page #aftercare .after-row:nth-child(2) { grid-template-columns: minmax(0, 1fr); }
+  .ai-page #aftercare .after-photo::before { padding-top: 75%; }
+  .ai-page #aftercare .after-row:first-child .after-photo { order: -1; } /* phones: photo, text, photo, text */
+  .ai-page #aftercare .after-text { padding: 28px 22px; }
+}
+
+/* Test copy of Advanced Implantology, suitability portrait on tablet (768 and
+   1024): 40px taller than 16:10. The width is not changed. */
+@media (min-width: 641px) and (max-width: 1032px) {
+  .ai-page #suitability.ai-suit-card .ai-suit-media { aspect-ratio: auto; }
+  .ai-page #suitability.ai-suit-card .ai-suit-media::before { content: ''; display: block; padding-top: calc(62.5% + 40px); }
+}
