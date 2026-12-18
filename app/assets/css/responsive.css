@@ -614,3 +614,12 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
 @media (prefers-reduced-motion: reduce) { .ai-page #process .step-show-dot { transition: none; } }
 
 .ai-page #suites .suites-note-link { margin-top: 18px; }
+
+/* Test copy of Advanced Implantology, treatments: on desktop and small laptops the
+   Full Mouth card (the shorter, middle one) floats gently up and down, about 8px.
+   No hover zoom on it, and nothing moves for reduced-motion visitors. */
+@keyframes ai-float-soft { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -8px, 0); } }
+@media (min-width: 1033px) and (prefers-reduced-motion: no-preference) {
+  .ai-page .ai-product-short .ai-portrait { animation: ai-float-soft 5s ease-in-out infinite; }
+}
+.ai-page .ai-product-short .editorial-card:hover img { transform: none; }
