@@ -604,3 +604,11 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
   .ai-page #aftercare .after-photo img { transition: transform 0.8s var(--ease-editorial); }
   .ai-page #aftercare .after-photo:hover img { transform: scale(1.04); }
 }
+
+/* Test page process slider: step dots sit on the photo, at the bottom */
+.ai-page #process .step-show-dots { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 3; display: flex; justify-content: center; align-items: center; gap: 12px; pointer-events: none; }
+.ai-page #process .step-show-dot { pointer-events: auto; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); cursor: pointer; transition: width 0.35s ease, background-color 0.35s ease; }
+.ai-page #process .step-show-dot.is-on { width: 40px; background: #4A6B5F; }
+.ai-page #process .step-show-dot:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+@media (max-width: 640px) { .ai-page #process .step-show-dots { bottom: 12px; gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .ai-page #process .step-show-dot { transition: none; } }

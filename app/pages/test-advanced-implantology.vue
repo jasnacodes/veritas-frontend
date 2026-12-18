@@ -75,6 +75,9 @@
       <div class="step-show" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false">
         <div class="step-show-photos">
           <img v-for="(st, i) in processSteps" :key="st.src" :src="st.src" :alt="st.alt" :class="{ 'is-on': i === current }" :loading="i === 0 ? 'eager' : 'lazy'" />
+          <div class="step-show-dots" role="tablist" aria-label="Process steps">
+            <button v-for="(st, i) in processSteps" :key="st.title" type="button" role="tab" class="step-show-dot" :class="{ 'is-on': i === current }" :aria-selected="i === current" :aria-label="`Step ${i + 1}: ${st.title}`" @click="current = i"></button>
+          </div>
         </div>
         <div class="step-show-card">
           <div class="step-show-text" v-for="(st, i) in processSteps" :key="st.title" :class="{ 'is-on': i === current }" :aria-hidden="i !== current">
