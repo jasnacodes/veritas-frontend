@@ -193,7 +193,7 @@
 </template>
 
 <script setup>
-// Process steps: the photo and its text change together every few seconds.
+// Process steps: the photo and its text change together every 3 seconds.
 // It pauses while the mouse or keyboard focus is on it, and stays still for
 // visitors who prefer reduced motion.
 const processSteps = [
@@ -230,7 +230,7 @@ onMounted(() => {
   timer = setInterval(() => {
     if (hold.value || document.hidden) return
     current.value = (current.value + 1) % processSteps.length
-  }, 5000)
+  }, 3000)
 })
 onBeforeUnmount(() => clearInterval(timer))
 
