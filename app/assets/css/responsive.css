@@ -623,3 +623,286 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
   .ai-page .ai-product-short .ai-portrait { animation: ai-float-soft 5s ease-in-out infinite; }
 }
 .ai-page .ai-product-short .editorial-card:hover img { transform: none; }
+
+/* Contact link: beside Doctors in the header on desktop and tablet. On phones it is only inside the side menu. */
+@media (max-width: 640px) { .site-header .contact-head-link { display: none; } }
+
+/* ==========================================================================
+   Contacts Page Wireframe Layout (contact.html)
+   ========================================================================== */
+.contact-page-wrap {
+  background: var(--bg-white);
+  padding: 100px 24px 72px;
+}
+
+.contact-hero-card {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto 72px;
+  position: relative;
+  height: 360px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1D2624;
+  display: flex;
+  align-items: center;
+  padding: 0 56px;
+}
+
+.contact-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.76);
+}
+
+.contact-hero-content {
+  position: relative;
+  z-index: 2;
+  color: var(--bg-white);
+}
+
+.contact-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-top: 10px;
+}
+
+.contact-hero-vertical {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center;
+  font-family: var(--font-sans);
+  font-size: 3.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.38);
+  pointer-events: none;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.contact-breadcrumb-tab {
+  position: absolute;
+  right: 40px;
+  bottom: 0;
+  background: var(--bg-white);
+  padding: 12px 26px;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  font-size: 0.75rem;
+  color: var(--ink-hover);
+  z-index: 3;
+}
+
+.contact-breadcrumb-tab a:hover {
+  color: var(--ink-primary);
+}
+
+.contact-main-grid {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-eyebrow {
+  font-size: 0.75rem;
+  line-height: 14px;
+  color: var(--ink-hover);
+  margin-bottom: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.contact-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1.25;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 20px;
+}
+
+.contact-lead {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--ink-hover);
+  max-width: 440px;
+  margin-bottom: 40px;
+}
+
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px;
+}
+
+.contact-info-block h3 {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.contact-info-block p,
+.contact-info-block a {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-hover);
+}
+
+.contact-mini-socials {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.contact-mini-socials a {
+  color: var(--ink-primary);
+  transition: transform 0.25s var(--ease-editorial), color 0.25s;
+}
+
+.contact-mini-socials a:hover {
+  transform: translateY(-2px);
+  color: #4E6864;
+}
+
+.contact-form-card {
+  background: #F3F3F4;
+  border-radius: 20px;
+  padding: 44px 40px;
+}
+
+.contact-form-card h2 {
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.contact-form-card .contact-card-sub {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-hover);
+  margin-bottom: 26px;
+}
+
+.contact-send-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  color: var(--bg-white);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s;
+}
+
+.contact-send-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #4E6864;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s var(--ease-editorial);
+  z-index: -1;
+}
+
+.contact-send-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(51, 56, 60, 0.16);
+}
+
+.contact-send-btn:hover::before {
+  transform: scaleY(1);
+}
+
+.contact-map-section {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  height: 380px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.contact-map-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(100%) contrast(1.06) brightness(0.98);
+}
+
+.contact-map-overlay-card {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: min(300px, calc(100% - 40px));
+  background: var(--bg-white);
+  padding: 16px 18px;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  z-index: 4;
+}
+
+.contact-map-overlay-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.contact-map-overlay-card p {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-hover);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 960px) {
+  .contact-hero-card {
+    height: 260px;
+    padding: 0 28px;
+  }
+  .contact-hero-vertical {
+    display: none;
+  }
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .contact-form-card {
+    padding: 32px 24px;
+  }
+}
+
+/* Contact page: columns may shrink below their content, so nothing pushes the page sideways on phones */
+.contact-main-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.contact-info-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.contact-info-block a { overflow-wrap: anywhere; }
+@media (max-width: 960px) { .contact-main-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .contact-info-grid { grid-template-columns: minmax(0, 1fr); } }

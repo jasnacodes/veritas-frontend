@@ -45,6 +45,7 @@
         <li><NuxtLink to="/journey" class="drawer-util-link drawer-anchor">The Patient Journey</NuxtLink></li>
         <li><NuxtLink to="/doctors" class="drawer-util-link drawer-anchor">Medical Board &amp; Specialists</NuxtLink></li>
         <li><NuxtLink to="/doctors" class="drawer-util-link drawer-anchor">Book Appointment</NuxtLink></li>
+        <li><NuxtLink to="/contact" class="drawer-util-link drawer-anchor">Contact</NuxtLink></li>
         <li class="drawer-switch-row">
           <span>Reduced Motion</span>
           <button
