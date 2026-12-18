@@ -103,9 +103,6 @@ export const submenus = {
   }
 }
 
-// TEST ONLY: link to the test copy of the Advanced Implantology page. Shown with `npm run dev`, never in a production build.
-if (import.meta.dev) {
-  const menu = submenus['advanced-implantology']
-  menu.items.push('Advanced Implantology Test')
-  menu.anchors['Advanced Implantology Test'] = '/test-advanced-implantology'
-}
+// Test copy of the Advanced Implantology page, linked in its submenu.
+submenus['advanced-implantology'].items.push('Advanced Implantology Test')
+submenus['advanced-implantology'].anchors['Advanced Implantology Test'] = '/test-advanced-implantology'
