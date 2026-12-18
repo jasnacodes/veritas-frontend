@@ -38,8 +38,8 @@
 
       <div v-else class="header-utilities">
         <NuxtLink to="/doctors" class="sweeping-link dark ai-head-link" style="font-size:0.75rem; margin-right:10px;">Doctors</NuxtLink>
-        <NuxtLink to="/contact" class="sweeping-link dark ai-head-link contact-head-link" style="font-size:0.75rem; margin-right:10px;">Contact</NuxtLink>
         <NuxtLink to="/doctors" class="sweeping-link dark ai-head-link" style="font-size:0.75rem;">Book</NuxtLink>
+        <NuxtLink to="/contact" class="sweeping-link dark ai-head-link contact-head-link" style="font-size:0.75rem; margin-left:10px;">Contact</NuxtLink>
       </div>
     </div>
   </header>
