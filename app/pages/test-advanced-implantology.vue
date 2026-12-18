@@ -123,10 +123,10 @@
             <h2 class="section-heading-serif">Caring for your implant</h2>
             <p class="ai-body">Plaque and tartar on the implant and on the crown, bridge or prosthesis can inflame the gums around it. Left untreated, this can lead to bone loss and loss of the implant.</p>
           </div>
-          <div class="after-photo"><img src="/assets/implantology/aftercare-room-1.jpg" alt="Patient smiling at a hand mirror in a Veritas dental suite" style="object-position:40% center;" loading="lazy" /></div>
+          <div class="after-photo"><img src="/assets/implantology/aftercare-consult.jpg" alt="Dentist talking with a patient and holding a tablet in a Veritas dental suite" style="object-position:58% center;" loading="lazy" /></div>
         </div>
         <div class="after-row">
-          <div class="after-photo"><img src="/assets/implantology/aftercare-room-2.jpg" alt="Doctor speaking with a patient in a Veritas consultation room" style="object-position:60% center;" loading="lazy" /></div>
+          <div class="after-photo"><img src="/assets/implantology/aftercare-skin-consult.jpg" alt="Calm, bright waiting lounge at Veritas with soft seating and a stone reception desk" style="object-position:50% center;" loading="lazy" /></div>
           <div class="after-text after-text-light">
             <ul class="after-list">
               <li><p class="ai-time">First 2.5 months</p><p>No load on the implant while it integrates and heals.</p></li>
