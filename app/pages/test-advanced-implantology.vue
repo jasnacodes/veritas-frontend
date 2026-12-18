@@ -82,9 +82,6 @@
             <p>{{ st.text }}</p>
           </div>
         </div>
-        <div class="step-show-dots">
-          <button v-for="(st, i) in processSteps" :key="st.title" type="button" :class="{ 'is-on': i === current }" :aria-label="'Show: ' + st.title" :aria-current="i === current" @click="current = i"></button>
-        </div>
       </div>
     </section>
 

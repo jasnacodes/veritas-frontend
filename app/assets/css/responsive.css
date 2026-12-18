@@ -489,6 +489,7 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
   max-width: 1480px;
   margin: 0 auto;
   padding: 56px 24px 48px;
+  padding-bottom: 48px !important; /* the page rule that removes the last block's bottom padding must not apply here */
   background: #E9E4DD;
   box-shadow: 0 0 0 100vmax #E9E4DD; /* beige edge to edge */
   clip-path: inset(0 -100vmax);
@@ -505,18 +506,8 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
 .ai-page #process .step-show-text.is-on { opacity: 1; visibility: visible; }
 .ai-page #process .step-show-text .ai-h3 { margin-bottom: 12px; }
 .ai-page #process .step-show-text p { max-width: 760px; font-size: 0.9375rem; line-height: 1.75; color: var(--ink-hover); }
-.ai-page #process .step-show-dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: 4px; margin-top: 20px; }
-.ai-page #process .step-show-dots button {
-  width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; position: relative;
-}
-.ai-page #process .step-show-dots button::before {
-  content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%;
-  transform: translate(-50%, -50%); background: #B3AEA8; transition: background 0.3s, width 0.3s, border-radius 0.3s;
-}
-.ai-page #process .step-show-dots button.is-on::before { width: 26px; border-radius: 6px; background: #4E6864; }
-.ai-page #process .step-show-dots button:focus-visible { outline: 1px solid var(--ink-primary); outline-offset: 2px; }
 @media (max-width: 1032px) {
-  .ai-page #process .step-show { padding: 40px 24px 36px; }
+  .ai-page #process .step-show { padding: 40px 24px 36px; padding-bottom: 36px !important; }
   .ai-page #process .step-show { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .ai-page #process .step-show-card { padding: 28px 28px; }
 }
@@ -524,10 +515,9 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
   .ai-page #process .step-show { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .ai-page #process .step-show-photos { aspect-ratio: 4 / 3; min-height: 0; }
   .ai-page #process .step-show-card { padding: 24px 22px; }
-  .ai-page #process .step-show-dots { margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ai-page #process .step-show-photos img, .ai-page #process .step-show-text, .ai-page #process .step-show-dots button::before { transition: none; }
+  .ai-page #process .step-show-photos img, .ai-page #process .step-show-text { transition: none; }
 }
 
 /* Test copy of Advanced Implantology, treatments: the Full Mouth Dental Implants
@@ -603,4 +593,12 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
 @media (min-width: 641px) and (max-width: 1032px) {
   .ai-page #suitability.ai-suit-card .ai-suit-media { aspect-ratio: auto; }
   .ai-page #suitability.ai-suit-card .ai-suit-media::before { content: ''; display: block; padding-top: calc(62.5% + 40px); }
+}
+
+/* Test copy of Advanced Implantology, aftercare: the photos zoom in slowly while
+   the mouse is on them and zoom back out when it leaves, like the other photos
+   on the page. Laptop and desktop with a mouse only. */
+@media (hover: hover) and (min-width: 1033px) {
+  .ai-page #aftercare .after-photo img { transition: transform 0.8s var(--ease-editorial); }
+  .ai-page #aftercare .after-photo:hover img { transform: scale(1.04); }
 }
