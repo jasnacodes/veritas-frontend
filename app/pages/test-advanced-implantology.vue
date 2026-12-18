@@ -13,6 +13,7 @@
     <!-- Overview: full-bleed 50/50 push -->
     <section id="overview" class="ai-push ai-section ai-push-16x10 ai-push-taupe ai-push-card">
       <div class="ai-push-media ov-depth">
+        <span class="ov-depth-back" aria-hidden="true"></span>
         <div class="ov-depth-photo"><img src="/assets/implantology/implant-consult-overview.jpg" alt="Dentist showing a patient a dental implant on a clear jaw model" /></div>
       </div>
       <div class="ai-push-copy">
@@ -239,6 +240,37 @@ onMounted(() => {
   }, 3000)
 })
 onBeforeUnmount(() => clearInterval(timer))
+
+// Overview: the thin layer behind the white card runs to the right edge of the screen.
+// This sets how far that is, now and whenever the window is resized.
+let overviewWatch = null
+function setOverviewReach() {
+  const card = document.querySelector('#overview .ai-push-copy')
+  if (!card) return
+  const gap = document.documentElement.clientWidth - card.getBoundingClientRect().right
+  card.style.setProperty('--ov-ext', Math.max(0, gap) + 'px')
+  const section = card.closest('#overview')
+  if (section) {
+    const box = section.getBoundingClientRect()
+    const own = card.getBoundingClientRect()
+    card.style.setProperty('--ov-top', Math.max(0, own.top - box.top) + 'px')
+    card.style.setProperty('--ov-bottom', Math.max(0, box.bottom - own.bottom) + 'px')
+  }
+}
+onMounted(() => {
+  setOverviewReach()
+  window.addEventListener('resize', setOverviewReach)
+  // The section height changes when the text wraps differently or the fonts load
+  const section = document.querySelector('#overview')
+  if (section && 'ResizeObserver' in window) {
+    overviewWatch = new ResizeObserver(setOverviewReach)
+    overviewWatch.observe(section)
+  }
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', setOverviewReach)
+  overviewWatch?.disconnect()
+})
 
 definePageMeta({'bodyClass': 'ai-page'})
 
