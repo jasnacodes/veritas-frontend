@@ -3328,7 +3328,7 @@ body.ai-page main { background: var(--bg-canvas); }
 @media (max-width: 640px) { .ai-strip { gap: 14px; padding-bottom: 64px; } .ai-strip .card-label-title { font-size: 1.125rem; } }
 
 /* Implantology: the same space after every section; no lines in Process */
-body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
+body.ai-page main { display: flex; flex-direction: column; }
 .ai-page .subpage-hero { padding-bottom: 0 !important; }
 .ai-page .ai-statement,
 .ai-page .ai-duo-wrap,
@@ -4264,7 +4264,6 @@ body.ai-page main { display: flex; flex-direction: column; gap: 120px; }
 
 /* Dental Implants page: no gap between sections, so no band of another colour shows between them.
    The sections that had no padding of their own get some, so the text does not touch the next section. */
-body.ai-page main.di-page { gap: 0; }
 .di-page #process .ai-wrap { padding-bottom: 72px; }
 .di-page #aftercare { padding-bottom: 72px; }
 @media (max-width: 1032px) {
@@ -4300,7 +4299,6 @@ body.ai-page main.di-page { gap: 0; }
    72px above a section, 10px from the small label to the title, 36px from the title to the content.
    (Dental Implants and Porcelain Veneers keep no gap between sections, so their sections touch; the section's own
    72px top padding gives the same space above the heading.) */
-body.ai-page main:not(.di-page) { gap: 72px; }
 .ai-page .ai-suit { padding-top: 72px; }
 .ai-page .ai-section-head { margin-bottom: 0; }
 .ai-page .ai-section-head .section-heading-serif { margin-bottom: 36px; }

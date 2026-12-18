@@ -914,20 +914,24 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
 .ai-page #overview .ov-depth { overflow: visible; background: transparent; --ov-x: 20px; --ov-y: 30px; }
 @media (min-width: 1033px) { .ai-page #overview .ov-depth { --ov-x: clamp(20px, 28vw - 280px, 150px); --ov-y: 48px; } }
 @media (max-width: 640px) { .ai-page #overview .ov-depth { --ov-x: 14px; --ov-y: 18px; } }
-.ai-page #overview .ov-depth-back { position: absolute; inset: 0; transform: translate(calc(var(--ov-x) * -1), calc(var(--ov-y) * -1)); background: url('/assets/implantology/implant-consult-overview.jpg') center / cover no-repeat; opacity: 0.7; filter: sepia(0.3) saturate(0.7) brightness(1.02); pointer-events: none; }
 .ai-page #overview .ov-depth-photo { position: absolute; inset: 0; overflow: hidden; background: var(--bg-greige); box-shadow: 0 28px 48px -22px rgba(51, 56, 60, 0.38); }
 
 /* Test copy of Advanced Implantology, overview: the faded photo sits BEHIND the white text card,
    pushed up and out to the right so it shows around the card. The card itself stays solid white.
    (The old layer behind the photo is switched off.) */
-.ai-page #overview .ov-depth-back { display: none; }
 .ai-page #overview.ai-push-card .ai-push-copy { position: relative; isolation: isolate; background: transparent; --ov-x: 20px; --ov-y: 30px; }
 @media (min-width: 1033px) { .ai-page #overview.ai-push-card .ai-push-copy { --ov-x: clamp(20px, 28vw - 280px, 150px); --ov-y: 48px; } }
 @media (max-width: 640px) { .ai-page #overview.ai-push-card .ai-push-copy { --ov-x: 12px; --ov-y: 18px; } }
-.ai-page #overview.ai-push-card .ai-push-copy::before { content: ''; position: absolute; top: calc(var(--ov-top, var(--ov-y)) * -1); bottom: calc(var(--ov-bottom, calc(var(--ov-y) * -1)) * -1); left: var(--ov-x); right: calc(var(--ov-ext, var(--ov-x)) * -1); z-index: -2; background: url('/assets/implantology/implant-consult-overview.jpg') center / cover no-repeat; opacity: 0.14; filter: sepia(0.3) saturate(0.6); pointer-events: none; }
-/* --ov-ext (set by the page script) is the gap from the white card to the right edge of the screen,
-   so this very thin layer runs all the way to the extreme right. --ov-top / --ov-bottom are the gaps from
-   the card to the top and bottom of the beige section, so the layer fills the section's full height.
-   On phones the layer starts at the card, not at the top of the section (the photo sits above the card). */
+.ai-page #overview.ai-push-card .ai-push-copy::before { content: ''; position: absolute; top: calc(var(--section-pad) * -1); bottom: calc(var(--section-pad) * -1); left: var(--ov-x); width: var(--ov-w, 50vw); z-index: -2; background: url('/assets/implantology/implant-consult-overview.jpg') center / cover no-repeat; opacity: 0.14; filter: sepia(0.3) saturate(0.6); pointer-events: none; }
+/* The layer is sized with CSS only (no script), so it is drawn at its final size on the very first paint,
+   together with the page, and never blinks or jumps after a refresh. Its height is the beige section's height
+   (the card's gap to the section edge is --section-pad). Its width (--ov-w) runs from its left edge to the right
+   edge of the screen: it is worked out from where the card sits at each screen size, plus 16px extra, and the
+   page clips anything beyond the screen edge. On phones the layer starts at the card, not at the top of the section. */
+@media (min-width: 1033px) { .ai-page #overview.ai-push-card .ai-push-copy { --ov-w: calc(50vw + 17px + 16px - var(--ov-x) - (24px + min(80px, max(0px, 100vw - 1240px))) / 2); } }
+@media (min-width: 641px) and (max-width: 1032px) { .ai-page #overview.ai-push-card .ai-push-copy { --ov-w: calc(100vw - 48px - (100vw - 72px) / 2.2 - var(--ov-x) + 16px); } }
+@media (max-width: 640px) { .ai-page #overview.ai-push-card .ai-push-copy { --ov-w: calc(100vw - 24px - var(--ov-x) + 16px); } }
 @media (max-width: 640px) { .ai-page #overview.ai-push-card .ai-push-copy::before { top: calc(var(--ov-y) * -1); } }
 .ai-page #overview.ai-push-card .ai-push-copy::after { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFFFFF; pointer-events: none; }
+/* The page clips anything that sticks out sideways, so the wide layer never makes the page scroll sideways. */
+.ai-page main:has(> #overview.ai-push-card) { overflow-x: clip; }
