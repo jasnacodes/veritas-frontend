@@ -189,11 +189,11 @@
 // Treatments gallery. The last two photos have no treatment of their own, so they invite a visit.
 const gallery = '/assets/implantology/gallery'
 const treatmentSlides = [
-  { src: `${gallery}/dental-implants.jpg`, alt: 'Dentist showing a patient a model of teeth', focus: '42% center', eyebrow: 'Implants / Tooth replacement', title: 'Dental Implants', to: '/dental-implants', link: 'Explore more' },
   { src: `${gallery}/full-mouth.jpg`, alt: 'Close-up of a healthy, full smile', focus: 'center 35%', eyebrow: 'Implants / Full arch', title: 'Full Mouth Dental Implants', to: '/doctors', link: 'Explore more' },
-  { src: `${gallery}/same-day.jpg`, alt: 'Smiling woman in a cream blouse', focus: 'center 25%', eyebrow: 'Implants / Immediate', title: 'Same Day Dental Implants', to: '/doctors', link: 'Explore more' },
-  { src: `${gallery}/smile-portrait.jpg`, alt: 'Woman smiling over her shoulder', focus: 'center 25%', eyebrow: 'Advanced Implantology', title: 'A smile made for you', to: '/book', link: 'Book a Visit' },
-  { src: `${gallery}/profile-portrait.jpg`, alt: 'Woman smiling with her chin on her hand', focus: '58% center', eyebrow: 'Advanced Implantology', title: 'Confidence that lasts', to: '/book', link: 'Book a Visit' }
+  { src: `${gallery}/profile-portrait.jpg`, alt: 'Smiling woman with a gold earring', focus: '58% center', eyebrow: 'Advanced Implantology', title: 'Confidence that lasts', to: '/book', link: 'Book a Visit' },
+  { src: `${gallery}/same-day.jpg`, alt: 'Woman smiling with her chin on her hand', focus: 'center 25%', eyebrow: 'Implants / Immediate', title: 'Same Day Dental Implants', to: '/doctors', link: 'Explore more' },
+  { src: `${gallery}/pearl-portrait.jpg`, alt: 'Smiling woman resting her chin on her hand, wearing a pearl earring', focus: '90% center', eyebrow: 'Implants / Tooth replacement', title: 'Dental Implants', to: '/dental-implants', link: 'Explore more' },
+  { src: `${gallery}/smile-portrait.jpg`, alt: 'Smiling dark-haired woman in a cream blouse', focus: 'center 25%', eyebrow: 'Advanced Implantology', title: 'A smile made for you', to: '/book', link: 'Book a Visit' }
 ]
 
 // Process steps: the photo and its text change together every 3 seconds.

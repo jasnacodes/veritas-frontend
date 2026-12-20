@@ -3,7 +3,7 @@
   <div class="tswipe" role="region" aria-roledescription="carousel" aria-label="Treatment options" tabindex="0"
        @keydown.left.prevent="go(-1)" @keydown.right.prevent="go(1)">
     <div class="tswipe-stage" @pointerdown="down" @pointerup="up" @pointercancel="startX = null">
-      <button v-for="(s, i) in slides" :key="s.src" type="button" class="tswipe-slide"
+      <button v-for="(s, i) in slides" :key="s.title" type="button" class="tswipe-slide"
               :class="{ 'is-active': offset(i) === 0, 'is-jump': jumping.includes(i) }" :data-offset="offset(i)"
               :aria-label="s.title" :tabindex="-1" @click="select(i)">
         <img :src="s.src" :alt="s.alt" :style="{ objectPosition: s.focus }" draggable="false" />
