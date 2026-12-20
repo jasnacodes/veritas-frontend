@@ -35,20 +35,16 @@
     </section>
 
     <!-- Suitability: heading on top, list and image below -->
-    <section id="suitability" class="ai-section ai-suit ai-suit-card">
-      <div class="ai-section-head">
-        <p class="eyebrow dark">Suitability</p>
-        <h2 class="section-heading-serif">Implant Suitability</h2>
-      </div>
-      <div class="ai-suit-grid">
-        <div class="ai-suit-lists">
-          <ul class="ai-list">
-            <li>In principle, an implant can be placed in any adult. However, sufficient jawbone is needed. Where there is not enough bone, new bone can usually be added with an additional treatment.</li>
-            <li>If you still have your own teeth, the surrounding gums must be healthy. If they are not, this is treated first.</li>
-            <li>To see whether implant surgery is right for you, your practitioner will examine your mouth and review your X-rays.</li>
-          </ul>
+    <section id="suitability" class="ai-section suit-frame">
+      <div class="suit-frame-grid">
+        <div class="suit-frame-media"><img src="/assets/implantology/implant-suitability-portrait.jpg" alt="Smiling woman in a cream blouse" style="object-position:50% 32%;" /></div>
+        <div class="suit-frame-text">
+          <p class="eyebrow dark">Suitability</p>
+          <h2 class="section-heading-serif">Implant Suitability</h2>
+          <p>In principle, an implant can be placed in any adult. However, sufficient jawbone is needed. Where there is not enough bone, new bone can usually be added with an additional treatment.</p>
+          <p>If you still have your own teeth, the surrounding gums must be healthy. If they are not, this is treated first.</p>
+          <p>To see whether implant surgery is right for you, your practitioner will examine your mouth and review your X-rays.</p>
         </div>
-        <div class="ai-suit-media"><img src="/assets/implantology/implant-suitability-portrait.jpg" alt="Smiling woman in a cream blouse" style="object-position:50% 32%;" /></div>
       </div>
     </section>
 
