@@ -28,8 +28,8 @@
     <section id="treatments" class="ai-section ai-grid-wrap">
       <div class="ai-section-head">
         <p class="eyebrow dark">Treatments</p>
-        <h2 class="section-heading-serif">Available treatment options</h2>
-        <p class="ai-intro ai-note">Only treatments offered at Veritas Clinic are listed. [Confirm list with the clinic.]</p>
+        <h2 class="section-heading-serif">Designed Around Your Needs</h2>
+        <p class="ai-intro">Discover advanced solutions tailored to your dental needs.</p>
       </div>
       <TreatmentSwiper :slides="treatmentSlides" />
     </section>
