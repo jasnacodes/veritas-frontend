@@ -31,20 +31,7 @@
         <h2 class="section-heading-serif">Available treatment options</h2>
         <p class="ai-intro ai-note">Only treatments offered at Veritas Clinic are listed. [Confirm list with the clinic.]</p>
       </div>
-      <div class="ai-products ai-products-over ai-products-bright">
-        <article class="ai-product" id="dental-implants">
-          <div class="editorial-card ai-portrait"><img src="/assets/implantology/dental-suite-1-v2.jpg" alt="Dentist with a smiling patient in the Veritas dental suite" style="object-position:72% center" /><div class="card-scrim"></div>
-            <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Tooth replacement</p><h3 class="ai-product-title">Dental Implants</h3><NuxtLink to="/dental-implants" class="sweeping-link light">Explore more</NuxtLink></div></div>
-        </article>
-        <article class="ai-product ai-product-short" id="full-mouth">
-          <div class="editorial-card ai-portrait"><img src="/assets/veritas-consultation.jpg" alt="Specialist explaining a 3D scan of the teeth to a patient" style="object-position:47% center" /><div class="card-scrim"></div>
-            <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Full arch</p><h3 class="ai-product-title">Full Mouth Dental Implants</h3><NuxtLink to="/doctors" class="sweeping-link light">Explore more</NuxtLink></div></div>
-        </article>
-        <article class="ai-product" id="same-day">
-          <div class="editorial-card ai-portrait"><img src="/assets/implantology/hero-same-day-implants.jpg" alt="Same-day dental implants" /><div class="card-scrim"></div>
-            <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Immediate</p><h3 class="ai-product-title">Same Day Dental Implants</h3><NuxtLink to="/doctors" class="sweeping-link light">Explore more</NuxtLink></div></div>
-        </article>
-      </div>
+      <TreatmentSwiper :slides="treatmentSlides" />
     </section>
 
     <!-- Suitability: heading on top, list and image below -->
@@ -199,6 +186,16 @@
 </template>
 
 <script setup>
+// Treatments gallery. The last two photos have no treatment of their own, so they invite a visit.
+const gallery = '/assets/implantology/gallery'
+const treatmentSlides = [
+  { src: `${gallery}/dental-implants.jpg`, alt: 'Dentist showing a patient a model of teeth', focus: '42% center', eyebrow: 'Implants / Tooth replacement', title: 'Dental Implants', to: '/dental-implants', link: 'Explore more' },
+  { src: `${gallery}/full-mouth.jpg`, alt: 'Close-up of a healthy, full smile', focus: 'center 35%', eyebrow: 'Implants / Full arch', title: 'Full Mouth Dental Implants', to: '/doctors', link: 'Explore more' },
+  { src: `${gallery}/same-day.jpg`, alt: 'Smiling woman in a cream blouse', focus: 'center 25%', eyebrow: 'Implants / Immediate', title: 'Same Day Dental Implants', to: '/doctors', link: 'Explore more' },
+  { src: `${gallery}/smile-portrait.jpg`, alt: 'Woman smiling over her shoulder', focus: 'center 25%', eyebrow: 'Advanced Implantology', title: 'A smile made for you', to: '/book', link: 'Book a Visit' },
+  { src: `${gallery}/profile-portrait.jpg`, alt: 'Woman smiling with her chin on her hand', focus: '58% center', eyebrow: 'Advanced Implantology', title: 'Confidence that lasts', to: '/book', link: 'Book a Visit' }
+]
+
 // Process steps: the photo and its text change together every 3 seconds.
 // It pauses while the mouse or keyboard focus is on it, and stays still for
 // visitors who prefer reduced motion.

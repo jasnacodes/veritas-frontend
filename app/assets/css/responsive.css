@@ -935,3 +935,24 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
 .ai-page #overview.ai-push-card .ai-push-copy::after { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFFFFF; pointer-events: none; }
 /* The page clips anything that sticks out sideways, so the wide layer never makes the page scroll sideways. */
 .ai-page main:has(> #overview.ai-push-card) { overflow-x: clip; }
+/* Treatments gallery (test page): swipeable, large middle photo with smaller ones at the sides.
+   --c is the size of the middle photo; side photos are two thirds of it. */
+.ai-page .tswipe { --c: min(31vw, 520px); --gap: 30px; position: relative; width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; text-align: center; outline: none; }
+.ai-page .tswipe-stage { position: relative; height: var(--c); touch-action: pan-y; user-select: none; }
+.ai-page .tswipe-slide { position: absolute; top: 0; left: 50%; width: var(--c); height: var(--c); padding: 0; border: 0; overflow: hidden; background: var(--bg-greige); cursor: pointer; transform: translateX(calc(-50% + var(--x, 0px))) scale(var(--s, 0.667)); transition: transform 0.7s var(--ease-editorial); }
+.ai-page .tswipe-slide img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ai-page .tswipe-slide[data-offset="0"] { --s: 1; cursor: default; }
+.ai-page .tswipe-slide[data-offset="1"] { --x: calc(var(--c) * 0.833 + var(--gap)); }
+.ai-page .tswipe-slide[data-offset="-1"] { --x: calc(var(--c) * -0.833 - var(--gap)); }
+.ai-page .tswipe-slide[data-offset="2"] { --x: calc(var(--c) * 1.5 + var(--gap) * 2); }
+.ai-page .tswipe-slide[data-offset="-2"] { --x: calc(var(--c) * -1.5 - var(--gap) * 2); }
+.ai-page .tswipe-slide.is-jump { transition: none; }
+.ai-page .tswipe-caption { padding: 16px 24px 0; }
+.ai-page .tswipe-caption .ai-product-eyebrow, .ai-page .tswipe-caption .ai-product-title { color: var(--text-primary, #33383C); }
+.ai-page .tswipe-count { margin: 0 0 14px; font-family: var(--font-serif); font-size: 20px; }
+.ai-page .tswipe-nav { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+.ai-page .tswipe-nav button { width: 48px; height: 40px; border: 1px solid currentColor; border-radius: 999px; background: transparent; cursor: pointer; font-size: 16px; }
+.ai-page .tswipe-nav button:hover, .ai-page .tswipe-nav button:focus-visible { background: #33383C; color: #FFFFFF; }
+@media (max-width: 1032px) { .ai-page .tswipe { --c: 46vw; --gap: 20px; } }
+@media (max-width: 640px) { .ai-page .tswipe { --c: 66vw; --gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .ai-page .tswipe-slide { transition: none; } }
