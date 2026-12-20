@@ -958,17 +958,6 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
 @media (prefers-reduced-motion: reduce) { .ai-page .tswipe-slide { transition: none; } }
 /* Test page only: warm cream behind the treatments gallery, edge to edge (lighter than the beige sections around it). */
 .ai-page #treatments:has(.tswipe) { background: #E6DBCB; box-shadow: 0 0 0 100vmax #E6DBCB; clip-path: inset(0 -100vmax); }
-/* One loose stream of burgundy glitter: it starts behind the middle of the main overview photo and flows
-   diagonally down to the left, to the bottom of the overview section. It stays behind all photos and text.
-   --gw is the distance from the left edge of the screen to the middle of the main photo. */
-.ai-page #overview.ai-push-card { --gw: calc(50vw + (24px + min(80px, max(0px, 100vw - 1240px))) / 2 - 247px); position: relative; isolation: isolate; }
-.ai-page #overview.ai-push-card::before { content: ''; position: absolute; left: calc(50% - 50vw); width: var(--gw); bottom: 0; z-index: -1; pointer-events: none; }
-.ai-page #overview.ai-push-card::before { top: 50%; background: url('/assets/implantology/glitter-flow-a.svg') 0 0 / 100% 100% no-repeat; }
-@media (min-width: 641px) and (max-width: 1032px) { .ai-page #overview.ai-push-card { --gw: calc((122px + (100vw - 72px) / 2.2) / 2); } }
-@media (max-width: 640px) {
-  .ai-page #overview.ai-push-card { --gw: 50vw; }
-  .ai-page #overview.ai-push-card::before { top: calc(var(--section-pad) + (100vw - 48px) * 0.31); }
-}
 /* Treatments gallery depth: side photos tilt inwards in 3D (like a curved display) and are dimmed. */
 .ai-page #treatments .tswipe-slide { transform: translateX(calc(-50% + var(--x, 0px))) perspective(1100px) rotateY(var(--r, 0deg)) scale(var(--s, 0.667)); filter: brightness(var(--dim, 0.68)) saturate(0.8); transition: transform 0.7s var(--ease-editorial), filter 0.7s var(--ease-editorial); }
 .ai-page #treatments .tswipe-slide[data-offset="0"] { --dim: 1; filter: none; }
