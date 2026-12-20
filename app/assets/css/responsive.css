@@ -957,7 +957,7 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
 @media (max-width: 640px) { .ai-page .tswipe { --c: 66vw; --gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .ai-page .tswipe-slide { transition: none; } }
 /* Test page only: warm cream behind the treatments gallery, edge to edge (lighter than the beige sections around it). */
-.ai-page #treatments:has(.tswipe) { background: #D9CAB5; box-shadow: 0 0 0 100vmax #D9CAB5; clip-path: inset(0 -100vmax); }
+.ai-page #treatments:has(.tswipe) { background: #E6DBCB; box-shadow: 0 0 0 100vmax #E6DBCB; clip-path: inset(0 -100vmax); }
 /* One loose stream of burgundy glitter: it starts behind the middle of the main overview photo and flows
    diagonally down to the left, to the bottom of the overview section. It stays behind all photos and text.
    --gw is the distance from the left edge of the screen to the middle of the main photo. */
@@ -969,13 +969,6 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
   .ai-page #overview.ai-push-card { --gw: 50vw; }
   .ai-page #overview.ai-push-card::before { top: calc(var(--section-pad) + (100vw - 48px) * 0.31); }
 }
-/* EXPERIMENT: dark taupe behind the treatments gallery, with light text. Delete this block to go back to beige. */
-.ai-page #treatments:has(.tswipe) { background: #5C4F45; box-shadow: 0 0 0 100vmax #5C4F45; }
-.ai-page #treatments:has(.tswipe) :is(.eyebrow, h2, h3, p, a) { color: #F5ECE3 !important; }
-.ai-page #treatments:has(.tswipe) .sweeping-link { background-image: linear-gradient(#F5ECE3, #F5ECE3); }
-.ai-page #treatments .tswipe-nav button { color: #F5ECE3; }
-.ai-page #treatments .tswipe-nav button:hover, .ai-page #treatments .tswipe-nav button:focus-visible { background: #F5ECE3; color: #5C4F45; }
-.ai-page #treatments .tswipe-slide { background: #5C4F45; }
 /* Treatments gallery depth: side photos tilt inwards in 3D (like a curved display) and are dimmed. */
 .ai-page #treatments .tswipe-slide { transform: translateX(calc(-50% + var(--x, 0px))) perspective(1100px) rotateY(var(--r, 0deg)) scale(var(--s, 0.667)); filter: brightness(var(--dim, 0.68)) saturate(0.8); transition: transform 0.7s var(--ease-editorial), filter 0.7s var(--ease-editorial); }
 .ai-page #treatments .tswipe-slide[data-offset="0"] { --dim: 1; filter: none; }
@@ -991,3 +984,9 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
   .ai-page #treatments .tswipe-slide[data-offset="-1"] { --r: 18deg; }
 }
 @media (prefers-reduced-motion: reduce) { .ai-page #treatments .tswipe-slide { transition: none; } }
+/* Treatments gallery: faded copy of the current photo behind it, softened towards the top, bottom and sides. */
+.ai-page #treatments .tswipe { isolation: isolate; }
+.ai-page #treatments .tswipe-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 45%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 62% 58% at 50% 45%, #000 45%, transparent 100%); }
+.ai-page #treatments .tswipe-backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(0.4) blur(2px); transition: opacity 0.8s ease; }
+.ai-page #treatments .tswipe-backdrop img.is-on { opacity: 0.18; }
+@media (prefers-reduced-motion: reduce) { .ai-page #treatments .tswipe-backdrop img { transition: none; } }

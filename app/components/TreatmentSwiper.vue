@@ -2,6 +2,11 @@
   <!-- Swipeable treatment gallery: the middle photo is large, its neighbours peek in from the sides. -->
   <div class="tswipe" role="region" aria-roledescription="carousel" aria-label="Treatment options" tabindex="0"
        @keydown.left.prevent="go(-1)" @keydown.right.prevent="go(1)">
+    <!-- Large faint copy of the current photo behind the gallery; it cross-fades when the slide changes. -->
+    <div class="tswipe-backdrop" aria-hidden="true">
+      <img v-for="(s, i) in slides" :key="s.title" :src="s.src" alt="" draggable="false"
+           :class="{ 'is-on': i === active }" :style="{ objectPosition: s.focus }" />
+    </div>
     <div class="tswipe-stage" @pointerdown="down" @pointerup="up" @pointercancel="startX = null">
       <button v-for="(s, i) in slides" :key="s.title" type="button" class="tswipe-slide"
               :class="{ 'is-active': offset(i) === 0, 'is-jump': jumping.includes(i) }" :data-offset="offset(i)"
