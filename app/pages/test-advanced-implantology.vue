@@ -27,11 +27,11 @@
     <!-- Available treatments: Dior product grid with big portrait images -->
     <section id="treatments" class="ai-section ai-grid-wrap">
       <div class="ai-section-head">
-        <p class="eyebrow dark">Treatments</p>
-        <h2 class="section-heading-serif">Designed Around Your Needs</h2>
-        <p class="ai-intro">Discover advanced solutions tailored to your dental needs.</p>
+        <p class="eyebrow dark" data-aos="fade-down">Treatments</p>
+        <h2 class="section-heading-serif" data-aos="fade-down" data-aos-delay="100">Designed Around Your Needs</h2>
+        <p class="ai-intro" data-aos="fade-down" data-aos-delay="200">Discover advanced solutions tailored to your dental needs.</p>
       </div>
-      <TreatmentSwiper :slides="treatmentSlides" />
+      <TreatmentSwiper data-aos="main-rise" data-aos-offset="200" :slides="treatmentSlides" />
     </section>
 
     <!-- Suitability: heading on top, list and image below -->
@@ -237,7 +237,7 @@ const processSteps = [
 definePageMeta({'bodyClass': 'ai-page'})
 
 // Without JavaScript the fade-up elements must still be visible.
-useHead({ noscript: [{ innerHTML: '<style>[data-aos]{opacity:1!important;transform:none!important}</style>' }] })
+useHead({ noscript: [{ innerHTML: '<style>[data-aos]{opacity:1!important;transform:none!important}.tswipe .tswipe-slide{opacity:1!important;translate:none!important}</style>' }] })
 
 useSeoMeta({
   title: "Advanced Implantology (test copy) — VERITAS POLYCLINIC DUBAI",
