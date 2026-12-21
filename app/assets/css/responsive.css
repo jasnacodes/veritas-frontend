@@ -1133,7 +1133,7 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .ai-page #treatments [data-aos="fade-down"]:not(.aos-animate) { transform: translate3d(0, -40px, 0); }
 .ai-page #treatments .tswipe[data-aos="main-rise"]:not(.aos-animate) .tswipe-slide[data-offset="0"] { opacity: 0; translate: 0 100px; }
 @media (prefers-reduced-motion: no-preference) {
-  .ai-page #treatments .tswipe-slide { transition: transform 0.7s var(--ease-editorial), filter 0.7s var(--ease-editorial), translate 1s var(--ease-editorial) 0.15s, opacity 1s ease 0.15s; }
+  .ai-page #treatments .tswipe-slide { transition: transform 0.7s var(--ease-editorial), filter 0.7s var(--ease-editorial), translate 2.2s cubic-bezier(0.33, 0, 0.2, 1) 0.2s, opacity 2.2s ease-in-out 0.2s; }
   .ai-page #treatments .tswipe-slide.is-jump { transition: none; }
 }
 @media (max-width: 640px) {
