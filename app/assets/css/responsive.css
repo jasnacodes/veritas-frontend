@@ -1140,3 +1140,6 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
   .ai-page #treatments [data-aos="fade-down"]:not(.aos-animate) { transform: translate3d(0, -24px, 0); }
   .ai-page #treatments .tswipe[data-aos="main-rise"]:not(.aos-animate) .tswipe-slide[data-offset="0"] { translate: 0 50px; }
 }
+/* Test page suites: the photos slide in from the left, one after the other. */
+.ai-page #suites figure[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-60px, 0, 0); }
+@media (max-width: 640px) { .ai-page #suites figure[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-28px, 0, 0); } }

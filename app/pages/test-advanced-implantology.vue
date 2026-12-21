@@ -107,11 +107,11 @@
       </div>
       <div class="suites-grid">
         <div class="suites-col suites-col-1">
-          <figure class="editorial-card suites-big"><img src="/assets/implantology/suite-stone-table.jpg" alt="Oral surgery suite at Veritas with a stone table and a treatment chair" /><div class="card-scrim"></div>
+          <figure class="editorial-card suites-big" data-aos="fade-right" data-aos-duration="1400" data-aos-easing="ease-in-out" data-aos-offset="120"><img src="/assets/implantology/suite-stone-table.jpg" alt="Oral surgery suite at Veritas with a stone table and a treatment chair" /><div class="card-scrim"></div>
             <figcaption class="card-overlay-bottom"><span class="card-label-title">Oral Surgery Suite</span></figcaption></figure>
         </div>
         <div class="suites-col">
-          <figure class="editorial-card suites-small"><img src="/assets/implantology/suite-flowers-table.jpg" alt="Private consultation suite at Veritas with orchids and skincare on a stone table" /><div class="card-scrim"></div>
+          <figure class="editorial-card suites-small" data-aos="fade-right" data-aos-duration="1400" data-aos-easing="ease-in-out" data-aos-offset="120" data-aos-delay="700"><img src="/assets/implantology/suite-flowers-table.jpg" alt="Private consultation suite at Veritas with orchids and skincare on a stone table" /><div class="card-scrim"></div>
             <figcaption class="card-overlay-bottom"><span class="card-label-title">Private Consultation</span></figcaption></figure>
         </div>
         <div class="suites-note">
