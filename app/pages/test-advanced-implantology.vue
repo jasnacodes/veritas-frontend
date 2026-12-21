@@ -37,7 +37,7 @@
     <!-- Suitability: heading on top, list and image below -->
     <section id="suitability" class="ai-section suit-frame">
       <div class="suit-frame-grid">
-        <div class="suit-frame-media"><img data-aos="fade-right" data-aos-offset="120" src="/assets/implantology/implant-suitability-portrait.jpg" alt="Smiling woman in a cream blouse" style="object-position:50% 32%;" /></div>
+        <div class="suit-frame-media"><div class="suit-frame-photo" data-aos="fade-right" data-aos-offset="120"><img src="/assets/implantology/implant-suitability-portrait.jpg" alt="Smiling woman in a cream blouse" style="object-position:50% 32%;" /></div></div>
         <div class="suit-frame-text">
           <p class="eyebrow dark" data-aos="fade-up" data-aos-offset="120">Suitability</p>
           <h2 class="section-heading-serif" data-aos="fade-up" data-aos-offset="120" data-aos-delay="100">Implant Suitability</h2>

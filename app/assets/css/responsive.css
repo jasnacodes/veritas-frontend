@@ -1118,5 +1118,13 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
   .ai-page #suitability .suit-frame-text > p:last-child { margin-bottom: 0; }
 }
 /* Test page suitability: the photo slides in from the left (the text uses the small fade up). */
-.ai-page #suitability img[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-60px, 0, 0); }
-@media (max-width: 640px) { .ai-page #suitability img[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-28px, 0, 0); } }
+.ai-page #suitability .suit-frame-photo[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-60px, 0, 0); }
+@media (max-width: 640px) { .ai-page #suitability .suit-frame-photo[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-28px, 0, 0); } }
+/* Test page suitability hover (mouse only): the photo zooms inside its frame and the text eases to the right. */
+.ai-page #suitability .suit-frame-photo { width: 100%; overflow: hidden; }
+@media (hover: hover) and (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+  .ai-page #suitability .suit-frame-photo img { transition: transform 0.8s var(--ease-editorial); }
+  .ai-page #suitability .suit-frame-photo:hover img { transform: scale(1.05); }
+  .ai-page #suitability .suit-frame-text { transition: transform 0.5s var(--ease-editorial); }
+  .ai-page #suitability .suit-frame-text:hover { transform: translateX(10px); }
+}
