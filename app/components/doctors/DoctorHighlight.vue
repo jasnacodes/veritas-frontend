@@ -4,7 +4,8 @@
   <section id="doctors" class="founders-note-section ai-doctor" aria-label="Doctors">
     <div class="founders-note-inner">
       <div class="founders-portrait-wrap">
-        <img :src="image" :alt="alt || name" />
+        <SitePhoto v-if="webp" :src="image" :alt="alt || name" />
+        <img v-else :src="image" :alt="alt || name" />
       </div>
       <div class="founders-note-content">
         <p class="eyebrow dark">{{ eyebrow }}</p>
@@ -27,6 +28,7 @@
 const props = defineProps({
   doctor: { type: String, default: '' },
   image: { type: String, required: true },
+  webp: { type: Boolean, default: false }, // true when a .webp copy sits next to the image
   alt: { type: String, default: '' },
   eyebrow: { type: String, default: 'Doctors' },
   heading: { type: String, required: true },

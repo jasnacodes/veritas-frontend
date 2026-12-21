@@ -1143,3 +1143,7 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
   .ai-page [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; pointer-events: auto !important; }
   .ai-page #treatments .tswipe[data-aos] .tswipe-slide[data-offset="0"] { opacity: 1 !important; translate: none !important; }
 }
+/* SitePhoto: the <picture> wrapper takes no part in the layout, so every photo keeps its size. */
+.site-photo { display: contents; }
+/* Phones and tablets: the faded overview photo uses the same WebP file as the main one, so it is downloaded once. */
+@media (max-width: 1032px) { .ai-page #overview.ai-push-card .ai-push-copy::before { background-image: url('/assets/implantology/overview-glitter.svg'), linear-gradient(rgba(233, 228, 221, 0.86), rgba(233, 228, 221, 0.86)), url('/assets/implantology/implant-consult-overview.webp'); } }
