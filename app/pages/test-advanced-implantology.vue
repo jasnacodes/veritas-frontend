@@ -41,6 +41,7 @@
         <div class="suit-frame-text">
           <p class="eyebrow dark">Suitability</p>
           <h2 class="section-heading-serif">Implant Suitability</h2>
+          <!-- <p class="suit-frame-sub">Personalised assessment based on your oral health and individual needs.</p> -->
           <p>In principle, an implant can be placed in any adult. However, sufficient jawbone is needed. Where there is not enough bone, new bone can usually be added with an additional treatment.</p>
           <p>If you still have your own teeth, the surrounding gums must be healthy. If they are not, this is treated first.</p>
           <p>To see whether implant surgery is right for you, your practitioner will examine your mouth and review your X-rays.</p>

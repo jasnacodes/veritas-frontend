@@ -1018,3 +1018,9 @@ body.ai-page main.di-page .ai-list li { line-height: 1.55 !important; }
 }
 /* Test page: the process banner starts right under the suitability section, with no white band between them. */
 body.ai-page main > section#suitability.suit-frame + section#process { padding-top: 0 !important; }
+/* Suitability heading spacing matches the other sections: label at the section padding, 10px to the heading,
+   14px to the next line. The photo lines up with the label. */
+.ai-page #suitability .suit-frame-media { align-items: flex-start; }
+.ai-page #suitability .suit-frame-text { align-self: start; padding-top: 0; padding-bottom: 0; }
+.ai-page #suitability .suit-frame-text h2 { margin-bottom: 14px; }
+@media (max-width: 640px) { .ai-page #suitability .suit-frame-text h2 { margin-top: 0; } }
