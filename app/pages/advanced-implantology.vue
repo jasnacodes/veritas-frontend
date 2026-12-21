@@ -12,7 +12,7 @@
     <!-- Intro heading after the section links -->
     <!-- Overview: full-bleed 50/50 push -->
     <section id="overview" class="ai-push ai-section ai-push-16x10 ai-push-taupe">
-      <div class="ai-push-media"><SitePhoto src="/assets/implantology/implant-consult-overview.jpg" alt="Dentist showing a patient a dental implant on a clear jaw model" /></div>
+      <div class="ai-push-media"><SitePhoto src="/assets/implantology/implant-consult-overview.jpg" alt="Dentist showing a patient a dental implant on a clear jaw model" fetchpriority="high" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
         <h2 class="ai-h2">What is a dental implant?</h2>
@@ -31,15 +31,15 @@
       </div>
       <div class="ai-products ai-products-over ai-products-bright">
         <article class="ai-product" id="dental-implants">
-          <div class="editorial-card ai-portrait"><SitePhoto src="/assets/implantology/dental-suite-1-v2.jpg" alt="Dentist with a smiling patient in the Veritas dental suite" style="object-position:72% center" /><div class="card-scrim"></div>
+          <div class="editorial-card ai-portrait"><SitePhoto src="/assets/implantology/dental-suite-1-v2.jpg" alt="Dentist with a smiling patient in the Veritas dental suite" style="object-position:72% center" loading="lazy" /><div class="card-scrim"></div>
             <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Tooth replacement</p><h3 class="ai-product-title">Dental Implants</h3><NuxtLink to="/dental-implants" class="sweeping-link light">Explore more</NuxtLink></div></div>
         </article>
         <article class="ai-product" id="full-mouth">
-          <div class="editorial-card ai-portrait"><SitePhoto src="/assets/veritas-consultation.jpg" alt="Specialist explaining a 3D scan of the teeth to a patient" style="object-position:47% center" /><div class="card-scrim"></div>
+          <div class="editorial-card ai-portrait"><SitePhoto src="/assets/veritas-consultation.jpg" alt="Specialist explaining a 3D scan of the teeth to a patient" style="object-position:47% center" loading="lazy" /><div class="card-scrim"></div>
             <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Full arch</p><h3 class="ai-product-title">Full Mouth Dental Implants</h3><NuxtLink to="/doctors" class="sweeping-link light">Explore more</NuxtLink></div></div>
         </article>
         <article class="ai-product" id="same-day">
-          <div class="editorial-card ai-portrait"><SitePhoto src="/assets/implantology/hero-same-day-implants.jpg" alt="Same-day dental implants" /><div class="card-scrim"></div>
+          <div class="editorial-card ai-portrait"><SitePhoto src="/assets/implantology/hero-same-day-implants.jpg" alt="Same-day dental implants" loading="lazy" /><div class="card-scrim"></div>
             <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Immediate</p><h3 class="ai-product-title">Same Day Dental Implants</h3><NuxtLink to="/doctors" class="sweeping-link light">Explore more</NuxtLink></div></div>
         </article>
       </div>
@@ -59,14 +59,14 @@
             <li>To see whether implant surgery is right for you, your practitioner will examine your mouth and review your X-rays.</li>
           </ul>
         </div>
-        <div class="ai-suit-media"><SitePhoto src="/assets/interiors/suite-xray-consult.jpg" alt="Dentist reviewing the X-ray with a patient in a consultation suite" /></div>
+        <div class="ai-suit-media"><SitePhoto src="/assets/interiors/suite-xray-consult.jpg" alt="Dentist reviewing the X-ray with a patient in a consultation suite" loading="lazy" /></div>
       </div>
     </section>
 
     <!-- Process: full-bleed image banner, then the steps -->
     <section id="process" class="ai-section">
       <div class="hero-section ai-banner">
-        <div class="hero-media-wrap"><SitePhoto class="hero-media" src="/assets/implantology/implant-consult-banner.jpg" alt="Dentist explaining a dental implant on a jaw model to a patient" style="object-position:center 55%;" /><div class="hero-scrim"></div></div>
+        <div class="hero-media-wrap"><SitePhoto class="hero-media" src="/assets/implantology/implant-consult-banner.jpg" alt="Dentist explaining a dental implant on a jaw model to a patient" style="object-position:center 55%;" loading="lazy" /><div class="hero-scrim"></div></div>
         <div class="hero-overlay-content">
           <p class="eyebrow">Process</p>
           <h2 class="hero-title ai-banner-title">How does implant placement work?</h2>
@@ -89,9 +89,9 @@
         <h2 class="section-heading-serif">Inside our implant suites</h2>
       </div>
       <div class="ai-gallery ai-gallery-2">
-        <figure class="editorial-card"><SitePhoto src="/assets/interiors/oral-surgery-2.jpg" alt="Oral surgery suite at Veritas" /><div class="card-scrim"></div>
+        <figure class="editorial-card"><SitePhoto src="/assets/interiors/oral-surgery-2.jpg" alt="Oral surgery suite at Veritas" loading="lazy" /><div class="card-scrim"></div>
           <figcaption class="card-overlay-bottom"><span class="card-label-title">Oral Surgery Suite</span></figcaption></figure>
-        <figure class="editorial-card"><SitePhoto src="/assets/interiors/private-office-consult.jpg" alt="Private consultation office" /><div class="card-scrim"></div>
+        <figure class="editorial-card"><SitePhoto src="/assets/interiors/private-office-consult.jpg" alt="Private consultation office" loading="lazy" /><div class="card-scrim"></div>
           <figcaption class="card-overlay-bottom"><span class="card-label-title">Private Consultation</span></figcaption></figure>
       </div>
     </section>
@@ -103,7 +103,7 @@
         <h2 class="section-heading-serif">Caring for your implant</h2>
       </div>
       <div class="ai-suit-grid">
-        <div class="ai-suit-media"><SitePhoto src="/assets/interiors/dental-suite-dialogue.jpg" alt="Patient talking with the implant dentist about aftercare" /></div>
+        <div class="ai-suit-media"><SitePhoto src="/assets/interiors/dental-suite-dialogue.jpg" alt="Patient talking with the implant dentist about aftercare" loading="lazy" /></div>
         <div class="ai-suit-lists">
           <p class="ai-body">Plaque and tartar on the implant and on the crown, bridge or prosthesis can inflame the gums around it. Left untreated, this can lead to bone loss and loss of the implant.</p>
           <div class="ai-timeline">

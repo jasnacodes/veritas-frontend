@@ -13,7 +13,7 @@
     <!-- Overview: full-bleed 50/50 push -->
     <section id="overview" class="ai-push ai-section ai-push-16x10 ai-push-taupe ai-push-card">
       <div class="ai-push-media ov-depth" data-aos="fade-up">
-        <div class="ov-depth-photo"><SitePhoto src="/assets/implantology/implant-consult-overview.jpg" alt="Dentist showing a patient a dental implant on a clear jaw model" /></div>
+        <div class="ov-depth-photo"><SitePhoto src="/assets/implantology/implant-consult-overview.jpg" alt="Dentist showing a patient a dental implant on a clear jaw model" fetchpriority="high" /></div>
       </div>
       <div class="ai-push-copy" data-aos="fade-up" data-aos-delay="150">
         <p class="eyebrow dark">Overview</p>
@@ -37,7 +37,7 @@
     <!-- Suitability: heading on top, list and image below -->
     <section id="suitability" class="ai-section suit-frame">
       <div class="suit-frame-grid">
-        <div class="suit-frame-media"><div class="suit-frame-photo" data-aos="fade-right" data-aos-offset="120"><SitePhoto src="/assets/implantology/implant-suitability-portrait.jpg" alt="Smiling woman in a cream blouse" style="object-position:50% 32%;" /></div></div>
+        <div class="suit-frame-media"><div class="suit-frame-photo" data-aos="fade-right" data-aos-offset="120"><SitePhoto src="/assets/implantology/implant-suitability-portrait.jpg" alt="Smiling woman in a cream blouse" style="object-position:50% 32%;" loading="lazy" /></div></div>
         <div class="suit-frame-text">
           <p class="eyebrow dark" data-aos="fade-up" data-aos-offset="120">Suitability</p>
           <h2 class="section-heading-serif" data-aos="fade-up" data-aos-offset="120" data-aos-delay="100">Implant Suitability</h2>
@@ -52,7 +52,7 @@
     <!-- Process: full-bleed image banner, then the steps -->
     <section id="process" class="ai-section">
       <div class="hero-section ai-banner">
-        <div class="hero-media-wrap"><SitePhoto class="hero-media" src="/assets/implantology/implant-consult-banner.jpg" alt="Dentist explaining a dental implant on a jaw model to a patient" style="object-position:center 55%;" /><div class="hero-scrim"></div></div>
+        <div class="hero-media-wrap"><SitePhoto class="hero-media" src="/assets/implantology/implant-consult-banner.jpg" alt="Dentist explaining a dental implant on a jaw model to a patient" style="object-position:center 55%;" loading="lazy" /><div class="hero-scrim"></div></div>
         <div class="hero-overlay-content">
           <p class="eyebrow" data-aos="fade-up" data-aos-offset="120">Process</p>
           <h2 class="hero-title ai-banner-title" data-aos="fade-up" data-aos-offset="120" data-aos-delay="100">Implant placement</h2>
@@ -107,11 +107,11 @@
       </div>
       <div class="suites-grid">
         <div class="suites-col suites-col-1">
-          <figure class="editorial-card suites-big" data-aos="fade-right" data-aos-duration="1400" data-aos-easing="ease-in-out" data-aos-offset="120"><SitePhoto src="/assets/implantology/suite-stone-table.jpg" alt="Oral surgery suite at Veritas with a stone table and a treatment chair" /><div class="card-scrim"></div>
+          <figure class="editorial-card suites-big" data-aos="fade-right" data-aos-duration="1400" data-aos-easing="ease-in-out" data-aos-offset="120"><SitePhoto src="/assets/implantology/suite-stone-table.jpg" alt="Oral surgery suite at Veritas with a stone table and a treatment chair" loading="lazy" /><div class="card-scrim"></div>
             <figcaption class="card-overlay-bottom"><span class="card-label-title">Oral Surgery Suite</span></figcaption></figure>
         </div>
         <div class="suites-col">
-          <figure class="editorial-card suites-small" data-aos="fade-right" data-aos-duration="1400" data-aos-easing="ease-in-out" data-aos-offset="120" data-aos-delay="700"><SitePhoto src="/assets/implantology/suite-flowers-table.jpg" alt="Private consultation suite at Veritas with orchids and skincare on a stone table" /><div class="card-scrim"></div>
+          <figure class="editorial-card suites-small" data-aos="fade-right" data-aos-duration="1400" data-aos-easing="ease-in-out" data-aos-offset="120" data-aos-delay="700"><SitePhoto src="/assets/implantology/suite-flowers-table.jpg" alt="Private consultation suite at Veritas with orchids and skincare on a stone table" loading="lazy" /><div class="card-scrim"></div>
             <figcaption class="card-overlay-bottom"><span class="card-label-title">Private Consultation</span></figcaption></figure>
         </div>
         <div class="suites-note">

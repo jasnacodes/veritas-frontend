@@ -4,7 +4,7 @@
   <section id="doctors" class="founders-note-section ai-doctor" aria-label="Doctors">
     <div class="founders-note-inner">
       <div class="founders-portrait-wrap">
-        <SitePhoto v-if="webp" :src="image" :alt="alt || name" />
+        <SitePhoto v-if="webp" :src="image" :alt="alt || name" loading="lazy" />
         <img v-else :src="image" :alt="alt || name" />
       </div>
       <div class="founders-note-content">
