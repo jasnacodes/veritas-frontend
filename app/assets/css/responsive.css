@@ -1143,3 +1143,10 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 /* Test page suites: the photos slide in from the left, one after the other. */
 .ai-page #suites figure[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-60px, 0, 0); }
 @media (max-width: 640px) { .ai-page #suites figure[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-28px, 0, 0); } }
+/* Test page aftercare: the left blocks slide in from the left and the right blocks from the right. */
+.ai-page #aftercare [data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-60px, 0, 0); }
+.ai-page #aftercare [data-aos="fade-left"]:not(.aos-animate) { transform: translate3d(60px, 0, 0); }
+@media (max-width: 640px) {
+  .ai-page #aftercare [data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-28px, 0, 0); }
+  .ai-page #aftercare [data-aos="fade-left"]:not(.aos-animate) { transform: translate3d(28px, 0, 0); }
+}

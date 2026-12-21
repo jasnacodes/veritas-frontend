@@ -127,16 +127,16 @@
     <section id="aftercare" class="ai-section ai-after">
       <div class="after-rows">
         <div class="after-row">
-          <div class="after-text after-text-tan">
+          <div class="after-text after-text-tan" data-aos="fade-right" data-aos-duration="1200" data-aos-easing="ease-in-out" data-aos-offset="120">
             <p class="eyebrow dark">Aftercare</p>
             <h2 class="section-heading-serif">Caring for your implant</h2>
             <p class="ai-body">Plaque and tartar on the implant and on the crown, bridge or prosthesis can inflame the gums around it. Left untreated, this can lead to bone loss and loss of the implant.</p>
           </div>
-          <div class="after-photo"><img src="/assets/implantology/aftercare-consult.jpg" alt="Dentist talking with a patient and holding a tablet in a Veritas dental suite" style="object-position:58% center;" loading="lazy" /></div>
+          <div class="after-photo" data-aos="fade-left" data-aos-duration="1200" data-aos-easing="ease-in-out" data-aos-offset="120"><img src="/assets/implantology/aftercare-consult.jpg" alt="Dentist talking with a patient and holding a tablet in a Veritas dental suite" style="object-position:58% center;" loading="lazy" /></div>
         </div>
         <div class="after-row">
-          <div class="after-photo"><img src="/assets/implantology/aftercare-skin-consult.jpg" alt="Calm, bright waiting lounge at Veritas with soft seating and a stone reception desk" style="object-position:50% center;" loading="lazy" /></div>
-          <div class="after-text after-text-light">
+          <div class="after-photo" data-aos="fade-right" data-aos-duration="1200" data-aos-easing="ease-in-out" data-aos-offset="120"><img src="/assets/implantology/aftercare-skin-consult.jpg" alt="Calm, bright waiting lounge at Veritas with soft seating and a stone reception desk" style="object-position:50% center;" loading="lazy" /></div>
+          <div class="after-text after-text-light" data-aos="fade-left" data-aos-duration="1200" data-aos-easing="ease-in-out" data-aos-offset="120">
             <ul class="after-list">
               <li><p class="ai-time">First 2.5 months</p><p>No load on the implant while it integrates and heals.</p></li>
               <li><p class="ai-time">After 4 months</p><p>The implant is sufficiently integrated.</p></li>
