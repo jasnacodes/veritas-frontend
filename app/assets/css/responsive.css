@@ -1111,3 +1111,9 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .ai-page #process [data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(calc(var(--move) * -1), 0, 0); }
 .ai-page #process [data-aos="fade-left"]:not(.aos-animate) { transform: translate3d(var(--move), 0, 0); }
 @media (max-width: 640px) { .ai-page #process [data-aos] { --move: 28px; } }
+/* Suitability on tablet and up: the text sits evenly beside the photo, centred on its height. */
+@media (min-width: 641px) {
+  .ai-page #suitability .suit-frame-media { align-items: center; }
+  .ai-page #suitability .suit-frame-text { align-self: center; }
+  .ai-page #suitability .suit-frame-text > p:last-child { margin-bottom: 0; }
+}
