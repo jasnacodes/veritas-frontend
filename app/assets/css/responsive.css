@@ -1026,9 +1026,8 @@ body.ai-page main > section#suitability.suit-frame + section#process { padding-t
 @media (max-width: 640px) { .ai-page #suitability .suit-frame-text h2 { margin-top: 0; } }
 /* Test page: the suites section starts right under the process slider, with no white band between them. */
 body.ai-page main > section#suitability.suit-frame + section#process { padding-bottom: 0 !important; }
-/* Scroll fade up (AOS): a small rise instead of the library's 100px, smaller again on phones. */
+/* Scroll fade up (AOS): a small rise instead of the library's 100px. */
 .ai-page [data-aos="fade-up"]:not(.aos-animate) { transform: translate3d(0, 16px, 0); }
-@media (max-width: 640px) { .ai-page [data-aos="fade-up"]:not(.aos-animate) { transform: translate3d(0, 10px, 0); } }
 /* Test page process: two rows with thin dividers. Top: two steps, then a square photo.
    Bottom: a wide photo, then two steps. */
 body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(--section-pad) max(24px, calc(50% - 696px)) !important; }
@@ -1103,14 +1102,12 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .ai-page #process .proc-row-top .proc-step.proc-step { background: #E1DACF; }
 .ai-page #process .proc-row-bottom .proc-step.proc-step { background: #F6F2EC; }
 .ai-page #process .proc-row-top .proc-step p, .ai-page #process .proc-row-top .proc-num { color: var(--ink-primary); }
-/* Test page process: each item slides in from its own side. Longer travel than the overview so it can be seen,
-   and shorter on phones. */
+/* Test page process: each item slides in from its own side. Longer travel than the overview so it can be seen. */
 .ai-page #process [data-aos] { --move: 60px; }
 .ai-page #process [data-aos="fade-up"]:not(.aos-animate) { transform: translate3d(0, var(--move), 0); }
 .ai-page #process [data-aos="fade-down"]:not(.aos-animate) { transform: translate3d(0, calc(var(--move) * -1), 0); }
 .ai-page #process [data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(calc(var(--move) * -1), 0, 0); }
 .ai-page #process [data-aos="fade-left"]:not(.aos-animate) { transform: translate3d(var(--move), 0, 0); }
-@media (max-width: 640px) { .ai-page #process [data-aos] { --move: 28px; } }
 /* Suitability on tablet and up: the text sits evenly beside the photo, centred on its height. */
 @media (min-width: 641px) {
   .ai-page #suitability .suit-frame-media { align-items: center; }
@@ -1119,7 +1116,6 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 }
 /* Test page suitability: the photo slides in from the left (the text uses the small fade up). */
 .ai-page #suitability .suit-frame-photo[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-60px, 0, 0); }
-@media (max-width: 640px) { .ai-page #suitability .suit-frame-photo[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-28px, 0, 0); } }
 /* Test page suitability hover (mouse only): the photo zooms inside its frame and the text eases to the right. */
 .ai-page #suitability .suit-frame-photo { width: 100%; overflow: hidden; }
 @media (hover: hover) and (min-width: 641px) and (prefers-reduced-motion: no-preference) {
@@ -1136,17 +1132,14 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
   .ai-page #treatments .tswipe-slide { transition: transform 0.7s var(--ease-editorial), filter 0.7s var(--ease-editorial), translate 2.2s cubic-bezier(0.33, 0, 0.2, 1) 0.2s, opacity 2.2s ease-in-out 0.2s; }
   .ai-page #treatments .tswipe-slide.is-jump { transition: none; }
 }
-@media (max-width: 640px) {
-  .ai-page #treatments [data-aos="fade-down"]:not(.aos-animate) { transform: translate3d(0, -24px, 0); }
-  .ai-page #treatments .tswipe[data-aos="main-rise"]:not(.aos-animate) .tswipe-slide[data-offset="0"] { translate: 0 50px; }
-}
 /* Test page suites: the photos slide in from the left, one after the other. */
 .ai-page #suites figure[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-60px, 0, 0); }
-@media (max-width: 640px) { .ai-page #suites figure[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-28px, 0, 0); } }
 /* Test page aftercare: the left blocks slide in from the left and the right blocks from the right. */
 .ai-page #aftercare [data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-60px, 0, 0); }
 .ai-page #aftercare [data-aos="fade-left"]:not(.aos-animate) { transform: translate3d(60px, 0, 0); }
-@media (max-width: 640px) {
-  .ai-page #aftercare [data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-28px, 0, 0); }
-  .ai-page #aftercare [data-aos="fade-left"]:not(.aos-animate) { transform: translate3d(28px, 0, 0); }
+/* Phones (upright or turned sideways): no scroll animations. Everything shows at once, without waiting for the script.
+   The same screen check is in plugins/aos.client.js. */
+@media (max-width: 640px), (max-height: 500px) and (hover: none) {
+  .ai-page [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; pointer-events: auto !important; }
+  .ai-page #treatments .tswipe[data-aos] .tswipe-slide[data-offset="0"] { opacity: 1 !important; translate: none !important; }
 }
