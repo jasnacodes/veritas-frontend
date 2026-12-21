@@ -1026,3 +1026,6 @@ body.ai-page main > section#suitability.suit-frame + section#process { padding-t
 @media (max-width: 640px) { .ai-page #suitability .suit-frame-text h2 { margin-top: 0; } }
 /* Test page: the suites section starts right under the process slider, with no white band between them. */
 body.ai-page main > section#suitability.suit-frame + section#process { padding-bottom: 0 !important; }
+/* Scroll fade up (AOS): a small rise instead of the library's 100px, smaller again on phones. */
+.ai-page [data-aos="fade-up"]:not(.aos-animate) { transform: translate3d(0, 16px, 0); }
+@media (max-width: 640px) { .ai-page [data-aos="fade-up"]:not(.aos-animate) { transform: translate3d(0, 10px, 0); } }

@@ -12,10 +12,10 @@
     <!-- Intro heading after the section links -->
     <!-- Overview: full-bleed 50/50 push -->
     <section id="overview" class="ai-push ai-section ai-push-16x10 ai-push-taupe ai-push-card">
-      <div class="ai-push-media ov-depth">
+      <div class="ai-push-media ov-depth" data-aos="fade-up">
         <div class="ov-depth-photo"><img src="/assets/implantology/implant-consult-overview.jpg" alt="Dentist showing a patient a dental implant on a clear jaw model" /></div>
       </div>
-      <div class="ai-push-copy">
+      <div class="ai-push-copy" data-aos="fade-up" data-aos-delay="150">
         <p class="eyebrow dark">Overview</p>
         <h2 class="ai-h2">Implants</h2>
         <p class="ai-body">An implant is an artificial root that is placed in the jawbone. Most implants look like a type of screw and are made of titanium, a biocompatible material to which bone attaches easily.</p>
@@ -235,6 +235,9 @@ onMounted(() => {
 onBeforeUnmount(() => clearInterval(timer))
 
 definePageMeta({'bodyClass': 'ai-page'})
+
+// Without JavaScript the fade-up elements must still be visible.
+useHead({ noscript: [{ innerHTML: '<style>[data-aos]{opacity:1!important;transform:none!important}</style>' }] })
 
 useSeoMeta({
   title: "Advanced Implantology (test copy) — VERITAS POLYCLINIC DUBAI",
