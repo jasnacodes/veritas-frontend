@@ -1117,3 +1117,6 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
   .ai-page #suitability .suit-frame-text { align-self: center; }
   .ai-page #suitability .suit-frame-text > p:last-child { margin-bottom: 0; }
 }
+/* Test page suitability: the photo slides in from the left (the text uses the small fade up). */
+.ai-page #suitability img[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-60px, 0, 0); }
+@media (max-width: 640px) { .ai-page #suitability img[data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-28px, 0, 0); } }
