@@ -54,21 +54,43 @@
       <div class="hero-section ai-banner">
         <div class="hero-media-wrap"><img class="hero-media" src="/assets/implantology/implant-consult-banner.jpg" alt="Dentist explaining a dental implant on a jaw model to a patient" style="object-position:center 55%;" /><div class="hero-scrim"></div></div>
         <div class="hero-overlay-content">
-          <p class="eyebrow">Process</p>
-          <h2 class="hero-title ai-banner-title">Implant placement</h2>
+          <p class="eyebrow" data-aos="fade-up" data-aos-offset="120">Process</p>
+          <h2 class="hero-title ai-banner-title" data-aos="fade-up" data-aos-offset="120" data-aos-delay="100">Implant placement</h2>
         </div>
       </div>
-      <div class="step-show" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false">
-        <div class="step-show-photos">
-          <img v-for="(st, i) in processSteps" :key="st.src" :src="st.src" :alt="st.alt" :class="{ 'is-on': i === current }" :loading="i === 0 ? 'eager' : 'lazy'" />
-          <div class="step-show-dots" role="tablist" aria-label="Process steps">
-            <button v-for="(st, i) in processSteps" :key="st.title" type="button" role="tab" class="step-show-dot" :class="{ 'is-on': i === current }" :aria-selected="i === current" :aria-label="`Step ${i + 1}: ${st.title}`" @click="current = i"></button>
+      <div class="proc">
+        <div class="proc-row proc-row-top">
+          <div class="proc-step" data-aos="fade-right" data-aos-offset="120">
+            <span class="proc-num">01</span>
+            <div>
+              <h3 class="ai-h3">{{ processSteps[0].title }}</h3>
+              <p>{{ processSteps[0].text }}</p>
+            </div>
           </div>
+          <div class="proc-step" data-aos="fade-down" data-aos-offset="120" data-aos-delay="100">
+            <span class="proc-num">02</span>
+            <div>
+              <h3 class="ai-h3">{{ processSteps[1].title }}</h3>
+              <p>{{ processSteps[1].text }}</p>
+            </div>
+          </div>
+          <figure class="proc-photo proc-square" data-aos="fade-left" data-aos-offset="120" data-aos-delay="200"><img src="/assets/implantology/scene-implant-suite.jpg" alt="Implant placement in the surgery suite" loading="lazy" /></figure>
         </div>
-        <div class="step-show-card">
-          <div class="step-show-text" v-for="(st, i) in processSteps" :key="st.title" :class="{ 'is-on': i === current }" :aria-hidden="i !== current">
-            <h3 class="ai-h3">{{ st.title }}</h3>
-            <p>{{ st.text }}</p>
+        <div class="proc-row proc-row-bottom">
+          <figure class="proc-photo proc-wide" data-aos="fade-right" data-aos-offset="120"><img src="/assets/interiors/reception-emerald-wide.jpg" alt="Veritas reception" loading="lazy" /></figure>
+          <div class="proc-step" data-aos="fade-up" data-aos-offset="120" data-aos-delay="100">
+            <span class="proc-num">03</span>
+            <div>
+              <h3 class="ai-h3">{{ processSteps[2].title }}</h3>
+              <p>{{ processSteps[2].text }}</p>
+            </div>
+          </div>
+          <div class="proc-step" data-aos="fade-left" data-aos-offset="120" data-aos-delay="200">
+            <span class="proc-num">04</span>
+            <div>
+              <h3 class="ai-h3">{{ processSteps[3].title }}</h3>
+              <p>{{ processSteps[3].text }}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -193,47 +215,25 @@ const treatmentSlides = [
   { src: `${gallery}/smile-portrait.jpg`, alt: 'Smiling dark-haired woman in a cream blouse', focus: 'center 25%', eyebrow: 'Advanced Implantology', title: 'A smile made for you', to: '/book', link: 'Book a Visit' }
 ]
 
-// Process steps: the photo and its text change together every 3 seconds.
-// It pauses while the mouse or keyboard focus is on it, and stays still for
-// visitors who prefer reduced motion.
+// Process steps, shown as a grid of four.
 const processSteps = [
   {
-    "src": "/assets/veritas-lounge-clients.jpg",
-    "alt": "Waiting lounge before treatment",
     "title": "Before the operation",
     "text": "You may receive prescriptions for medicines to have at home before the operation. Follow the instructions for taking them carefully."
   },
   {
-    "src": "/assets/interiors/reception-emerald-wide.jpg",
-    "alt": "Veritas reception",
     "title": "Blood thinners and allergies",
     "text": "If you take blood thinners, they may need to be paused in consultation with your GP or specialist. Never stop them on your own. Tell us in advance about any allergies."
   },
   {
-    "src": "/assets/implantology/scene-implant-suite.jpg",
-    "alt": "Implant placement",
     "title": "The operation",
     "text": "The implant is placed in your jawbone under local anaesthesia. Over the next 2 to 6 months the bone attaches to the implant (osseointegration), creating a solid foundation for your new tooth."
   },
   {
-    "src": "/assets/interiors/lounge-arch-glass.jpg",
-    "alt": "Recovering in the lounge",
     "title": "After the operation",
     "text": "Expect some swelling or discolouration of the gums, cheek and lips, which is usually temporary. Your doctor will usually prescribe pain relief. Contact us if you have heavy bleeding, pain, a rash or any other concern."
   }
 ]
-const current = ref(0)
-const hold = ref(false)
-let timer = null
-onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  timer = setInterval(() => {
-    if (hold.value || document.hidden) return
-    current.value = (current.value + 1) % processSteps.length
-  }, 3000)
-})
-onBeforeUnmount(() => clearInterval(timer))
-
 definePageMeta({'bodyClass': 'ai-page'})
 
 // Without JavaScript the fade-up elements must still be visible.

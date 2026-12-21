@@ -1029,3 +1029,85 @@ body.ai-page main > section#suitability.suit-frame + section#process { padding-b
 /* Scroll fade up (AOS): a small rise instead of the library's 100px, smaller again on phones. */
 .ai-page [data-aos="fade-up"]:not(.aos-animate) { transform: translate3d(0, 16px, 0); }
 @media (max-width: 640px) { .ai-page [data-aos="fade-up"]:not(.aos-animate) { transform: translate3d(0, 10px, 0); } }
+/* Test page process: two rows with thin dividers. Top: two steps, then a square photo.
+   Bottom: a wide photo, then two steps. */
+body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(--section-pad) max(24px, calc(50% - 696px)) !important; }
+.ai-page #process .proc-row { display: grid; border-top: 1px solid rgba(51, 56, 60, 0.16); }
+.ai-page #process .proc-row-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ai-page #process .proc-row-bottom { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid rgba(51, 56, 60, 0.16); }
+.ai-page #process .proc-step { display: flex; flex-direction: column; justify-content: flex-start; gap: 40px; padding: 24px; border-left: 1px solid rgba(51, 56, 60, 0.16); text-align: left; }
+.ai-page #process .proc-row-top .proc-step:first-child { border-left: 0; padding-left: 0; }
+.ai-page #process .proc-row-bottom .proc-step:last-child { padding-right: 0; }
+.ai-page #process .proc-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1; color: var(--ink-hover); }
+.ai-page #process .proc-step h3 { margin: 0 0 10px; text-align: left; }
+.ai-page #process .proc-step p { margin: 0; color: var(--ink-hover); font-size: 0.9375rem !important; line-height: 1.75 !important; }
+.ai-page #process .proc-photo { position: relative; margin: 24px 0; overflow: hidden; }
+.ai-page #process .proc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ai-page #process .proc-square { aspect-ratio: 1 / 1; align-self: start; }
+.ai-page #process .proc-wide { min-height: 280px; margin-right: 24px; }
+@media (max-width: 1032px) { .ai-page #process .proc-num { font-size: 24px; } .ai-page #process .proc-step { padding: 20px; gap: 24px; } }
+/* Small tablets: the top steps stack beside the square photo; the wide photo takes a full line. */
+@media (min-width: 641px) and (max-width: 900px) {
+  .ai-page #process .proc-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ai-page #process .proc-row-top .proc-step { grid-column: 1; border-left: 0; padding-left: 0; justify-content: flex-start; gap: 12px; }
+  .ai-page #process .proc-row-top .proc-step + .proc-step { border-top: 1px solid rgba(51, 56, 60, 0.16); }
+  .ai-page #process .proc-square { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .ai-page #process .proc-wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; margin-right: 0; margin-bottom: 0; }
+  .ai-page #process .proc-row-bottom .proc-wide + .proc-step { border-left: 0; padding-left: 0; }
+}
+/* Phones: one column, each photo above its two steps. */
+@media (max-width: 640px) {
+  .ai-page #process .proc-row { grid-template-columns: minmax(0, 1fr); }
+  .ai-page #process .proc-step { border-left: 0; padding: 20px 0; gap: 12px; }
+  .ai-page #process .proc-step + .proc-step { border-top: 1px solid rgba(51, 56, 60, 0.16); }
+  .ai-page #process .proc-square { order: -1; margin-bottom: 0; }
+  .ai-page #process .proc-wide { aspect-ratio: 16 / 10; min-height: 0; margin: 24px 0 0; }
+}
+/* Test page process on tablet and desktop: the grid fits one screen under the 80px header,
+   half for each row. It grows only if the screen is too short for the text. */
+@media (min-width: 641px) {
+  body.ai-page main > section#process > .proc { --pp: clamp(16px, 3vh, 48px); --row: calc((100vh - 80px - var(--pp) * 2) / 2); --sq: max(200px, calc(var(--row) - 32px)); padding-top: var(--pp) !important; padding-bottom: var(--pp) !important; }
+  .ai-page #process .proc-row { min-height: var(--row); }
+  .ai-page #process .proc-row-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--sq); }
+  .ai-page #process .proc-row-bottom { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .ai-page #process .proc-step { padding-top: 16px; padding-bottom: 16px; gap: 16px; }
+  .ai-page #process .proc-step p { line-height: 1.6 !important; }
+  .ai-page #process .proc-photo { margin-top: 16px; margin-bottom: 16px; }
+  .ai-page #process .proc-square { width: var(--sq); height: var(--sq); }
+  .ai-page #process .proc-wide { min-height: 0; }
+}
+@media (min-width: 901px) and (max-width: 1100px) { .ai-page #process .proc-row-bottom { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 641px) and (max-width: 900px) {
+  body.ai-page main > section#process > .proc { --sq: min(calc(50vw - 40px), max(200px, calc(var(--row) - 32px))); }
+  .ai-page #process .proc-row-top { grid-template-columns: minmax(0, 1fr) var(--sq); column-gap: 8px; align-content: center; }
+  .ai-page #process .proc-row-bottom { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+  .ai-page #process .proc-step { gap: 8px; }
+  .ai-page #process .proc-wide { aspect-ratio: auto; height: clamp(160px, calc(var(--row) - 290px), 360px); margin-bottom: 0; }
+}
+@media (min-width: 641px) and (max-width: 900px) { .ai-page #process .proc-wide img { object-position: 50% 40%; } }
+/* Test page process: no divider lines; each step is a white card, with one even gap between cards and photos. */
+.ai-page #process .proc-row { --pg: 16px; column-gap: var(--pg); row-gap: var(--pg); border: 0; }
+.ai-page #process .proc-row + .proc-row { margin-top: 16px; }
+.ai-page #process .proc-row .proc-step.proc-step { background: #FFFFFF; border: 0; padding: 20px 24px; }
+.ai-page #process .proc-row .proc-photo { margin: 0; }
+@media (min-width: 641px) {
+  body.ai-page main > section#process > .proc { --row: calc((100vh - 80px - var(--pp) * 2 - 16px) / 2); --sq: max(200px, var(--row)); }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  body.ai-page main > section#process > .proc { --sq: min(calc(50vw - 32px), max(200px, var(--row))); }
+  .ai-page #process .proc-row .proc-wide { height: clamp(140px, calc(var(--row) - 290px), 360px); }
+}
+@media (max-width: 640px) { .ai-page #process .proc-row { --pg: 12px; } .ai-page #process .proc-row + .proc-row { margin-top: 12px; } .ai-page #process .proc-row .proc-step.proc-step { padding: 20px; } }
+@media (min-width: 641px) and (max-width: 900px) { .ai-page #process .proc-row .proc-step.proc-step { padding-top: 16px; padding-bottom: 16px; } }
+/* Test page process cards: a beige just darker than the background on the top row, a light cream on the bottom row. */
+.ai-page #process .proc-row-top .proc-step.proc-step { background: #E1DACF; }
+.ai-page #process .proc-row-bottom .proc-step.proc-step { background: #F6F2EC; }
+.ai-page #process .proc-row-top .proc-step p, .ai-page #process .proc-row-top .proc-num { color: var(--ink-primary); }
+/* Test page process: each item slides in from its own side. Longer travel than the overview so it can be seen,
+   and shorter on phones. */
+.ai-page #process [data-aos] { --move: 60px; }
+.ai-page #process [data-aos="fade-up"]:not(.aos-animate) { transform: translate3d(0, var(--move), 0); }
+.ai-page #process [data-aos="fade-down"]:not(.aos-animate) { transform: translate3d(0, calc(var(--move) * -1), 0); }
+.ai-page #process [data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(calc(var(--move) * -1), 0, 0); }
+.ai-page #process [data-aos="fade-left"]:not(.aos-animate) { transform: translate3d(var(--move), 0, 0); }
+@media (max-width: 640px) { .ai-page #process [data-aos] { --move: 28px; } }
