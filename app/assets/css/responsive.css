@@ -1155,3 +1155,7 @@ body.ai-page main.ai-test > :is(#overview, #treatments, #suitability, #process, 
   margin-left: var(--edge) !important; margin-right: var(--edge) !important; max-width: none !important;
   box-shadow: none !important; clip-path: inset(0) !important;
 }
+/* Home, "From Private Arrival to Timeless Radiance": the film runs the full width of the screen on every device,
+   still 16:9. The section cuts the few pixels a desktop scrollbar adds, so the page never scrolls sideways. */
+#patient-journey.greige-campaign-band { overflow-x: clip; }
+#patient-journey .cinema-frame-wrapper { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; padding: 0 !important; }
