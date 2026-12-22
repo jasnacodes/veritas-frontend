@@ -1147,3 +1147,11 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .site-photo { display: contents; }
 /* Phones and tablets: the faded overview photo uses the same WebP file as the main one, so it is downloaded once. */
 @media (max-width: 1032px) { .ai-page #overview.ai-push-card .ai-push-copy::before { background-image: url('/assets/implantology/overview-glitter.svg'), linear-gradient(rgba(233, 228, 221, 0.86), rgba(233, 228, 221, 0.86)), url('/assets/implantology/implant-consult-overview.webp'); } }
+/* Test page: the coloured sections sit inside white side margins, the same as the Home card sections
+   (24px, and the content stops growing at 1432px on large screens). Anything that used to run to the
+   screen edge is cut at the section's own edge. */
+.ai-test { --edge: max(24px, calc((100% - 1432px) / 2)); }
+body.ai-page main.ai-test > :is(#overview, #treatments, #suitability, #process, #suites, #aftercare) {
+  margin-left: var(--edge) !important; margin-right: var(--edge) !important; max-width: none !important;
+  box-shadow: none !important; clip-path: inset(0) !important;
+}
