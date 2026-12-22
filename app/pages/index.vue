@@ -6,11 +6,12 @@
         <video
           id="hero-media-video"
           class="hero-media"
-          autoplay
+          data-lazy-video
+          preload="none"
           muted
           loop
           playsinline
-          poster="/assets/veritas-lounge-clients.jpg"
+          poster="/assets/veritas-lounge-clients.webp"
           aria-label="Veritas Polyclinic Dubai clinic tour film"
         >
           <source src="/assets/clinic-tour.mp4" type="video/mp4" />
@@ -59,7 +60,7 @@
     <section class="split-feature-section" aria-label="Core Clinical Categories">
       <div class="grid-3-col">
         <article class="editorial-card portrait-tall" data-treatment-id="aesthetic-dentistry" @click="ui.openTreatment('aesthetic-dentistry')">
-          <img src="/assets/veritas-smile-closeup.jpg" alt="Aesthetic Dentistry — Ultra-Thin Porcelain Veneers and Smile Design" />
+          <SitePhoto src="/assets/veritas-smile-closeup.jpg" alt="Aesthetic Dentistry — Ultra-Thin Porcelain Veneers and Smile Design" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <h2 class="card-label-title">Aesthetic Dentistry</h2>
@@ -68,7 +69,7 @@
         </article>
 
         <article class="editorial-card portrait-tall" data-treatment-id="advanced-implantology" @click="ui.openTreatment('advanced-implantology')">
-          <img src="/assets/implant-model-consult.jpg" alt="Advanced Implantology — dentist explaining a dental implant model" />
+          <SitePhoto src="/assets/implant-model-consult.jpg" alt="Advanced Implantology — dentist explaining a dental implant model" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <h2 class="card-label-title">Advanced Implantology</h2>
@@ -77,7 +78,7 @@
         </article>
 
         <article class="editorial-card portrait-tall" data-treatment-id="medical-aesthetics" @click="ui.openTreatment('medical-aesthetics')">
-          <img src="/assets/veritas-smile-portrait.jpg" alt="Medical Aesthetics — Cellular Dermatology and Facial Harmonization" />
+          <SitePhoto src="/assets/veritas-smile-portrait.jpg" alt="Medical Aesthetics — Cellular Dermatology and Facial Harmonization" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <h2 class="card-label-title">Medical Aesthetics</h2>
@@ -91,9 +92,10 @@
     <section id="founders-note" class="founders-note-section" aria-label="Founder's Note">
       <div class="founders-note-inner">
         <div class="founders-portrait-wrap">
-          <img
+          <SitePhoto
             src="/assets/dr-rawa-taher.jpg"
             alt="Portrait of Dr. Rawa Taher — Founder of Veritas Polyclinic Dubai"
+            loading="lazy"
           />
         </div>
         <div class="founders-note-content">
@@ -121,7 +123,7 @@
       <!-- Row 1: 4-Column Portrait Grid -->
       <div class="grid-4-col">
         <article class="editorial-card portrait-standard" data-treatment-id="porcelain-veneers" @click="ui.openTreatment('porcelain-veneers')">
-          <img src="/assets/veritas-smile-closeup.jpg" alt="Ultra-Thin Porcelain Veneers Close-Up" />
+          <SitePhoto src="/assets/veritas-smile-closeup.jpg" alt="Ultra-Thin Porcelain Veneers Close-Up" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <span class="sweeping-link light">Porcelain Veneers</span>
@@ -129,7 +131,7 @@
         </article>
 
         <article class="editorial-card portrait-standard" data-treatment-id="implantology" @click="ui.openTreatment('implantology')">
-          <img src="/assets/veritas-consultation.jpg" alt="Dutch Implantology and Oral Surgery Consultation" />
+          <SitePhoto src="/assets/veritas-consultation.jpg" alt="Dutch Implantology and Oral Surgery Consultation" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <span class="sweeping-link light">Dutch Implantology</span>
@@ -137,7 +139,7 @@
         </article>
 
         <article class="editorial-card portrait-standard" data-treatment-id="cellular-laser" @click="ui.openTreatment('cellular-laser')">
-          <img src="/assets/derma-atelier.jpg" alt="Cellular Laser Resurfacing Suite" />
+          <SitePhoto src="/assets/derma-atelier.jpg" alt="Cellular Laser Resurfacing Suite" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <span class="sweeping-link light">Cellular Laser Suite</span>
@@ -145,7 +147,7 @@
         </article>
 
         <article class="editorial-card portrait-standard" data-treatment-id="facial-harmonization" @click="ui.openTreatment('facial-harmonization')">
-          <img src="/assets/veritas-smile-portrait.jpg" alt="Bespoke Facial Harmonization" />
+          <SitePhoto src="/assets/veritas-smile-portrait.jpg" alt="Bespoke Facial Harmonization" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <span class="sweeping-link light">Facial Harmonization</span>
@@ -156,7 +158,7 @@
       <!-- Row 2: 2-Column Wide Feature Grid -->
       <div class="grid-2-col grid-row-gap">
         <article class="editorial-card landscape-wide" data-treatment-id="digital-smile" @click="ui.openTreatment('digital-smile')">
-          <img src="/assets/smile-design.jpg" alt="3D Digital Smile Design and Panoramic X-Ray Studio" />
+          <SitePhoto src="/assets/smile-design.jpg" alt="3D Digital Smile Design and Panoramic X-Ray Studio" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <span class="sweeping-link light">3D Smile &amp; Panoramic X-Ray</span>
@@ -164,7 +166,7 @@
         </article>
 
         <article class="editorial-card landscape-wide" data-treatment-id="private-lounges" @click="ui.openTreatment('private-lounges')">
-          <img src="/assets/veritas-lounge-clients.jpg" alt="Private Male and Female Waiting Lounges" />
+          <SitePhoto src="/assets/veritas-lounge-clients.jpg" alt="Private Male and Female Waiting Lounges" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <span class="sweeping-link light">Male &amp; Female VIP Lounges</span>
@@ -175,7 +177,7 @@
       <!-- Row 3: 3-Column Portrait Grid -->
       <div class="grid-3-col grid-row-gap">
         <article class="editorial-card portrait-standard" data-treatment-id="invisible-ortho" @click="ui.openTreatment('invisible-ortho')">
-          <img src="/assets/dental-couture.jpg" alt="Invisible Couture Orthodontics" />
+          <SitePhoto src="/assets/dental-couture.jpg" alt="Invisible Couture Orthodontics" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <span class="sweeping-link light">Invisible Orthodontics</span>
@@ -183,7 +185,7 @@
         </article>
 
         <article class="editorial-card portrait-standard" data-treatment-id="biostimulators" @click="ui.openTreatment('biostimulators')">
-          <img src="/assets/interiors-suite.jpg" alt="Exosome and Biostimulator Suite" />
+          <SitePhoto src="/assets/interiors-suite.jpg" alt="Exosome and Biostimulator Suite" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <span class="sweeping-link light">Exosome &amp; Biostimulators</span>
@@ -191,7 +193,7 @@
         </article>
 
         <article class="editorial-card portrait-standard" data-treatment-id="longevity-iv" @click="ui.openTreatment('longevity-iv')">
-          <img src="/assets/hero-clinic.jpg" alt="Sterilization and Vital Care Excellence" />
+          <SitePhoto src="/assets/hero-clinic.jpg" alt="Sterilization and Vital Care Excellence" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
             <span class="sweeping-link light">Vital &amp; Longevity Care</span>
@@ -206,11 +208,12 @@
         <video
           id="mid-hero-video"
           class="hero-media"
-          autoplay
+          data-lazy-video
+          preload="none"
           muted
           loop
           playsinline
-          poster="/assets/veritas-consultation.jpg"
+          poster="/assets/veritas-consultation.webp"
           aria-label="Dentist consulting with patient in Veritas Polyclinic suite"
         >
           <source src="/assets/dentist-consultation.mp4" type="video/mp4" />
@@ -253,7 +256,7 @@
             <!-- 1 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-rawa" @click="ui.openTreatment('dr-rawa')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-01</span></div>
-              <img src="/assets/dr-rawa-taher.jpg" alt="Dr. Rawa Taher" />
+              <SitePhoto src="/assets/dr-rawa-taher.jpg" alt="Dr. Rawa Taher" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Rawa Taher</h3>
@@ -264,7 +267,7 @@
             <!-- 2 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-hendrik" @click="ui.openTreatment('dr-hendrik')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-02</span></div>
-              <img src="/assets/doctors/dr-hendrik.jpg" alt="Dr. Hendrik van der Berg, DDS" />
+              <SitePhoto src="/assets/doctors/dr-hendrik.jpg" alt="Dr. Hendrik van der Berg, DDS" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Hendrik van der Berg</h3>
@@ -275,7 +278,7 @@
             <!-- 3 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-camille" @click="ui.openTreatment('dr-camille')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-03</span></div>
-              <img src="/assets/doctors/dr-camille.jpg" alt="Dr. Camille Laurent, DDS" />
+              <SitePhoto src="/assets/doctors/dr-camille.jpg" alt="Dr. Camille Laurent, DDS" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Camille Laurent</h3>
@@ -286,7 +289,7 @@
             <!-- 4 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-nadia" @click="ui.openTreatment('dr-nadia')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-04</span></div>
-              <img src="/assets/doctors/dr-nadia.jpg" alt="Dr. Nadia Al-Mansoor, MD" />
+              <SitePhoto src="/assets/doctors/dr-nadia.jpg" alt="Dr. Nadia Al-Mansoor, MD" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Nadia Al-Mansoor</h3>
@@ -297,7 +300,7 @@
             <!-- 5 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-pieter" @click="ui.openTreatment('dr-pieter')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-05</span></div>
-              <img src="/assets/doctors/dr-pieter.jpg" alt="Dr. Pieter De Vries, DDS" />
+              <SitePhoto src="/assets/doctors/dr-pieter.jpg" alt="Dr. Pieter De Vries, DDS" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Pieter De Vries</h3>
@@ -308,7 +311,7 @@
             <!-- 6 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-elena" @click="ui.openTreatment('dr-elena')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-06</span></div>
-              <img src="/assets/doctors/dr-elena.jpg" alt="Dr. Elena Vance, MD" />
+              <SitePhoto src="/assets/doctors/dr-elena.jpg" alt="Dr. Elena Vance, MD" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Elena Vance, MD</h3>
@@ -319,7 +322,7 @@
             <!-- 7 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-tariq" @click="ui.openTreatment('dr-tariq')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-07</span></div>
-              <img src="/assets/doctors/dr-tariq.jpg" alt="Dr. Tariq Haddad, DDS" />
+              <SitePhoto src="/assets/doctors/dr-tariq.jpg" alt="Dr. Tariq Haddad, DDS" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Tariq Haddad</h3>
@@ -330,7 +333,7 @@
             <!-- 8 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-lucas" @click="ui.openTreatment('dr-lucas')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-08</span></div>
-              <img src="/assets/doctors/dr-lucas.jpg" alt="Dr. Lucas Vermeer, DDS" />
+              <SitePhoto src="/assets/doctors/dr-lucas.jpg" alt="Dr. Lucas Vermeer, DDS" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Lucas Vermeer</h3>
@@ -341,7 +344,7 @@
             <!-- 9 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-omar" @click="ui.openTreatment('dr-omar')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-09</span></div>
-              <img src="/assets/doctors/dr-omar.jpg" alt="Dr. Omar Al-Farsi, MD" />
+              <SitePhoto src="/assets/doctors/dr-omar.jpg" alt="Dr. Omar Al-Farsi, MD" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Omar Al-Farsi</h3>
@@ -352,7 +355,7 @@
             <!-- 10 -->
             <article class="doctor-carousel-card" data-treatment-id="dr-claire" @click="ui.openTreatment('dr-claire')">
               <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-10</span></div>
-              <img src="/assets/doctors/dr-claire.jpg" alt="Dr. Claire Moreau, DDS" />
+              <SitePhoto src="/assets/doctors/dr-claire.jpg" alt="Dr. Claire Moreau, DDS" loading="lazy" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
                 <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Claire Moreau</h3>
@@ -378,9 +381,9 @@
       <div class="grid-2-col">
         <div class="video-clip-card" data-mini-reel="dental">
           <div class="cinema-reel" id="mini-reel-1">
-            <div class="reel-slide active"><img src="/assets/veritas-consultation.jpg" alt="Dental consultation suite" /></div>
-            <div class="reel-slide"><img src="/assets/smile-design.jpg" alt="3D Smile design and veneers" /></div>
-            <div class="reel-slide"><img src="/assets/dr-rawa-taher.jpg" alt="Dr. Rawa Taher" /></div>
+            <div class="reel-slide active"><SitePhoto src="/assets/veritas-consultation.jpg" alt="Dental consultation suite" loading="lazy" /></div>
+            <div class="reel-slide"><SitePhoto src="/assets/smile-design.jpg" alt="3D Smile design and veneers" loading="lazy" /></div>
+            <div class="reel-slide"><SitePhoto src="/assets/dr-rawa-taher.jpg" alt="Dr. Rawa Taher" loading="lazy" /></div>
           </div>
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
@@ -391,9 +394,9 @@
 
         <div class="video-clip-card" data-mini-reel="derma">
           <div class="cinema-reel" id="mini-reel-2">
-            <div class="reel-slide active"><img src="/assets/veritas-lounge-clients.jpg" alt="VIP waiting lounge with clients" /></div>
-            <div class="reel-slide"><img src="/assets/derma-atelier.jpg" alt="Dermatology suite" /></div>
-            <div class="reel-slide"><img src="/assets/veritas-smile-portrait.jpg" alt="Radiant skin portrait" /></div>
+            <div class="reel-slide active"><SitePhoto src="/assets/veritas-lounge-clients.jpg" alt="VIP waiting lounge with clients" loading="lazy" /></div>
+            <div class="reel-slide"><SitePhoto src="/assets/derma-atelier.jpg" alt="Dermatology suite" loading="lazy" /></div>
+            <div class="reel-slide"><SitePhoto src="/assets/veritas-smile-portrait.jpg" alt="Radiant skin portrait" loading="lazy" /></div>
           </div>
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
@@ -409,7 +412,7 @@
       <!-- 2-Column Split on Greige -->
       <div class="grid-2-col greige-split">
         <article class="editorial-card portrait-tall" data-treatment-id="smile-architecture" @click="ui.openTreatment('smile-architecture')">
-          <img src="/assets/smile-design.jpg" alt="Bespoke Smile Architecture" />
+          <SitePhoto src="/assets/smile-design.jpg" alt="Bespoke Smile Architecture" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-center">
             <h3 class="campaign-split-title">Smile Architecture</h3>
@@ -418,7 +421,7 @@
         </article>
 
         <article class="editorial-card portrait-tall" data-treatment-id="skin-longevity" @click="ui.openTreatment('skin-longevity')">
-          <img src="/assets/derma-atelier.jpg" alt="Regenerative Skin Rituals" />
+          <SitePhoto src="/assets/derma-atelier.jpg" alt="Regenerative Skin Rituals" loading="lazy" />
           <div class="card-scrim"></div>
           <div class="card-overlay-center">
             <h3 class="campaign-split-title">Skin Longevity</h3>
@@ -436,11 +439,12 @@
           <div class="cinema-frame">
             <video
               id="journey-cinema-video"
-              autoplay
+              data-lazy-video
+              preload="none"
               muted
               loop
               playsinline
-              poster="/assets/patient-journey.jpg"
+              poster="/assets/patient-journey.webp"
               aria-label="Patient journey film at Veritas Polyclinic Dubai"
             >
               <source src="/assets/patient-journey.mp4" type="video/mp4" />
@@ -466,6 +470,9 @@ useSeoMeta({
   title: "VERITAS POLYCLINIC DUBAI — Dutch Expertise in Implant, Aesthetic Dentistry & Dermatology",
   description: "Veritas Polyclinic Dubai: Dutch expertise in dental implants, aesthetic dentistry and medical aesthetics, in a calm private clinic."
 })
+
+// Fetch the first picture (shown until the hero film starts) before the other files.
+useHead({ link: [{ rel: 'preload', as: 'image', type: 'image/webp', href: '/assets/veritas-lounge-clients.webp', fetchpriority: 'high' }] })
 
 const ui = useUi()
 

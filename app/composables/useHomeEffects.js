@@ -3,6 +3,7 @@
 // - small photo reels cycle through their slides
 // - the doctors carousel arrows and page counter
 // - pause buttons for the two background videos
+// - [data-lazy-video] films download and start only when they are near the screen
 // Runs in the browser only and cleans up when you leave the page.
 export function useHomeEffects() {
   const ui = useUi()
@@ -97,7 +98,25 @@ export function useHomeEffects() {
     cleanups.push(() => btn.removeEventListener('click', toggle))
   }
 
+  // Until a film is needed, only its poster is shown. Turning autoplay on here (instead of calling play)
+  // keeps the browser's own behaviour, such as resting while the film is off screen.
+  function lazyVideos() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return
+        observer.unobserve(target)
+        target.muted = true
+        target.preload = 'auto'
+        target.autoplay = true
+        target.load()
+      })
+    }, { rootMargin: '400px 0px' })
+    document.querySelectorAll('[data-lazy-video]').forEach((v) => observer.observe(v))
+    cleanups.push(() => observer.disconnect())
+  }
+
   onMounted(() => {
+    lazyVideos()
     splitText()
     miniReels()
     doctorsCarousel()
