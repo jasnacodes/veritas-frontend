@@ -1167,3 +1167,6 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
   .site-header.is-home.at-top .brand-logo-img { height: clamp(110px, 14vh, 130px); }
   .footer-logo-home { height: 84px; }
 }
+/* Home, over the top film: the logo keeps its own shape and green (no white filter), in a darker shade of the
+   same green (about #384645 instead of #5D7574) so it stands out on the light frames of the film. */
+.site-header.is-home.at-top .brand-logo-img { filter: brightness(0.6); }
