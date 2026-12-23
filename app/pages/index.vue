@@ -14,6 +14,8 @@
           poster="/assets/veritas-lounge-clients.webp"
           aria-label="Veritas Polyclinic Dubai clinic tour film"
         >
+          <!-- Tall screens (phones) only ever show the middle 480px of the film, so they get that part alone (2 MB instead of 9 MB). -->
+          <source src="/assets/clinic-tour-phone.mp4" type="video/mp4" media="(max-aspect-ratio: 2/3)" />
           <source src="/assets/clinic-tour.mp4" type="video/mp4" />
         </video>
         <div class="hero-scrim"></div>
