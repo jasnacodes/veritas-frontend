@@ -18,7 +18,7 @@
       </button>
 
       <NuxtLink to="/" class="brand-wordmark" aria-label="Veritas Polyclinic Dubai Home">
-        <img src="/assets/veritas-logo.png" alt="Veritas Polyclinic Dubai" class="brand-logo-img" />
+        <img :src="variant === 'home' ? '/assets/veritas-logo.svg' : '/assets/veritas-logo.png'" alt="Veritas Polyclinic Dubai" class="brand-logo-img" />
       </NuxtLink>
 
       <div v-if="variant === 'home'" class="header-utilities">
@@ -57,7 +57,7 @@ const atTop = ref(true)
 // over the hero and turns solid white once the page is scrolled.
 const stateClass = computed(() => {
   if (props.variant !== 'home') return 'sticky-visible'
-  return atTop.value ? 'at-top' : 'sticky-visible'
+  return ['is-home', atTop.value ? 'at-top' : 'sticky-visible']
 })
 
 function onScroll() {

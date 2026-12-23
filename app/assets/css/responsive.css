@@ -1151,3 +1151,19 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
    still 16:9. The section cuts the few pixels a desktop scrollbar adds, so the page never scrolls sideways. */
 #patient-journey.greige-campaign-band { overflow-x: clip; }
 #patient-journey .cinema-frame-wrapper { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; padding: 0 !important; }
+/* Home logo: the official artwork, larger on every screen. Header bar (after scrolling): 60px / 54px tablet / 50px phone.
+   Over the hero film: up to 180px tall, white, with a deeper shadow so it stands out on light frames.
+   Footer: 112px / 96px tablet / 84px phone. */
+.site-header.is-home .brand-logo-img { height: 60px; }
+.site-header.is-home.at-top .brand-logo-img { height: clamp(130px, 17vh, 180px); filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45)) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.3)); }
+.footer-logo-home { height: 112px; }
+@media (max-width: 1032px) {
+  .site-header.is-home .brand-logo-img { height: 54px; }
+  .site-header.is-home.at-top .brand-logo-img { height: clamp(120px, 15vh, 160px); }
+  .footer-logo-home { height: 96px; }
+}
+@media (max-width: 640px) {
+  .site-header.is-home .brand-logo-img { height: 50px; }
+  .site-header.is-home.at-top .brand-logo-img { height: clamp(110px, 14vh, 130px); }
+  .footer-logo-home { height: 84px; }
+}

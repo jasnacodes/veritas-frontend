@@ -62,7 +62,9 @@
       </div>
 
       <div class="gateway-footer-bottom">
-        <img src="/assets/veritas-logo.png" alt="Veritas Polyclinic Dubai" class="footer-logo-img" />
+        <!-- Home uses the official logo (SVG, sharp at any size) at a larger size. -->
+        <img v-if="isHome" src="/assets/veritas-logo.svg" alt="Veritas Polyclinic Dubai" class="footer-logo-img footer-logo-home" />
+        <img v-else src="/assets/veritas-logo.png" alt="Veritas Polyclinic Dubai" class="footer-logo-img" />
         <p class="gateway-legal-note">
           &copy; 2026 Veritas Polyclinic Dubai · DHA Licensed Clinical Excellence · Body · Mind · Smile
         </p>
@@ -70,3 +72,8 @@
     </div>
   </footer>
 </template>
+
+<script setup>
+const route = useRoute()
+const isHome = computed(() => route.path === '/')
+</script>
