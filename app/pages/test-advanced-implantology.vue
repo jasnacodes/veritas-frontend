@@ -1,5 +1,5 @@
 <template>
-  <main id="top" class="ai-test">
+  <main id="top">
     <!-- Page header (same style as the Doctors page) -->
     <PageHero
       :crumbs="[{ label: 'HOME', to: '/' }, { label: 'TREATMENTS' }]"
