@@ -73,6 +73,15 @@ useSeoMeta({
   robots: 'noindex, nofollow'
 })
 
+// Header link to the other language, only when this page has both
+const path = useRoute().path
+const { register } = useLanguageSwitch()
+onMounted(() => {
+  if (!t.value.hasArabic) return
+  if (props.lang === 'ar') register(path, `/${slug}`, 'en')
+  else register(path, `/ar/${slug}`, 'ar')
+})
+
 if (props.lang === 'ar') {
   useHead({
     htmlAttrs: { lang: 'ar' },

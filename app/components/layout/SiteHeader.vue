@@ -37,6 +37,10 @@
       </div>
 
       <div v-else class="header-utilities">
+        <NuxtLink v-if="other" :to="other.to" :lang="other.lang" :aria-label="other.lang === 'ar' ? 'العربية' : 'English'" class="sweeping-link dark ai-head-link lang-head-link" style="font-size:0.75rem; margin-inline-end:10px;">
+          <span class="lang-long">{{ other.lang === 'ar' ? 'العربية' : 'English' }}</span>
+          <span class="lang-short" aria-hidden="true">{{ other.lang === 'ar' ? 'عربي' : 'EN' }}</span>
+        </NuxtLink>
         <NuxtLink to="/doctors" class="sweeping-link dark ai-head-link" style="font-size:0.75rem; margin-inline-end:10px;">{{ tr('Doctors') }}</NuxtLink>
         <NuxtLink to="/doctors" class="sweeping-link dark ai-head-link" style="font-size:0.75rem;">{{ tr('Book') }}</NuxtLink>
         <NuxtLink to="/contact" class="sweeping-link dark ai-head-link contact-head-link" style="font-size:0.75rem; margin-inline-start:10px;">{{ tr('Contact') }}</NuxtLink>
@@ -52,6 +56,7 @@ const props = defineProps({
 
 const ui = useUi()
 const { isAr, tr } = useArabicChrome()
+const { other } = useLanguageSwitch()
 const atTop = ref(true)
 
 // The header (with the menu button) never hides. On the home page it is transparent

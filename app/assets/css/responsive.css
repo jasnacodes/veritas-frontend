@@ -1213,3 +1213,7 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
   .nav-subpanel.chrome-ar { right: 12px; transform: translateX(-24px); }
   .nav-subpanel.chrome-ar.open { transform: translateX(0); }
 }
+
+/* Header language link: full word on wider screens, short on phones */
+.lang-short { display: none; }
+@media (max-width: 640px) { .lang-head-link .lang-long { display: none; } .lang-head-link .lang-short { display: inline; } }

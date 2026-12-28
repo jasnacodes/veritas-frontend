@@ -207,4 +207,16 @@ useSeoMeta({
   title: "Dental Implants — VERITAS POLYCLINIC DUBAI",
   description: "A fixed, natural looking replacement for missing teeth, planned on a 3D scan and placed by an experienced implant dentist."
 })
+
+// Header link to the Arabic version, once it is marked "Arabic ready" in the admin
+const path = useRoute().path
+const { register } = useLanguageSwitch()
+onMounted(async () => {
+  try {
+    const page = await $fetch('/api/v1/treatment-pages/dental-implants')
+    if (page.hasArabic) register(path, '/ar/dental-implants', 'ar')
+  } catch {
+    // Server not reachable: no language link.
+  }
+})
 </script>
