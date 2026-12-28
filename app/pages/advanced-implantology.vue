@@ -15,7 +15,7 @@
       <div class="ai-push-media"><SitePhoto src="/assets/implantology/implant-consult-overview.jpg" alt="Dentist showing a patient a dental implant on a clear jaw model" fetchpriority="high" /></div>
       <div class="ai-push-copy">
         <p class="eyebrow dark">Overview</p>
-        <h2 class="ai-h2">What is a dental implant?</h2>
+        <h2 class="ai-h2">Implant</h2>
         <p class="ai-body">An implant is an artificial root that is placed in the jawbone. Most implants look like a type of screw and are made of titanium, a biocompatible material to which bone attaches easily.</p>
         <p class="ai-body">Implants are fitted with a crown, a bridge, a partial or frame prosthesis, or an overdenture (snap on denture). This treatment is also known as implant surgery.</p>
         <NuxtLink to="/doctors" class="sweeping-link dark">Book a Visit</NuxtLink>
