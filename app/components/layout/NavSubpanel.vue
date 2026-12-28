@@ -56,7 +56,39 @@ import { submenus } from '#shared/data/navigation'
 const props = defineProps({ menuKey: { type: String, default: null } })
 const emit = defineEmits(['close', 'navigate'])
 
-const menu = computed(() => (props.menuKey ? submenus[props.menuKey] : null))
+// Advanced Implantology also lists treatments published in the admin panel.
+// The hardcoded items stay, and are all that shows if the server cannot be reached.
+const published = ref([])
+
+// Loaded as soon as the website opens, so the list is ready before the menu is.
+// Opening the menu checks again, keeping what is shown until the answer arrives.
+async function loadPublished() {
+  try {
+    published.value = await $fetch('/api/v1/treatment-menu/advanced-implantology')
+  } catch {
+    // Keep the last list; the hardcoded items always show.
+  }
+}
+
+onMounted(loadPublished)
+watch(() => props.menuKey, (key) => {
+  if (key === 'advanced-implantology') loadPublished()
+})
+
+const menu = computed(() => {
+  const base = props.menuKey ? submenus[props.menuKey] : null
+  if (props.menuKey !== 'advanced-implantology') return base
+
+  const items = [...base.items]
+  const anchors = { ...base.anchors }
+  for (const t of published.value) {
+    // Skip treatments that already have their own link, e.g. /dental-implants
+    if (items.includes(t.name) || Object.values(anchors).includes(`/${t.slug}`)) continue
+    items.push(t.name)
+    anchors[t.name] = `/testtemplate/${t.slug}`
+  }
+  return { ...base, items, anchors }
+})
 
 const panelEl = ref(null)
 const gridEl = ref(null)
