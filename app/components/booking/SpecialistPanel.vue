@@ -61,9 +61,12 @@ const props = defineProps({
 })
 const emit = defineEmits(['pick'])
 
-// The founder's profile already holds the full bio; others start with their short intro
+// The biography from the admin, one paragraph per line. The sample list (used when the admin
+// cannot be reached) has longer paragraphs in its profile; the founder's replace the short intro.
 const bio = computed(() => {
+  const intro = String(props.doctor.bio || '').split(/\n+/).filter(Boolean)
   const full = props.doctor.profile?.bio || []
-  return props.doctor.id === 'dr-rawa' ? full : [props.doctor.bio, ...full].filter(Boolean)
+  if (!full.length) return intro
+  return props.doctor.id === 'dr-rawa' ? full : [...intro, ...full]
 })
 </script>

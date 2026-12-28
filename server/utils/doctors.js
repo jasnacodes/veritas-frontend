@@ -36,9 +36,14 @@ function merge(admin, index) {
     })
   }
 
-  // Education typed in the admin, one line per qualification: [year, title, place] rows.
-  if (admin.education?.length) {
-    doctor.profile = { ...doctor.profile, edu: admin.education.map((line) => ['', line, '']) }
+  // The booking page's profile sections, from the admin only; an empty one is not shown.
+  // Rows are [year, title, place]. Education has one line per qualification.
+  const years = admin.years_experience
+  doctor.profile = {
+    bio: [],
+    exp: years ? [['', `${years} years of experience`, '']] : [],
+    edu: (admin.education || []).map((line) => ['', line, '']),
+    focus: []
   }
 
   return doctor
