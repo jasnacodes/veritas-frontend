@@ -26,6 +26,8 @@ function merge(admin, index) {
       name: admin.name,
       role: admin.role,
       cardRole: admin.role,
+      // Badge at the top of "More Info": the doctor's specialty.
+      badge: eyebrow,
       bio: admin.bio,
       image: admin.image,
       languages: admin.languages,
