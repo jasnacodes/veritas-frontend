@@ -1170,3 +1170,18 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 /* Home, over the top film: the logo keeps its own shape and green (no white filter), in a darker shade of the
    same green (about #384645 instead of #5D7574) so it stands out on the light frames of the film. */
 .site-header.is-home.at-top .brand-logo-img { filter: brightness(0.6); }
+
+/* Advanced Implantology: treatment cards in one swipe row. Three across on tablet and desktop;
+   on phones one card with the edge of the next, so it is clear there is more to swipe to. */
+.ai-page #treatments .ai-products.ai-swipe { display: flex !important; gap: 24px !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; overscroll-behavior-x: contain; scrollbar-width: none; }
+.ai-swipe::-webkit-scrollbar { display: none; }
+.ai-page #treatments .ai-swipe > .ai-product { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; scroll-snap-align: start; }
+@media (max-width: 640px) {
+  .ai-page #treatments .ai-products.ai-swipe { gap: 12px !important; }
+  .ai-page #treatments .ai-swipe > .ai-product { flex-basis: 90%; }
+}
+/* Counter with small arrows under the row, on the right, lined up with the edge of the cards. */
+.ai-swipe-nav { display: flex; justify-content: flex-end; align-items: center; gap: 12px; max-width: 1480px; margin: 12px auto 0; padding: 0 24px; color: #384645; }
+.ai-swipe-nav span { min-width: 3.5em; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.ai-swipe-nav button { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+.ai-swipe-nav button:disabled { opacity: 0.3; cursor: default; }

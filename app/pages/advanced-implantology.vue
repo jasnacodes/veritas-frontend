@@ -29,19 +29,23 @@
         <h2 class="section-heading-serif">Available treatment options</h2>
         <p class="ai-intro ai-note">Only treatments offered at Veritas Clinic are listed. [Confirm list with the clinic.]</p>
       </div>
-      <div class="ai-products ai-products-over ai-products-bright">
-        <article class="ai-product" id="dental-implants">
-          <div class="editorial-card ai-portrait"><SitePhoto src="/assets/implantology/dental-suite-1-v2.jpg" alt="Dentist with a smiling patient in the Veritas dental suite" style="object-position:72% center" loading="lazy" /><div class="card-scrim"></div>
-            <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Tooth replacement</p><h3 class="ai-product-title">Dental Implants</h3><NuxtLink to="/dental-implants" class="sweeping-link light">Explore more</NuxtLink></div></div>
+      <div ref="row" class="ai-products ai-products-over ai-products-bright ai-swipe" role="group" aria-label="Treatment options" @scroll.passive="updateArrows">
+        <article v-for="c in cards" :key="c.slug" class="ai-product" :id="c.id">
+          <div class="editorial-card ai-portrait">
+            <SitePhoto v-if="c.local" :src="c.image" :alt="c.alt" :style="c.style" loading="lazy" />
+            <picture v-else class="site-photo">
+              <source v-if="c.webp" media="(max-width: 1032px)" type="image/webp" :srcset="c.webp" />
+              <img :src="c.image" :alt="c.alt" :style="c.style" loading="lazy" />
+            </picture>
+            <div class="card-scrim"></div>
+            <div class="product-over-text"><p v-if="c.eyebrow" class="ai-product-eyebrow">{{ c.eyebrow }}</p><h3 class="ai-product-title">{{ c.title }}</h3><NuxtLink :to="c.to" class="sweeping-link light">Explore more</NuxtLink></div></div>
         </article>
-        <article class="ai-product" id="full-mouth">
-          <div class="editorial-card ai-portrait"><SitePhoto src="/assets/veritas-consultation.jpg" alt="Specialist explaining a 3D scan of the teeth to a patient" style="object-position:47% center" loading="lazy" /><div class="card-scrim"></div>
-            <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Full arch</p><h3 class="ai-product-title">Full Mouth Dental Implants</h3><NuxtLink to="/doctors" class="sweeping-link light">Explore more</NuxtLink></div></div>
-        </article>
-        <article class="ai-product" id="same-day">
-          <div class="editorial-card ai-portrait"><SitePhoto src="/assets/implantology/hero-same-day-implants.jpg" alt="Same-day dental implants" loading="lazy" /><div class="card-scrim"></div>
-            <div class="product-over-text"><p class="ai-product-eyebrow">Implants / Immediate</p><h3 class="ai-product-title">Same Day Dental Implants</h3><NuxtLink to="/doctors" class="sweeping-link light">Explore more</NuxtLink></div></div>
-        </article>
+      </div>
+      <!-- Counter and arrows; the arrows are greyed out when there is nothing further to swipe to -->
+      <div class="ai-swipe-nav">
+        <button type="button" aria-label="Previous treatment" :disabled="arrows.start" @click="move(-1)">&#8249;</button>
+        <span aria-live="polite">{{ arrows.current }} / {{ cards.length }}</span>
+        <button type="button" aria-label="Next treatment" :disabled="arrows.end" @click="move(1)">&#8250;</button>
       </div>
     </section>
 
@@ -173,6 +177,73 @@
 
 <script setup>
 definePageMeta({'bodyClass': 'ai-page'})
+
+// Treatment cards: name, picture, order and visibility come from the admin (Laravel).
+// The label, link and picture position of each card are set here, by web address.
+const CARDS = {
+  'dental-implants': { id: 'dental-implants', eyebrow: 'Implants / Tooth replacement', to: '/dental-implants', position: '72% center',
+    image: '/assets/implantology/dental-suite-1-v2.jpg', title: 'Dental Implants', alt: 'Dentist with a smiling patient in the Veritas dental suite' },
+  'full-mouth-implants': { id: 'full-mouth', eyebrow: 'Implants / Full arch', to: '/doctors', position: '47% center',
+    image: '/assets/veritas-consultation.jpg', title: 'Full Mouth Dental Implants', alt: 'Specialist explaining a 3D scan of the teeth to a patient', keepTitle: true },
+  'same-day-dental-implants': { id: 'same-day', eyebrow: 'Implants / Immediate', to: '/doctors',
+    image: '/assets/implantology/hero-same-day-implants.jpg', title: 'Same Day Dental Implants', alt: 'Same-day dental implants' }
+}
+
+const { data: treatments } = await useFetch('/api/v1/treatments/advanced-implantology', { default: () => [] })
+
+const card = (slug, t) => {
+  const c = CARDS[slug] || { id: slug, to: '/doctors' }
+  return {
+    slug,
+    id: c.id,
+    to: c.to,
+    eyebrow: c.eyebrow,
+    style: c.position ? { objectPosition: c.position } : undefined,
+    title: t && !c.keepTitle ? t.name : c.title || t?.name,
+    alt: t?.alt || c.alt || t?.name,
+    image: t ? t.image : c.image,
+    webp: t?.image_webp,
+    local: !t
+  }
+}
+
+// If Laravel cannot be reached, the page shows its own three cards.
+const cards = computed(() => treatments.value?.length
+  ? treatments.value.map((t) => card(t.slug, t))
+  : Object.keys(CARDS).map((slug) => card(slug)))
+
+// Swipe row arrows.
+const row = ref(null)
+const arrows = reactive({ start: true, end: false, current: 1 })
+
+function updateArrows() {
+  const el = row.value
+  if (!el) return
+  const hidden = el.scrollWidth - el.clientWidth
+  arrows.start = el.scrollLeft <= 2
+  arrows.end = el.scrollLeft >= hidden - 2
+  // The counter shows the number of the last card in view.
+  const step = stepWidth()
+  const inView = Math.max(1, Math.round((el.clientWidth - 48 + parseFloat(getComputedStyle(el).columnGap)) / step))
+  arrows.current = Math.min(cards.value.length, Math.round(el.scrollLeft / step) + inView)
+}
+
+// Width of one card plus the gap after it.
+function stepWidth() {
+  return row.value.querySelector('.ai-product').offsetWidth + parseFloat(getComputedStyle(row.value).columnGap)
+}
+
+function move(direction) {
+  row.value.scrollBy({ left: direction * stepWidth(), behavior: 'smooth' })
+}
+
+let observer
+onMounted(() => {
+  observer = new ResizeObserver(updateArrows)
+  observer.observe(row.value)
+})
+onBeforeUnmount(() => observer?.disconnect())
+watch(cards, () => nextTick(updateArrows))
 
 useSeoMeta({
   title: "Advanced Implantology — VERITAS POLYCLINIC DUBAI",

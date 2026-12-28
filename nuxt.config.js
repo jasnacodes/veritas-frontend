@@ -43,7 +43,6 @@ export default defineNuxtConfig({
   routeRules: {
     // SSG: content written into the site itself
     '/': { prerender: true },
-    '/advanced-implantology': { prerender: true },
     '/aesthetic-dentistry': { prerender: true },
     '/medical-aesthetics': { prerender: true },
     '/dental-implants': { prerender: true },
@@ -53,6 +52,7 @@ export default defineNuxtConfig({
     '/interiors': { prerender: true },
 
     // SSR: managed in Filament, must update instantly
+    '/advanced-implantology': { ssr: true },
     '/doctors': { ssr: true },
     '/book': { ssr: true },
     '/book/**': { ssr: true },
