@@ -23,15 +23,15 @@
     </dl>
 
     <template v-if="doctor.profile">
-      <details class="bk-acc">
+      <details v-if="doctor.profile.exp?.length" class="bk-acc">
         <summary>Experience</summary>
         <ProfileTimeline :rows="doctor.profile.exp" />
       </details>
-      <details class="bk-acc">
+      <details v-if="doctor.profile.edu?.length" class="bk-acc">
         <summary>Education &amp; qualifications</summary>
         <ProfileTimeline :rows="doctor.profile.edu" />
       </details>
-      <details class="bk-acc">
+      <details v-if="doctor.profile.focus?.length" class="bk-acc">
         <summary>Treatments</summary>
         <ul class="bk-acc-list bk-acc-dots">
           <li v-for="f in doctor.profile.focus" :key="f">{{ f }}</li>

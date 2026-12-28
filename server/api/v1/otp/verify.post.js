@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
   if (!/^\d{6}$/.test(String(body.code || ''))) {
     throw createError({ statusCode: 422, statusMessage: 'Please enter all 6 digits.' })
   }
-  if (!findDoctor(body.doctor) || !body.date || !body.time) {
+  if (!(await getDoctorBySlug(body.doctor)) || !body.date || !body.time) {
     throw createError({ statusCode: 422, statusMessage: 'Your booking details are missing. Please start again.' })
   }
   return { data: { ref_code: `VP-DXB-${Math.floor(100000 + Math.random() * 900000)}`, status: 'pending' } }

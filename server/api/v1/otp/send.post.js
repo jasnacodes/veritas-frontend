@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     if (!isUaeMobile(body.phone)) errors.phone = 'Please enter a valid UAE mobile number, for example 050 123 4567.'
   }
   if (!isValidEmail(body.email)) errors.email = 'Please enter a valid email address, for example name@example.com.'
-  if (!findDoctor(body.doctor)) errors.doctor = 'Please choose a doctor.'
+  if (!(await getDoctorBySlug(body.doctor))) errors.doctor = 'Please choose a doctor.'
   if (Object.keys(errors).length) {
     throw createError({ statusCode: 422, statusMessage: 'Please check your details.', data: { errors } })
   }
