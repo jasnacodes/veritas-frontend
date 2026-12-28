@@ -41,8 +41,8 @@
             <div class="product-over-text"><p v-if="c.eyebrow" class="ai-product-eyebrow">{{ c.eyebrow }}</p><h3 class="ai-product-title">{{ c.title }}</h3><NuxtLink :to="c.to" class="sweeping-link light">Explore more</NuxtLink></div></div>
         </article>
       </div>
-      <!-- Counter and arrows; the arrows are greyed out when there is nothing further to swipe to -->
-      <div class="ai-swipe-nav">
+      <!-- Only shown when there are more cards than fit in the row -->
+      <div v-if="arrows.show" class="ai-swipe-nav">
         <button type="button" aria-label="Previous treatment" :disabled="arrows.start" @click="move(-1)">&#8249;</button>
         <span aria-live="polite">{{ arrows.current }} / {{ cards.length }}</span>
         <button type="button" aria-label="Next treatment" :disabled="arrows.end" @click="move(1)">&#8250;</button>
@@ -214,12 +214,13 @@ const cards = computed(() => treatments.value?.length
 
 // Swipe row arrows.
 const row = ref(null)
-const arrows = reactive({ start: true, end: false, current: 1 })
+const arrows = reactive({ show: false, start: true, end: false, current: 1 })
 
 function updateArrows() {
   const el = row.value
   if (!el) return
   const hidden = el.scrollWidth - el.clientWidth
+  arrows.show = hidden > 2
   arrows.start = el.scrollLeft <= 2
   arrows.end = el.scrollLeft >= hidden - 2
   // The counter shows the number of the last card in view.
