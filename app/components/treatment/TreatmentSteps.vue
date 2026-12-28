@@ -3,8 +3,8 @@
     <div class="hero-section ai-banner">
       <div class="hero-media-wrap"><img v-if="image" class="hero-media" :src="image" :alt="alt" style="object-position:center 35%;" /><div class="hero-scrim"></div></div>
       <div class="hero-overlay-content">
-        <p class="eyebrow">The procedure</p>
-        <h2 class="hero-title ai-banner-title">How it is done, step by step</h2>
+        <p class="eyebrow">{{ tx.procedure }}</p>
+        <h2 class="hero-title ai-banner-title">{{ tx.stepByStep }}</h2>
       </div>
     </div>
     <div class="ai-wrap">
@@ -22,6 +22,7 @@
 </template>
 
 <script setup>
+const tx = useTreatmentText()
 defineProps({
   image: { type: String, default: '' },
   alt: { type: String, default: '' },

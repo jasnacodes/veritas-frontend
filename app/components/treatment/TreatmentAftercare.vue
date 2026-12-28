@@ -1,9 +1,9 @@
 <template>
   <section id="aftercare" class="ai-section">
     <div class="ai-section-head">
-      <p class="eyebrow dark">Aftercare</p>
+      <p class="eyebrow dark">{{ tx.aftercare }}</p>
       <h2 class="section-heading-serif">{{ heading }}</h2>
-      <p class="ai-intro">Good care in the first days and weeks helps healing. Your {{ practitioner }} will give you personal instructions after treatment.</p>
+      <p class="ai-intro">{{ tx.aftercareIntro(practitioner) }}</p>
     </div>
     <div class="ai-wrap di-care">
       <div v-for="c in cards" :key="c.title">
@@ -18,6 +18,7 @@
 </template>
 
 <script setup>
+const tx = useTreatmentText()
 defineProps({
   heading: { type: String, required: true },
   practitioner: { type: String, default: 'doctor' },

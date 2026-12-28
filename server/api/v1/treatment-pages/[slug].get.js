@@ -6,7 +6,8 @@ export default defineEventHandler(async (event) => {
   const slug = encodeURIComponent(getRouterParam(event, 'slug'))
 
   try {
-    return await $fetch(`${base}/treatment-pages/${slug}`, { headers: { accept: 'application/json' } })
+    const query = getQuery(event).lang === 'ar' ? { lang: 'ar' } : {}
+    return await $fetch(`${base}/treatment-pages/${slug}`, { query, headers: { accept: 'application/json' } })
   } catch (error) {
     // Where no Laravel address is set (a live site without the admin yet), any unknown address
     // is simply "not found".

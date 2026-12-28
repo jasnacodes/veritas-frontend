@@ -8,7 +8,7 @@
         <img v-else :src="image" :alt="alt || name" />
       </div>
       <div class="founders-note-content">
-        <p class="eyebrow dark">{{ eyebrow }}</p>
+        <p class="eyebrow dark">{{ eyebrow || tx.doctors }}</p>
         <h2 class="founders-note-heading">{{ heading }}</h2>
         <p class="founders-note-body">{{ body }}</p>
         <div class="founders-signature-block">
@@ -16,8 +16,8 @@
           <p class="founders-credentials">{{ credentials }}</p>
         </div>
         <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
-          <NuxtLink :to="bookLink" class="dior-btn-primary" style="display:inline-flex; align-items:center;">Book a Visit</NuxtLink>
-          <NuxtLink to="/doctors" class="sweeping-link dark">Meet the Medical Board</NuxtLink>
+          <NuxtLink :to="bookLink" class="dior-btn-primary" style="display:inline-flex; align-items:center;">{{ tx.bookVisit }}</NuxtLink>
+          <NuxtLink to="/doctors" class="sweeping-link dark">{{ tx.meetBoard }}</NuxtLink>
         </div>
       </div>
     </div>
@@ -25,12 +25,13 @@
 </template>
 
 <script setup>
+const tx = useTreatmentText()
 const props = defineProps({
   doctor: { type: String, default: '' },
   image: { type: String, required: true },
   webp: { type: Boolean, default: false }, // true when a .webp copy sits next to the image
   alt: { type: String, default: '' },
-  eyebrow: { type: String, default: 'Doctors' },
+  eyebrow: { type: String, default: '' },
   heading: { type: String, required: true },
   body: { type: String, default: '' },
   name: { type: String, required: true },

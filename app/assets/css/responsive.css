@@ -1185,3 +1185,14 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .ai-swipe-nav span { min-width: 3.5em; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .ai-swipe-nav button { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }
 .ai-swipe-nav button:disabled { opacity: 0.3; cursor: default; }
+
+/* ---- Arabic treatment pages (/ar/...). Nothing here affects the English pages. ---- */
+.di-lang { margin-top: 18px; }
+.di-ar { --font-serif: 'Noto Naskh Arabic', serif; --font-sans: 'IBM Plex Sans Arabic', sans-serif; font-family: var(--font-sans); }
+.di-ar, .di-ar * { letter-spacing: 0 !important; }   /* spacing breaks the joined Arabic letters */
+.ai-page .di-ar .ai-list li { padding-left: 0; padding-right: 18px; }
+.ai-page .di-ar .ai-list li::before { left: auto; right: 2px; }
+.di-ar .ai-faq summary { text-align: right; padding-right: 0; padding-left: 36px; }
+.di-ar .ai-faq summary::after { right: auto; left: 4px; }
+.di-ar .ai-faq details p { padding-right: 0; padding-left: 36px; }
+.di-ar .ai-cta-contact { text-align: right; }

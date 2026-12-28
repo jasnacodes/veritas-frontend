@@ -19,7 +19,7 @@
             <li v-for="item in list.items" :key="item">{{ item }}</li>
           </ul>
         </template>
-        <p v-if="phone" class="ai-body" style="margin-top:18px;"><a :href="`tel:${phone.replace(/[^+\d]/g, '')}`" style="color:inherit;">{{ phone }}</a></p>
+        <p v-if="phone" class="ai-body" style="margin-top:18px;"><a :href="`tel:${phone.replace(/[^+\d]/g, '')}`" style="color:inherit;" dir="ltr">{{ phone }}</a></p>
         <slot />
       </div>
       <div v-if="image && !imageFirst" class="ai-suit-media"><img :src="image" :alt="alt" /></div>
