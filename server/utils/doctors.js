@@ -43,7 +43,7 @@ function merge(admin, index) {
     bio: [],
     exp: years ? [['', `${years} years of experience`, '']] : [],
     edu: (admin.education || []).map((line) => ['', line, '']),
-    focus: []
+    focus: admin.treatments || []
   }
 
   return doctor
