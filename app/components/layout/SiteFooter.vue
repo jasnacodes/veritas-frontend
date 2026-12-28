@@ -8,7 +8,7 @@
             <NuxtLink to="/" class="sweeping-link dark">{{ tr('Gateway') }}</NuxtLink>
             <NuxtLink to="/" class="sweeping-link dark">{{ tr('Polyclinic') }}</NuxtLink>
             <NuxtLink to="/journey" class="sweeping-link dark">{{ tr('Patient Journey') }}</NuxtLink>
-            <NuxtLink to="/doctors" class="sweeping-link dark">{{ tr('Book Appointment') }}</NuxtLink>
+            <NuxtLink :to="isAr ? '/ar/doctors' : '/doctors'" class="sweeping-link dark">{{ tr('Book Appointment') }}</NuxtLink>
           </div>
         </div>
         <img src="/assets/veritas-logo.png" alt="Veritas Polyclinic Dubai" class="footer-logo-img" />

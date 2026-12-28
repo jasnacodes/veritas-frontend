@@ -1,12 +1,13 @@
-<!-- Our Doctors (SSR): doctors come from the API on every visit, so Filament edits show at once. -->
+<!-- Our Doctors (SSR), in English at /doctors and Arabic at /ar/doctors. Doctors come from the API on
+     every visit, so Filament edits show at once. -->
 <template>
-  <main>
+  <main :class="{ 'di-ar': lang === 'ar' }" :dir="lang === 'ar' ? 'rtl' : undefined" :lang="lang">
     <PageHero
-      eyebrow="MEDICAL BOARD · VERITAS POLYCLINIC DUBAI"
-      title="Dutch & International Specialists"
-      subtitle="Select any specialist below to view their clinical profile, credentials, and direct suite availability."
+      :eyebrow="tx.eyebrow"
+      :title="tx.title"
+      :subtitle="tx.subtitle"
     >
-      <div class="filter-pill-bar" role="tablist" aria-label="Filter specialists by department">
+      <div class="filter-pill-bar" role="tablist" :aria-label="tx.filterLabel">
         <button
           v-for="f in filters"
           :key="f.key"
@@ -19,7 +20,7 @@
       </div>
     </PageHero>
 
-    <section class="doctors-section" aria-label="Specialists Directory">
+    <section class="doctors-section" :aria-label="tx.directory">
       <div class="doctors-grid">
         <DoctorCard
           v-for="doc in doctors"
@@ -31,27 +32,49 @@
           @close="expanded = null"
         />
       </div>
-      <p v-if="error" class="bk-no-slots" style="text-align:center;">Our specialists could not be loaded. Please refresh the page.</p>
+      <p v-if="error" class="bk-no-slots" style="text-align:center;">{{ tx.error }}</p>
     </section>
   </main>
 </template>
 
 <script setup>
+import text from '~~/shared/data/doctors-text.js'
+
+// pages/ar/doctors.vue shows this same page at /ar/doctors.
+const path = useRoute().path
+const lang = path.startsWith('/ar/') ? 'ar' : 'en'
+const tx = text[lang]
+
 useSeoMeta({
-  title: 'Medical Board & Specialists — VERITAS POLYCLINIC DUBAI',
-  description: 'Meet the dentists and dermatologists of Veritas Polyclinic Dubai and book directly with the specialist you choose.'
+  title: tx.metaTitle,
+  description: tx.metaDescription,
+  robots: lang === 'ar' ? 'noindex, nofollow' : undefined
+})
+
+if (lang === 'ar') {
+  useHead({
+    htmlAttrs: { lang: 'ar' },
+    link: [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap' }]
+  })
+}
+
+// Header link to the other language
+const { register } = useLanguageSwitch()
+onMounted(() => {
+  if (lang === 'ar') register(path, '/doctors', 'en')
+  else register(path, '/ar/doctors', 'ar')
 })
 
 const api = useApi()
-const { data: doctors, error } = await useAsyncData('doctors', () => api.getDoctors(), { default: () => [] })
+const { data: doctors, error } = await useAsyncData(`doctors-${lang}`, () => api.getDoctors(lang), { default: () => [] })
 
 const filter = ref('all')
 const expanded = ref(null)
 
 const filters = computed(() => [
-  { key: 'all', label: `All Specialists (${doctors.value.length})` },
-  { key: 'dental', label: 'Dentistry & Implants' },
-  { key: 'derma', label: 'Clinical Dermatology' }
+  { key: 'all', label: `${tx.all} (${doctors.value.length})` },
+  { key: 'dental', label: tx.dental },
+  { key: 'derma', label: tx.derma }
 ])
 
 function setFilter(key) {

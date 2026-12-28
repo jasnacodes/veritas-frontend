@@ -7,7 +7,7 @@ export function useApi() {
     $fetch(path, { baseURL: base, headers: { Accept: 'application/json' }, ...options })
 
   return {
-    getDoctors: () => request('/doctors').then((r) => r.data),
+    getDoctors: (lang) => request('/doctors', { query: lang === 'ar' ? { lang } : {} }).then((r) => r.data),
     getDoctor: (slug) => request(`/doctors/${slug}`).then((r) => r.data),
     getSlots: (slug, date) => request(`/doctors/${slug}/slots`, { query: { date } }).then((r) => r.data),
     sendCode: (body) => request('/otp/send', { method: 'POST', body }).then((r) => r.data),

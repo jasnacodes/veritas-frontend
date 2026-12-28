@@ -44,10 +44,34 @@ function merge(admin, index) {
   return doctor
 }
 
-export async function getDoctorList() {
+// The Arabic words of one doctor laid over the English entry, which keeps the order and department.
+// Laravel sends English for anything not yet "Arabic ready".
+function arabic(doctor, admin) {
+  if (!admin) return doctor
+  return {
+    ...doctor,
+    ...filled({
+      name: admin.name,
+      shortName: admin.name,
+      role: admin.role,
+      cardRole: admin.role,
+      eyebrow: admin.specialty,
+      badge: admin.specialty,
+      bio: admin.bio,
+      languages: admin.languages,
+      treatments: admin.treatments
+    })
+  }
+}
+
+export async function getDoctorList(lang) {
   try {
     const { data } = await laravelGet('/doctors', 5000)
-    return data.map(merge).sort((a, b) => a.order - b.order)
+    const list = data.map(merge).sort((a, b) => a.order - b.order)
+    if (lang !== 'ar') return list
+
+    const { data: translated } = await laravelGet('/doctors?lang=ar', 5000)
+    return list.map((doctor) => arabic(doctor, translated.find((d) => d.id === doctor.id)))
   } catch {
     return listDoctors()
   }

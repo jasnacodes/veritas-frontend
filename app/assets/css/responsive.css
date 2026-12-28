@@ -1217,3 +1217,7 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 /* Header language link: full word on wider screens, short on phones */
 .lang-short { display: none; }
 @media (max-width: 640px) { .lang-head-link .lang-long { display: none; } .lang-head-link .lang-short { display: inline; } }
+
+/* Arabic doctors page: the close button of an open card moves to the left, clear of the right-aligned name */
+.di-ar .doctor-collapse-btn { right: auto; left: 22px; }
+.di-ar .doctor-card { text-align: right; }
