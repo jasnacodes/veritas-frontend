@@ -39,7 +39,7 @@
       </details>
     </template>
 
-    <details v-if="doctor.treatments?.length" class="bk-acc dior-booking-treatments" open>
+    <details v-if="doctor.treatments?.length" class="bk-acc dior-booking-treatments">
       <summary>Areas of focus</summary>
       <ul class="bk-acc-list">
         <li v-for="t in doctor.treatments" :key="t">
