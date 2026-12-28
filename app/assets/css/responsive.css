@@ -1196,3 +1196,20 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .di-ar .ai-faq summary::after { right: auto; left: 4px; }
 .di-ar .ai-faq details p { padding-right: 0; padding-left: 36px; }
 .di-ar .ai-cta-contact { text-align: right; }
+
+/* Arabic header, side menu and footer (/ar/ pages): right to left, the menu opens from the right */
+.chrome-ar { --font-serif: 'Noto Naskh Arabic', serif; --font-sans: 'IBM Plex Sans Arabic', sans-serif; font-family: var(--font-sans); }
+.chrome-ar, .chrome-ar * { letter-spacing: 0 !important; }
+.chrome-ar .sweeping-link { background-position: right bottom; }
+.nav-drawer.chrome-ar { left: auto; right: 12px; transform: translateX(calc(100% + 24px)); }
+.nav-drawer.chrome-ar.open { transform: translateX(0); }
+.chrome-ar .drawer-cat-btn:hover, .chrome-ar .subpanel-link:hover, .chrome-ar .subpanel-link:focus-visible { transform: translateX(-3px); }
+.nav-subpanel.chrome-ar { left: auto; right: calc(12px + min(370px, calc(100vw - 24px)) + 10px); transform: translateX(24px); }
+.nav-subpanel.chrome-ar.open { transform: translateX(0); }
+.chrome-ar .subpanel-link { text-align: right; }
+.chrome-ar .subpanel-back svg { transform: scaleX(-1); }
+@media (min-width: 861px) { .nav-subpanel.chrome-ar .subpanel-grid { padding-right: 32px !important; padding-left: 2px !important; } }
+@media (max-width: 860px) {
+  .nav-subpanel.chrome-ar { right: 12px; transform: translateX(-24px); }
+  .nav-subpanel.chrome-ar.open { transform: translateX(0); }
+}

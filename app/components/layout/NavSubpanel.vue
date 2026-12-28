@@ -4,33 +4,34 @@
   <aside
     ref="panelEl"
     class="nav-subpanel"
-    :class="{ open: !!menu, 'photos-fill': fill, 'photos-compact': compact }"
+    :class="{ open: !!menu, 'photos-fill': fill, 'photos-compact': compact, 'chrome-ar': isAr }"
+    :dir="isAr ? 'rtl' : undefined" :lang="isAr ? 'ar' : 'en'"
     :style="panelStyle"
     role="dialog"
     aria-modal="false"
-    :aria-label="menu ? menu.title + ' treatments' : 'Treatments'"
+    :aria-label="menu ? tr(menu.title) : 'Treatments'"
     :aria-hidden="String(!menu)"
   >
     <div class="subpanel-top">
-      <button class="drawer-close-btn subpanel-back" aria-label="Back to menu" @click="emit('close')">
+      <button class="drawer-close-btn subpanel-back" :aria-label="tr('Back to menu')" @click="emit('close')">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 1L3 7l6 6" /></svg>
-        <span>Back</span>
+        <span>{{ tr('Back') }}</span>
       </button>
     </div>
 
     <div v-if="menu" ref="gridEl" class="subpanel-grid" :style="gridStyle">
       <div ref="listColEl" class="subpanel-list-col">
-        <p class="eyebrow dark subpanel-eyebrow">{{ menu.eyebrow || 'DENTISTRY & IMPLANTS' }}</p>
-        <h2 class="subpanel-title">{{ menu.title }}</h2>
+        <p class="eyebrow dark subpanel-eyebrow">{{ tr(menu.eyebrow || 'DENTISTRY & IMPLANTS') }}</p>
+        <h2 class="subpanel-title">{{ tr(menu.title) }}</h2>
         <ul class="subpanel-list">
           <li v-for="(label, i) in menu.items" :key="label" :style="{ '--i': i }">
             <NuxtLink :to="menu.anchors[label] || menu.page" class="subpanel-link" @click="emit('navigate')">
-              <span>{{ label }}</span>
+              <span>{{ itemText(label) }}</span>
               <span aria-hidden="true">&rsaquo;</span>
             </NuxtLink>
           </li>
         </ul>
-        <NuxtLink :to="menu.page" class="sweeping-link dark subpanel-all" @click="emit('navigate')">Discover {{ menu.title }}</NuxtLink>
+        <NuxtLink :to="menu.page" class="sweeping-link dark subpanel-all" @click="emit('navigate')">{{ tr('Discover') }} {{ tr(menu.title) }}</NuxtLink>
       </div>
 
       <div ref="mediaEl" class="subpanel-media-col" :style="{ marginTop: mediaTop + 'px' }">
@@ -41,9 +42,9 @@
           class="subpanel-feature"
           @click="emit('navigate')"
         >
-          <div class="subpanel-feature-img"><img :src="f.image" :alt="f.title" /></div>
-          <p class="subpanel-feature-title">{{ f.title }}</p>
-          <p class="subpanel-feature-caption">{{ f.caption }}</p>
+          <div class="subpanel-feature-img"><img :src="f.image" :alt="tr(f.title)" /></div>
+          <p class="subpanel-feature-title">{{ tr(f.title) }}</p>
+          <p class="subpanel-feature-caption">{{ tr(f.caption) }}</p>
         </NuxtLink>
       </div>
     </div>
@@ -59,6 +60,13 @@ const emit = defineEmits(['close', 'navigate'])
 // Advanced Implantology also lists treatments published in the admin panel.
 // The hardcoded items stay, and are all that shows if the server cannot be reached.
 const published = ref([])
+const { isAr, tr } = useArabicChrome()
+
+// Admin treatments carry their own Arabic name.
+function itemText(label) {
+  const t = isAr.value && published.value.find((p) => p.name === label)
+  return (t && t.name_ar) || tr(label)
+}
 
 // Loaded as soon as the website opens, so the list is ready before the menu is.
 // Opening the menu checks again, keeping what is shown until the answer arrives.

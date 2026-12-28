@@ -2,11 +2,11 @@
      variant="home": transparent over the hero, solid once scrolled. It never hides.
      variant="page": always solid, with Doctors and Book links. -->
 <template>
-  <header id="site-header" class="site-header" :class="stateClass" role="banner">
+  <header id="site-header" class="site-header" :class="[stateClass, { 'chrome-ar': isAr }]" :dir="isAr ? 'rtl' : undefined" :lang="isAr ? 'ar' : 'en'" role="banner">
     <div class="header-inner">
       <button
         class="header-icon-btn menu-btn"
-        aria-label="Open navigation menu"
+        :aria-label="tr('Open navigation menu')"
         :aria-expanded="String(ui.navOpen.value)"
         aria-controls="nav-drawer"
         @click="ui.navOpen.value = true"
@@ -37,9 +37,9 @@
       </div>
 
       <div v-else class="header-utilities">
-        <NuxtLink to="/doctors" class="sweeping-link dark ai-head-link" style="font-size:0.75rem; margin-right:10px;">Doctors</NuxtLink>
-        <NuxtLink to="/doctors" class="sweeping-link dark ai-head-link" style="font-size:0.75rem;">Book</NuxtLink>
-        <NuxtLink to="/contact" class="sweeping-link dark ai-head-link contact-head-link" style="font-size:0.75rem; margin-left:10px;">Contact</NuxtLink>
+        <NuxtLink to="/doctors" class="sweeping-link dark ai-head-link" style="font-size:0.75rem; margin-inline-end:10px;">{{ tr('Doctors') }}</NuxtLink>
+        <NuxtLink to="/doctors" class="sweeping-link dark ai-head-link" style="font-size:0.75rem;">{{ tr('Book') }}</NuxtLink>
+        <NuxtLink to="/contact" class="sweeping-link dark ai-head-link contact-head-link" style="font-size:0.75rem; margin-inline-start:10px;">{{ tr('Contact') }}</NuxtLink>
       </div>
     </div>
   </header>
@@ -51,6 +51,7 @@ const props = defineProps({
 })
 
 const ui = useUi()
+const { isAr, tr } = useArabicChrome()
 const atTop = ref(true)
 
 // The header (with the menu button) never hides. On the home page it is transparent
