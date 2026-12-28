@@ -82,6 +82,13 @@ export async function getDoctorList(lang) {
   }
 }
 
+// One doctor, asked for by name. A doctor the admin does not have (or has hidden) is not found;
+// the sample list answers only when Laravel cannot be reached.
 export async function getDoctorBySlug(slug) {
-  return (await getDoctorList()).find((d) => d.id === slug) || null
+  try {
+    const { data } = await laravelGet(`/doctors/${encodeURIComponent(slug)}`, 5000)
+    return merge(data, 0)
+  } catch (error) {
+    return error?.response?.status === 404 ? null : findDoctor(slug)
+  }
 }
