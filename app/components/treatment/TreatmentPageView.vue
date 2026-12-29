@@ -10,12 +10,7 @@
       :subtitle="t.subtitle"
       :label="t.name"
       :facts="t.facts"
-    >
-      <p v-if="t.hasArabic" class="di-lang">
-        <NuxtLink v-if="lang === 'ar'" :to="`/${slug}`" lang="en" class="sweeping-link dark">English</NuxtLink>
-        <NuxtLink v-else :to="`/ar/${slug}`" lang="ar" class="sweeping-link dark">العربية</NuxtLink>
-      </p>
-    </PageHero>
+    />
     <TreatmentOverview v-if="t.overview" v-bind="t.overview" :show-procedure-link="!!t.procedure?.steps?.length" />
 
     <TreatmentChecklist

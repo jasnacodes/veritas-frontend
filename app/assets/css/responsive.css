@@ -1187,7 +1187,6 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .ai-swipe-nav button:disabled { opacity: 0.3; cursor: default; }
 
 /* ---- Arabic treatment pages (/ar/...). Nothing here affects the English pages. ---- */
-.di-lang { margin-top: 18px; }
 .di-ar { --font-serif: 'Noto Naskh Arabic', serif; --font-sans: 'IBM Plex Sans Arabic', sans-serif; font-family: var(--font-sans); }
 .di-ar, .di-ar * { letter-spacing: 0 !important; }   /* spacing breaks the joined Arabic letters */
 .ai-page .di-ar .ai-list li { padding-left: 0; padding-right: 18px; }
