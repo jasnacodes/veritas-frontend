@@ -5,7 +5,9 @@
     <SiteHeader :variant="route.meta.headerVariant || 'page'" />
 
     <div class="drawer-backdrop" :class="{ open: ui.navOpen.value || !!ui.panel.value }" aria-hidden="true" @click="ui.closeAll()" />
-    <NavDrawer />
+    <!-- The Arabic menu sits on the right, the English one on the left. A new one is built when the
+         language changes, so the closed menu does not slide across the screen to its new side. -->
+    <NavDrawer :key="isAr ? 'ar' : 'en'" />
     <UtilityDrawer />
     <TreatmentModal />
 
@@ -19,6 +21,7 @@
 <script setup>
 const route = useRoute()
 const ui = useUi()
+const { isAr } = useArabicChrome()
 
 useHead({
   bodyAttrs: {
