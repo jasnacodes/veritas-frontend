@@ -4,11 +4,8 @@
 const BUILT_IN = [
   { slug: 'aesthetic-dentistry', name: 'Aesthetic Dentistry', image: '/assets/veritas-smile-closeup.jpg', alt: 'Aesthetic Dentistry — Ultra-Thin Porcelain Veneers and Smile Design' },
   { slug: 'advanced-implantology', name: 'Advanced Implantology', image: '/assets/implant-model-consult.jpg', alt: 'Advanced Implantology — dentist explaining a dental implant model' },
-  { slug: 'advanced-medical-aesthetics', name: 'Medical Aesthetics', image: '/assets/veritas-smile-portrait.jpg', alt: 'Medical Aesthetics — Cellular Dermatology and Facial Harmonization' }
+  { slug: 'medical-aesthetics', name: 'Medical Aesthetics', image: '/assets/veritas-smile-portrait.jpg', alt: 'Medical Aesthetics — Cellular Dermatology and Facial Harmonization' }
 ]
-
-// Where the website's page address differs from the category's name in the admin
-const PAGES = { 'advanced-medical-aesthetics': 'medical-aesthetics' }
 
 export default defineEventHandler(async () => {
   let categories = BUILT_IN
@@ -28,7 +25,7 @@ export default defineEventHandler(async () => {
   return {
     data: categories.map(({ slug, name, image, alt }) => {
       const fallback = (BUILT_IN.find((card) => card.slug === slug) || BUILT_IN[0]).image
-      return { page: PAGES[slug] || slug, name, image: image || fallback, fallback, alt }
+      return { page: slug, name, image: image || fallback, fallback, alt }
     })
   }
 })

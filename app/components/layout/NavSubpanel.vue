@@ -59,7 +59,7 @@ const emit = defineEmits(['close', 'navigate'])
 
 // These categories also list treatments published in the admin panel.
 // The hardcoded items stay, and are all that shows if the server cannot be reached.
-const ADMIN_MENUS = ['advanced-implantology', 'aesthetic-dentistry','advanced-medical-aesthetics', 'plastic-surgery', 'skin-treatments', 'weight-loss']
+const ADMIN_MENUS = ['advanced-implantology', 'aesthetic-dentistry', 'medical-aesthetics', 'plastic-surgery', 'skin-treatments', 'weight-loss']
 const published = ref({})
 const { isAr, tr } = useArabicChrome()
 
