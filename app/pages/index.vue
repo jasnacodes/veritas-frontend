@@ -224,126 +224,26 @@
     </section>
 
     <!-- Medical Board & 10 Specialists Horizontal Carousel (Dior Beauty Style, Directly Below Video) -->
-    <section id="specialists" class="dior-carousel-section" aria-label="Our Medical Board — 10 Specialists">
+    <section id="specialists" class="dior-carousel-section" :aria-label="`Our Medical Board — ${doctors.length} Specialists`">
       <div class="dior-carousel-layout">
         <div class="dior-carousel-intro">
           <p class="eyebrow dark" style="margin-bottom:10px;">MEDICAL BOARD</p>
           <h2 class="dior-carousel-heading">Trusted care in every detail</h2>
           <p class="dior-carousel-copy">
-            Ten Dutch and international specialists across Implantology, Aesthetic Dentistry, Oral Surgery, and Clinical Dermatology—each wearing the Veritas standard of precision and personalised care.
+            {{ countWord }} Dutch and international specialists across Implantology, Aesthetic Dentistry, Oral Surgery, and Clinical Dermatology—each wearing the Veritas standard of precision and personalised care.
           </p>
-          <NuxtLink to="/doctors" class="sweeping-link dark">View All 10 Specialists</NuxtLink>
+          <NuxtLink to="/doctors" class="sweeping-link dark">View All {{ doctors.length }} Specialists</NuxtLink>
         </div>
 
         <div class="dior-carousel-track-wrap">
           <div class="dior-carousel-track" id="doctors-carousel-track">
-            <!-- 1 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-rawa" @click="ui.openTreatment('dr-rawa')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-01</span></div>
-              <SitePhoto src="/assets/dr-rawa-taher.jpg" alt="Dr. Rawa Taher" loading="lazy" />
+            <article v-for="(doctor, i) in doctors" :key="doctor.id" class="doctor-carousel-card" :data-treatment-id="doctor.id" @click="openDoctor(doctor)">
+              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-{{ String(i + 1).padStart(2, '0') }}</span></div>
+              <SitePhoto :src="broken[doctor.id] ? doctor.fallback : doctor.image" :alt="doctor.alt" loading="lazy" @error="broken[doctor.id] = true" />
               <div class="card-scrim"></div>
               <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Rawa Taher</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">Founder · Aesthetic &amp; Implant Care</p>
-                <span class="sweeping-link light">Discover</span>
-              </div>
-            </article>
-            <!-- 2 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-hendrik" @click="ui.openTreatment('dr-hendrik')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-02</span></div>
-              <SitePhoto src="/assets/doctors/dr-hendrik.jpg" alt="Dr. Hendrik van der Berg, DDS" loading="lazy" />
-              <div class="card-scrim"></div>
-              <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Hendrik van der Berg</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">Dutch Implantologist</p>
-                <span class="sweeping-link light">Discover</span>
-              </div>
-            </article>
-            <!-- 3 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-camille" @click="ui.openTreatment('dr-camille')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-03</span></div>
-              <SitePhoto src="/assets/doctors/dr-camille.jpg" alt="Dr. Camille Laurent, DDS" loading="lazy" />
-              <div class="card-scrim"></div>
-              <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Camille Laurent</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">Porcelain Veneers &amp; Smile Design</p>
-                <span class="sweeping-link light">Discover</span>
-              </div>
-            </article>
-            <!-- 4 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-nadia" @click="ui.openTreatment('dr-nadia')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-04</span></div>
-              <SitePhoto src="/assets/doctors/dr-nadia.jpg" alt="Dr. Nadia Al-Mansoor, MD" loading="lazy" />
-              <div class="card-scrim"></div>
-              <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Nadia Al-Mansoor</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">Consultant Dermatologist</p>
-                <span class="sweeping-link light">Discover</span>
-              </div>
-            </article>
-            <!-- 5 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-pieter" @click="ui.openTreatment('dr-pieter')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-05</span></div>
-              <SitePhoto src="/assets/doctors/dr-pieter.jpg" alt="Dr. Pieter De Vries, DDS" loading="lazy" />
-              <div class="card-scrim"></div>
-              <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Pieter De Vries</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">Orthodontics &amp; Endodontics</p>
-                <span class="sweeping-link light">Discover</span>
-              </div>
-            </article>
-            <!-- 6 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-elena" @click="ui.openTreatment('dr-elena')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-06</span></div>
-              <SitePhoto src="/assets/doctors/dr-elena.jpg" alt="Dr. Elena Vance, MD" loading="lazy" />
-              <div class="card-scrim"></div>
-              <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Elena Vance, MD</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">Dermatology &amp; Biostimulators</p>
-                <span class="sweeping-link light">Discover</span>
-              </div>
-            </article>
-            <!-- 7 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-tariq" @click="ui.openTreatment('dr-tariq')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-07</span></div>
-              <SitePhoto src="/assets/doctors/dr-tariq.jpg" alt="Dr. Tariq Haddad, DDS" loading="lazy" />
-              <div class="card-scrim"></div>
-              <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Tariq Haddad</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">Micro-Surgical Periodontist</p>
-                <span class="sweeping-link light">Discover</span>
-              </div>
-            </article>
-            <!-- 8 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-lucas" @click="ui.openTreatment('dr-lucas')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-08</span></div>
-              <SitePhoto src="/assets/doctors/dr-lucas.jpg" alt="Dr. Lucas Vermeer, DDS" loading="lazy" />
-              <div class="card-scrim"></div>
-              <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Lucas Vermeer</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">3D Smile Architecture</p>
-                <span class="sweeping-link light">Discover</span>
-              </div>
-            </article>
-            <!-- 9 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-omar" @click="ui.openTreatment('dr-omar')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-09</span></div>
-              <SitePhoto src="/assets/doctors/dr-omar.jpg" alt="Dr. Omar Al-Farsi, MD" loading="lazy" />
-              <div class="card-scrim"></div>
-              <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Omar Al-Farsi</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">VISIA &amp; Laser Dermatology</p>
-                <span class="sweeping-link light">Discover</span>
-              </div>
-            </article>
-            <!-- 10 -->
-            <article class="doctor-carousel-card" data-treatment-id="dr-claire" @click="ui.openTreatment('dr-claire')">
-              <div class="doctor-uniform-badge"><img src="/assets/veritas-logo.png" alt="" /><span>ID · VP-10</span></div>
-              <SitePhoto src="/assets/doctors/dr-claire.jpg" alt="Dr. Claire Moreau, DDS" loading="lazy" />
-              <div class="card-scrim"></div>
-              <div class="card-overlay-bottom">
-                <h3 class="card-label-title" style="font-size:1.25rem;">Dr. Claire Moreau</h3>
-                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">Restorative &amp; Family Dentistry</p>
+                <h3 class="card-label-title" style="font-size:1.25rem;">{{ doctor.name }}</h3>
+                <p style="color:#E5DFD7; font-size:0.72rem; margin-bottom:8px;">{{ doctor.role }}</p>
                 <span class="sweeping-link light">Discover</span>
               </div>
             </article>
@@ -466,12 +366,21 @@ useHomeEffects()
 // The three category cards, edited in the admin under Treatment categories
 const { data: categories } = await useAsyncData('home-categories', () => $fetch('/api/v1/treatment-categories').then((r) => r.data))
 
+// The doctor cards, edited in the admin under Doctors
+const { data: doctors } = await useAsyncData('home-doctors', () => $fetch('/api/v1/home-doctors').then((r) => r.data))
+
+// The count in the section text follows the doctors shown, written as a word up to twenty
+const WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty']
+const countWord = computed(() => WORDS[doctors.value.length - 1] || doctors.value.length)
+
+const openDoctor = (doctor) => (doctor.profile ? ui.openTreatment(doctor.id) : navigateTo(`/book?doctor=${doctor.id}`))
+
 // A card whose photo cannot be loaded shows the built-in one instead
 const broken = reactive({})
 onMounted(() => {
   // A photo may already have failed before the page was ready to notice
-  for (const img of document.querySelectorAll('.split-feature-section .editorial-card img')) {
-    if (img.complete && !img.naturalWidth) broken[img.closest('.editorial-card').dataset.treatmentId] = true
+  for (const img of document.querySelectorAll('.split-feature-section .editorial-card img, .doctor-carousel-card .site-photo img')) {
+    if (img.complete && !img.naturalWidth) broken[img.closest('[data-treatment-id]').dataset.treatmentId] = true
   }
 })
 </script>
