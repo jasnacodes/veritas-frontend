@@ -57,43 +57,43 @@ import { submenus } from '#shared/data/navigation'
 const props = defineProps({ menuKey: { type: String, default: null } })
 const emit = defineEmits(['close', 'navigate'])
 
-// Advanced Implantology also lists treatments published in the admin panel.
+// These categories also list treatments published in the admin panel.
 // The hardcoded items stay, and are all that shows if the server cannot be reached.
-const published = ref([])
+const ADMIN_MENUS = ['advanced-implantology', 'aesthetic-dentistry','advanced-medical-aesthetics', 'plastic-surgery', 'skin-treatments', 'weight-loss']
+const published = ref({})
 const { isAr, tr } = useArabicChrome()
 
 // Admin treatments carry their own Arabic name.
 function itemText(label) {
-  const t = isAr.value && published.value.find((p) => p.name === label)
+  const t = isAr.value && Object.values(published.value).flat().find((p) => p.name === label)
   return (t && t.name_ar) || tr(label)
 }
 
 // Loaded as soon as the website opens, so the list is ready before the menu is.
 // Opening the menu checks again, keeping what is shown until the answer arrives.
-async function loadPublished() {
+async function loadPublished(key) {
+  if (!ADMIN_MENUS.includes(key)) return
   try {
-    published.value = await $fetch('/api/v1/treatment-menu/advanced-implantology')
+    published.value[key] = await $fetch(`/api/v1/treatment-menu/${key}`)
   } catch {
     // Keep the last list; the hardcoded items always show.
   }
 }
 
-onMounted(loadPublished)
-watch(() => props.menuKey, (key) => {
-  if (key === 'advanced-implantology') loadPublished()
-})
+onMounted(() => ADMIN_MENUS.forEach(loadPublished))
+watch(() => props.menuKey, loadPublished)
 
 const menu = computed(() => {
   const base = props.menuKey ? submenus[props.menuKey] : null
-  if (props.menuKey !== 'advanced-implantology') return base
+  if (!ADMIN_MENUS.includes(props.menuKey)) return base
 
   const items = [...base.items]
   const anchors = { ...base.anchors }
-  for (const t of published.value) {
+  for (const t of published.value[props.menuKey] || []) {
     // Skip treatments that already have their own link, e.g. /dental-implants
     if (items.includes(t.name) || Object.values(anchors).includes(`/${t.slug}`)) continue
     items.push(t.name)
-    anchors[t.name] = `/testtemplate/${t.slug}`
+    anchors[t.name] = `/${t.slug}`
   }
   return { ...base, items, anchors }
 })
