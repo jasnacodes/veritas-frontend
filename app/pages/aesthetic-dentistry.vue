@@ -27,20 +27,7 @@
         <h2 class="section-heading-serif">Available treatment options</h2>
         <p class="ai-intro ai-note">Only treatments offered at Veritas Clinic are listed. [Confirm list with the clinic.]</p>
       </div>
-      <div class="ai-products ai-products-over">
-        <article class="ai-product" id="porcelain-veneers">
-          <div class="editorial-card ai-portrait"><img src="/assets/implantology/scene-dental-suite.jpg" alt="Dentist matching the tooth shade for porcelain veneers" style="object-position:22% center" /><div class="card-scrim"></div>
-            <div class="product-over-text"><p class="ai-product-eyebrow">Veneers / Porcelain</p><h3 class="ai-product-title">Porcelain Veneers</h3><NuxtLink to="/porcelain-veneers" class="sweeping-link light">Explore more</NuxtLink></div></div>
-        </article>
-        <article class="ai-product" id="teeth-whitening">
-          <div class="editorial-card ai-portrait"><img src="/assets/dental-couture.jpg" alt="Bright, natural smile after teeth whitening" /><div class="card-scrim"></div>
-            <div class="product-over-text"><p class="ai-product-eyebrow">Whitening / Brightening</p><h3 class="ai-product-title">Teeth Whitening</h3><a href="#book" class="sweeping-link light">Explore more</a></div></div>
-        </article>
-        <article class="ai-product" id="clear-aligners">
-          <div class="editorial-card ai-portrait"><img src="/assets/smile-design.jpg" alt="Digital smile design for clear aligners" style="object-position:center" /><div class="card-scrim"></div>
-            <div class="product-over-text"><p class="ai-product-eyebrow">Alignment / Orthodontics</p><h3 class="ai-product-title">Clear Aligners</h3><a href="#book" class="sweeping-link light">Explore more</a></div></div>
-        </article>
-      </div>
+      <TreatmentRow category="aesthetic-dentistry" :defaults="CARDS" fallback-image="/assets/dental-couture.jpg" />
     </section>
 
     <section id="suitability" class="ai-push ai-push-reverse ai-section ai-push-16x10">
@@ -163,6 +150,13 @@
 
 <script setup>
 definePageMeta({'bodyClass': 'ai-page'})
+
+// What the website adds to each treatment card. Names and order come from the admin.
+const CARDS = {
+  'porcelain-veneers': { eyebrow: 'Veneers / Porcelain', title: 'Porcelain Veneers', to: '/porcelain-veneers', image: '/assets/implantology/scene-dental-suite.jpg', position: '22% center', alt: 'Dentist matching the tooth shade for porcelain veneers' },
+  'teeth-whitening': { eyebrow: 'Whitening / Brightening', title: 'Teeth Whitening', image: '/assets/dental-couture.jpg', alt: 'Bright, natural smile after teeth whitening' },
+  'clear-aligners': { eyebrow: 'Alignment / Orthodontics', title: 'Clear Aligners', image: '/assets/smile-design.jpg', position: 'center', alt: 'Digital smile design for clear aligners' }
+}
 
 useSeoMeta({
   title: "Aesthetic Dentistry — VERITAS POLYCLINIC DUBAI",
