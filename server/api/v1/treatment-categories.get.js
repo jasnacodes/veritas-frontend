@@ -7,7 +7,11 @@ const BUILT_IN = [
   { slug: 'medical-aesthetics', name: 'Medical Aesthetics', image: '/assets/veritas-smile-portrait.jpg', alt: 'Medical Aesthetics — Cellular Dermatology and Facial Harmonization' }
 ]
 
-export default defineEventHandler(async () => {
+// Arabic names of the built-in cards
+const ARABIC = { 'aesthetic-dentistry': 'طب الأسنان التجميلي', 'advanced-implantology': 'زراعة الأسنان المتقدمة', 'medical-aesthetics': 'التجميل الطبي' }
+
+export default defineEventHandler(async (event) => {
+  const arabic = getQuery(event).lang === 'ar'
   let categories = BUILT_IN
   try {
     const { data } = await laravelGet('/treatment-categories', 5000)
@@ -19,6 +23,15 @@ export default defineEventHandler(async () => {
       }
     })
   } catch (error) { /* Laravel unreachable: keep the built-in cards */ }
+
+  if (arabic) {
+    // Names from the admin where "Arabic ready" is on; the cards and their order stay the same
+    const ready = await laravelGet('/treatment-categories?lang=ar', 5000).then((r) => r.data).catch(() => [])
+    categories = categories.map((category) => {
+      const name = ready.find((c) => c.slug === category.slug)?.name || ARABIC[category.slug] || category.name
+      return { ...category, name, alt: name }
+    })
+  }
 
   // fallback = the built-in photo, shown when there is no admin photo or it fails to load.
   // A new category with no built-in photo of its own borrows the first one, so no card is ever empty.

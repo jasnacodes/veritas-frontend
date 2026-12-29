@@ -1,13 +1,13 @@
 <template>
   <!-- 3. 3-Column Core Clinical Categories (Aesthetic Dentistry / Advanced Implantology / Medical Aesthetics) -->
-  <section class="split-feature-section" aria-label="Core Clinical Categories">
+  <section class="split-feature-section" :aria-label="t.categories.label">
     <div class="grid-3-col">
       <article v-for="category in categories" :key="category.page" class="editorial-card portrait-tall" :data-treatment-id="category.page" @click="ui.openTreatment(category.page)">
         <SitePhoto :src="broken[category.page] ? category.fallback : category.image" :alt="category.alt" loading="lazy" @error="broken[category.page] = true" />
         <div class="card-scrim"></div>
         <div class="card-overlay-bottom">
           <h2 class="card-label-title">{{ category.name }}</h2>
-          <span class="sweeping-link light">Explore</span>
+          <span class="sweeping-link light">{{ t.categories.explore }}</span>
         </div>
       </article>
     </div>
@@ -15,6 +15,7 @@
 </template>
 
 <script setup>
+const { t } = useHomeText()
 // The three category cards, edited in the admin under Treatment categories
 const props = defineProps({ categories: { type: Array, required: true } })
 const ui = useUi()

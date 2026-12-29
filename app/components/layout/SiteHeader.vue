@@ -18,7 +18,7 @@
         </svg>
       </button>
 
-      <NuxtLink to="/" class="brand-wordmark" aria-label="Veritas Polyclinic Dubai Home">
+      <NuxtLink :to="isAr ? '/ar' : '/'" class="brand-wordmark" aria-label="Veritas Polyclinic Dubai Home">
         <img :src="variant === 'home' ? '/assets/veritas-logo.svg' : '/assets/veritas-logo.png'" alt="Veritas Polyclinic Dubai" class="brand-logo-img" />
       </NuxtLink>
 

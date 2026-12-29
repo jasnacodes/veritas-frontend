@@ -41,7 +41,7 @@
       <div class="drawer-divider" />
 
       <ul class="drawer-utilities">
-        <li><NuxtLink to="/" class="drawer-util-link drawer-anchor">{{ tr('Home') }}</NuxtLink></li>
+        <li><NuxtLink :to="isAr ? '/ar' : '/'" class="drawer-util-link drawer-anchor">{{ tr('Home') }}</NuxtLink></li>
         <li><NuxtLink to="/interiors" class="drawer-util-link drawer-anchor">{{ tr('Clinical Interiors & Suites') }}</NuxtLink></li>
         <li><NuxtLink to="/journey" class="drawer-util-link drawer-anchor">{{ tr('The Patient Journey') }}</NuxtLink></li>
         <li><NuxtLink :to="isAr ? '/ar/doctors' : '/doctors'" class="drawer-util-link drawer-anchor">{{ tr('Medical Board & Specialists') }}</NuxtLink></li>

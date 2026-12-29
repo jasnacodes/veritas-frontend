@@ -14,11 +14,28 @@ const BUILT_IN = [
   { id: 'dr-claire', image: '/assets/doctors/dr-claire.jpg', alt: 'Dr. Claire Moreau, DDS', name: 'Dr. Claire Moreau', role: 'Restorative & Family Dentistry' }
 ]
 
-export default defineEventHandler(async () => {
-  let cards = BUILT_IN.map((card) => ({ ...card, fallback: card.image, profile: true }))
+// Arabic names and titles of the built-in cards
+const ARABIC = {
+  'dr-rawa': { name: 'د. روا طاهر', role: 'المؤسس · أخصائي زراعة الأسنان' },
+  'dr-hendrik': { name: 'د. هندريك فان دير بيرغ', role: 'أخصائي زراعة الأسنان' },
+  'dr-camille': { name: 'د. كاميل لوران', role: 'طبيب أسنان تجميلي' },
+  'dr-nadia': { name: 'د. نادية المنصور', role: 'طبيب أسنان تجميلي' },
+  'dr-pieter': { name: 'د. بيتر دي فريس', role: 'طبيب أسنان تجميلي' },
+  'dr-elena': { name: 'د. إيلينا فانس', role: 'طبيب تجميل' },
+  'dr-tariq': { name: 'د. طارق حداد', role: 'أخصائي تقويم الأسنان' },
+  'dr-lucas': { name: 'د. لوكاس فيرمير', role: 'طبيب تجميل' },
+  'dr-omar': { name: 'د. عمر الفارسي', role: 'طبيب جلدية' },
+  'dr-claire': { name: 'د. كلير مورو', role: 'طبيب جلدية' }
+}
+
+export default defineEventHandler(async (event) => {
+  const arabic = getQuery(event).lang === 'ar'
+  const builtIn = BUILT_IN.map((card) => (arabic ? { ...card, ...ARABIC[card.id], alt: ARABIC[card.id].name } : card))
+  let cards = builtIn.map((card) => ({ ...card, fallback: card.image, profile: true }))
 
   try {
-    const { data } = await laravelGet('/doctors', 5000)
+    // Laravel gives Arabic for doctors marked "Arabic ready", English for the others
+    const { data } = await laravelGet(arabic ? '/doctors?lang=ar' : '/doctors', 5000)
     const position = (id) => {
       const i = BUILT_IN.findIndex((card) => card.id === id)
       return i < 0 ? BUILT_IN.length : i
@@ -28,7 +45,7 @@ export default defineEventHandler(async () => {
       cards = [...data]
         .sort((a, b) => position(a.id) - position(b.id))
         .map((doctor) => {
-          const card = BUILT_IN[position(doctor.id)]
+          const card = builtIn[position(doctor.id)]
           const fallback = card?.image || '/assets/veritas-logo.png'
           return {
             id: doctor.id,
@@ -36,7 +53,7 @@ export default defineEventHandler(async () => {
             role: doctor.role || card?.role || doctor.specialty,
             image: doctor.image || fallback,
             fallback,
-            alt: card?.alt || doctor.name,
+            alt: arabic ? doctor.name : card?.alt || doctor.name,
             // Only the doctors the website knows have a "Discover" popup.
             profile: Boolean(card)
           }

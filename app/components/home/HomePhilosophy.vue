@@ -1,6 +1,6 @@
 <template>
   <!-- 2. Quiet Editorial Pause & Split-Character Animated Copy -->
-  <section class="editorial-pause" aria-label="Veritas Philosophy">
+  <section class="editorial-pause" :aria-label="t.philosophy.label">
     <div class="editorial-pause-inner">
       <div class="atelier-emblem" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1">
@@ -9,9 +9,13 @@
         </svg>
       </div>
       <p class="editorial-sentence split-animate" data-split-text>
-        Dutch excellence in implant, aesthetic dentistry, and regenerative dermatology — where every visit makes your smile stronger.
+        {{ t.philosophy.sentence }}
       </p>
-      <button class="sweeping-link dark" @click="navigateTo('/doctors')">Book Private Consultation</button>
+      <button class="sweeping-link dark" @click="navigateTo(to('/doctors'))">{{ t.philosophy.button }}</button>
     </div>
   </section>
 </template>
+
+<script setup>
+const { t, to } = useHomeText()
+</script>

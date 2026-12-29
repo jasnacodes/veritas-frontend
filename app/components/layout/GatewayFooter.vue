@@ -1,18 +1,19 @@
 <!-- Home page footer: marquee, location, hours, links and social -->
 <template>
-  <footer class="gateway-footer" role="contentinfo" aria-label="Veritas Polyclinic Dubai Footer">
-    <ClinicMarquee />
+  <footer class="gateway-footer" :class="{ 'di-ar': isAr }" :dir="isAr ? 'rtl' : undefined" :lang="isAr ? 'ar' : undefined" role="contentinfo" :aria-label="t.label">
+    <!-- The cards and band are built again when the language changes -->
+    <ClinicMarquee :key="`band-${isAr}`" />
 
     <div class="gateway-footer-inner">
       <!-- 3 Dynamic Interactive Location, Concierge & Clinic Cards -->
       <div class="gateway-footer-grid">
-        <ClinicInfoCards />
+        <ClinicInfoCards :key="`cards-${isAr}`" />
       </div>
 
       <!-- Dynamic Social Media Dock (Instagram, YouTube, LinkedIn, TikTok, Facebook, X) -->
       <div class="social-dock-section">
-        <h3 class="social-dock-title">Connect with Veritas Polyclinic</h3>
-        <div class="social-dock" aria-label="Social Media Links">
+        <h3 class="social-dock-title">{{ t.connect }}</h3>
+        <div class="social-dock" :aria-label="t.social">
           <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
               <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -66,7 +67,7 @@
         <img v-if="isHome" src="/assets/veritas-logo.svg" alt="Veritas Polyclinic Dubai" class="footer-logo-img footer-logo-home" />
         <img v-else src="/assets/veritas-logo.png" alt="Veritas Polyclinic Dubai" class="footer-logo-img" />
         <p class="gateway-legal-note">
-          &copy; 2026 Veritas Polyclinic Dubai · DHA Licensed Clinical Excellence · Body · Mind · Smile
+          {{ t.legal }}
         </p>
       </div>
     </div>
@@ -74,6 +75,11 @@
 </template>
 
 <script setup>
+import english from '#shared/data/home-en'
+import arabic from '#shared/data/home-ar'
+
 const route = useRoute()
-const isHome = computed(() => route.path === '/')
+const isHome = computed(() => route.path === '/' || route.path === '/ar')
+const { isAr } = useArabicChrome()
+const t = computed(() => (isAr.value ? arabic : english).footer)
 </script>

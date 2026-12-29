@@ -3,7 +3,7 @@ import text from '#shared/data/booking-text'
 
 export function useBookingText() {
   const route = useRoute()
-  const isAr = route.path.startsWith('/ar/')
+  const isAr = route.path === '/ar' || route.path.startsWith('/ar/')
   const tx = text[isAr ? 'ar' : 'en']
   // The same address in the current language, e.g. to('/book/details')
   const to = (path) => (isAr ? `/ar${path}` : path)

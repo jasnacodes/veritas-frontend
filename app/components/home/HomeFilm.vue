@@ -1,6 +1,6 @@
 <template>
   <!-- 5. Mid-Page Full-Bleed Storytelling Hero Video (Doctor & Patient Suite Experience) -->
-  <section id="interiors" class="hero-section mid-hero" aria-label="Polyclinic Clinical Suites">
+  <section id="interiors" class="hero-section mid-hero" :aria-label="t.film.label">
     <div class="hero-media-wrap">
       <video
         id="mid-hero-video"
@@ -11,7 +11,7 @@
         loop
         playsinline
         poster="/assets/veritas-consultation.webp"
-        aria-label="Dentist consulting with patient in Veritas Polyclinic suite"
+        :aria-label="t.film.video"
       >
         <source src="/assets/dentist-consultation.mp4" type="video/mp4" />
       </video>
@@ -19,15 +19,15 @@
     </div>
 
     <div class="hero-overlay-content">
-      <p class="eyebrow">ARCHITECTURAL SANCTUARY · DENTAL ROOMS 1 &amp; 2 · ORAL SURGERY</p>
-      <h2 class="hero-title">Designed Around Calm &amp; Precision</h2>
-      <NuxtLink to="/interiors" class="sweeping-link light">Explore Our Interiors</NuxtLink>
+      <p class="eyebrow">{{ t.film.eyebrow }}</p>
+      <h2 class="hero-title">{{ t.film.title }}</h2>
+      <NuxtLink to="/interiors" class="sweeping-link light">{{ t.film.link }}</NuxtLink>
     </div>
 
     <button
       id="mid-motion-btn"
       class="video-control-pill"
-      aria-label="Pause ambient interior motion"
+      :aria-label="t.film.pause"
       aria-pressed="false"
     >
       <span class="pause-bars" aria-hidden="true">
@@ -36,3 +36,7 @@
     </button>
   </section>
 </template>
+
+<script setup>
+const { t } = useHomeText()
+</script>

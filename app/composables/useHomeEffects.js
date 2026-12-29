@@ -17,15 +17,17 @@ export function useHomeEffects() {
       const text = el.textContent.trim()
       el.innerHTML = ''
       let charIndex = 0
+      // Arabic letters join, so Arabic moves word by word
+      const byWord = !!el.closest('[dir="rtl"]')
       text.split(' ').forEach((word, wordIdx, arr) => {
         const wordSpan = document.createElement('span')
         wordSpan.style.display = 'inline-block'
         wordSpan.style.whiteSpace = 'nowrap'
-        ;[...word].forEach((char) => {
+        ;(byWord ? [word] : [...word]).forEach((char) => {
           const span = document.createElement('span')
           span.className = 'split-char'
           span.textContent = char
-          span.style.transitionDelay = `${Math.min(charIndex * 7, 320)}ms`
+          span.style.transitionDelay = `${Math.min(charIndex * (byWord ? 25 : 7), 320)}ms`
           wordSpan.appendChild(span)
           charIndex++
         })
@@ -69,11 +71,13 @@ export function useHomeEffects() {
     const update = () => {
       const max = track.scrollWidth - track.clientWidth
       let page = 1
-      if (max > 0) page = Math.min(totalPages, Math.max(1, Math.round((track.scrollLeft / max) * (totalPages - 1)) + 1))
+      if (max > 0) page = Math.min(totalPages, Math.max(1, Math.round((Math.abs(track.scrollLeft) / max) * (totalPages - 1)) + 1))
       indicator.textContent = `${page} / ${totalPages}`
     }
-    const goPrev = () => track.scrollBy({ left: -656, behavior: 'smooth' })
-    const goNext = () => track.scrollBy({ left: 656, behavior: 'smooth' })
+    // Right to left, the next cards are on the left
+    const step = () => (getComputedStyle(track).direction === 'rtl' ? -656 : 656)
+    const goPrev = () => track.scrollBy({ left: -step(), behavior: 'smooth' })
+    const goNext = () => track.scrollBy({ left: step(), behavior: 'smooth' })
     prev.addEventListener('click', goPrev)
     next.addEventListener('click', goNext)
     track.addEventListener('scroll', update, { passive: true })

@@ -95,6 +95,13 @@ const menu = computed(() => {
     items.push(t.name)
     anchors[t.name] = `/${t.slug}`
   }
+  // On Arabic pages, link to the Arabic version of each treatment that has one
+  if (isAr.value) {
+    const ready = new Set(Object.values(published.value).flat().filter((t) => t.has_arabic).map((t) => `/${t.slug}`))
+    for (const [label, address] of Object.entries(anchors)) {
+      if (ready.has(address)) anchors[label] = `/ar${address}`
+    }
+  }
   return { ...base, items, anchors }
 })
 

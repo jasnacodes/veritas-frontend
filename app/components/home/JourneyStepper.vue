@@ -1,9 +1,9 @@
 <!-- Five-stage patient journey tabs on the home page. -->
 <template>
-  <div class="journey-stepper" role="region" aria-label="Interactive Patient Journey">
+  <div class="journey-stepper" role="region" :aria-label="t.journey.stepper">
     <div class="journey-tabs" role="tablist">
       <button
-        v-for="(s, i) in tabs"
+        v-for="(s, i) in t.journey.tabs"
         :key="s"
         class="journey-tab"
         :class="{ active: active === i }"
@@ -20,15 +20,13 @@
       <p class="journey-detail-eyebrow">{{ stage.eyebrow }}</p>
       <h3 class="journey-detail-title">{{ stage.title }}</h3>
       <p class="journey-detail-copy">{{ stage.copy }}</p>
-      <NuxtLink to="/doctors" class="sweeping-link dark">Begin Your Journey</NuxtLink>
+      <NuxtLink :to="to('/doctors')" class="sweeping-link dark">{{ t.journey.begin }}</NuxtLink>
     </div>
   </div>
 </template>
 
 <script setup>
-import { journeyStages } from '#shared/data/journey'
-
-const tabs = ['Private Arrival', '3D & VISIA Mapping', 'Bespoke Curation', 'Atelier Execution', 'Post-Care Concierge']
+const { t, to } = useHomeText()
 const active = ref(0)
-const stage = computed(() => journeyStages[active.value])
+const stage = computed(() => t.journey.stages[active.value])
 </script>

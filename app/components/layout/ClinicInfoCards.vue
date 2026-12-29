@@ -25,8 +25,8 @@
     <p class="eyebrow dark">{{ tx.universes }}</p>
     <h3 class="footer-card-heading">{{ tx.explore }}</h3>
     <ul class="footer-link-list" style="margin-bottom:14px;">
-      <li><a href="/#signature-curations">{{ tx.linkImplants }}</a></li>
-      <li><a href="/#signature-curations">{{ tx.linkDerma }}</a></li>
+      <li><a :href="`${isAr ? '/ar' : '/'}#signature-curations`">{{ tx.linkImplants }}</a></li>
+      <li><a :href="`${isAr ? '/ar' : '/'}#signature-curations`">{{ tx.linkDerma }}</a></li>
       <li><NuxtLink :to="to('/doctors')">{{ tx.linkDoctors }}</NuxtLink></li>
       <li><NuxtLink to="/journey">{{ tx.linkJourney }}</NuxtLink></li>
     </ul>
@@ -34,5 +34,5 @@
 </template>
 
 <script setup>
-const { tx, to } = useBookingText()
+const { isAr, tx, to } = useBookingText()
 </script>
