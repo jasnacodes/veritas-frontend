@@ -61,29 +61,11 @@
     <!-- 3. 3-Column Core Clinical Categories (Aesthetic Dentistry / Advanced Implantology / Medical Aesthetics) -->
     <section class="split-feature-section" aria-label="Core Clinical Categories">
       <div class="grid-3-col">
-        <article class="editorial-card portrait-tall" data-treatment-id="aesthetic-dentistry" @click="ui.openTreatment('aesthetic-dentistry')">
-          <SitePhoto src="/assets/veritas-smile-closeup.jpg" alt="Aesthetic Dentistry — Ultra-Thin Porcelain Veneers and Smile Design" loading="lazy" />
+        <article v-for="category in categories" :key="category.page" class="editorial-card portrait-tall" :data-treatment-id="category.page" @click="ui.openTreatment(category.page)">
+          <SitePhoto :src="broken[category.page] ? category.fallback : category.image" :alt="category.alt" loading="lazy" @error="broken[category.page] = true" />
           <div class="card-scrim"></div>
           <div class="card-overlay-bottom">
-            <h2 class="card-label-title">Aesthetic Dentistry</h2>
-            <span class="sweeping-link light">Explore</span>
-          </div>
-        </article>
-
-        <article class="editorial-card portrait-tall" data-treatment-id="advanced-implantology" @click="ui.openTreatment('advanced-implantology')">
-          <SitePhoto src="/assets/implant-model-consult.jpg" alt="Advanced Implantology — dentist explaining a dental implant model" loading="lazy" />
-          <div class="card-scrim"></div>
-          <div class="card-overlay-bottom">
-            <h2 class="card-label-title">Advanced Implantology</h2>
-            <span class="sweeping-link light">Explore</span>
-          </div>
-        </article>
-
-        <article class="editorial-card portrait-tall" data-treatment-id="medical-aesthetics" @click="ui.openTreatment('medical-aesthetics')">
-          <SitePhoto src="/assets/veritas-smile-portrait.jpg" alt="Medical Aesthetics — Cellular Dermatology and Facial Harmonization" loading="lazy" />
-          <div class="card-scrim"></div>
-          <div class="card-overlay-bottom">
-            <h2 class="card-label-title">Medical Aesthetics</h2>
+            <h2 class="card-label-title">{{ category.name }}</h2>
             <span class="sweeping-link light">Explore</span>
           </div>
         </article>
@@ -480,4 +462,16 @@ const ui = useUi()
 
 // Home page motion: split text, mini reels, doctor carousel, video pause buttons
 useHomeEffects()
+
+// The three category cards, edited in the admin under Treatment categories
+const { data: categories } = await useAsyncData('home-categories', () => $fetch('/api/v1/treatment-categories').then((r) => r.data))
+
+// A card whose photo cannot be loaded shows the built-in one instead
+const broken = reactive({})
+onMounted(() => {
+  // A photo may already have failed before the page was ready to notice
+  for (const img of document.querySelectorAll('.split-feature-section .editorial-card img')) {
+    if (img.complete && !img.naturalWidth) broken[img.closest('.editorial-card').dataset.treatmentId] = true
+  }
+})
 </script>
