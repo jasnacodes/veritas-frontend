@@ -105,8 +105,9 @@ const menu = computed(() => {
   return { ...base, items, anchors }
 })
 
-// The category page in the menu's language; only Advanced Implantology has an Arabic one so far
-const categoryPage = computed(() => (isAr.value && menu.value?.page === '/advanced-implantology' ? '/ar/advanced-implantology' : menu.value?.page))
+// The category page in the menu's language, for the categories that have an Arabic one
+const ARABIC_PAGES = ['/advanced-implantology', '/aesthetic-dentistry']
+const categoryPage = computed(() => (isAr.value && ARABIC_PAGES.includes(menu.value?.page) ? `/ar${menu.value.page}` : menu.value?.page))
 
 const panelEl = ref(null)
 const gridEl = ref(null)
