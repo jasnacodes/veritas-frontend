@@ -11,7 +11,7 @@ export function useApi() {
     getDoctor: (slug, lang) => request(`/doctors/${slug}`, { query: lang === 'ar' ? { lang } : {} }).then((r) => r.data),
     getSlots: (slug, date) => request(`/doctors/${slug}/slots`, { query: { date } }).then((r) => r.data),
     sendCode: (body) => request('/otp/send', { method: 'POST', body }).then((r) => r.data),
-    resendCode: (email) => request('/otp/resend', { method: 'POST', body: { email } }).then((r) => r.data),
+    resendCode: (email, lang) => request('/otp/resend', { method: 'POST', body: { email, lang } }).then((r) => r.data),
     verifyCode: (body) => request('/otp/verify', { method: 'POST', body }).then((r) => r.data)
   }
 }

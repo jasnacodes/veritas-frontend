@@ -125,15 +125,10 @@ const { data: doctor } = await useAsyncData(
 if (!doctor.value) await navigateTo(to('/doctors'), { replace: true })
 
 const today = dubaiToday()
-const tomorrow = (() => {
-  const d = new Date(today + 'T12:00:00Z')
-  d.setUTCDate(d.getUTCDate() + 1)
-  return d.toISOString().slice(0, 10)
-})()
 
 const form = reactive({ title: 'Mr', first: '', last: '', notes: '' })
 const treatment = ref('')
-const date = ref(tomorrow)
+const date = ref(today)
 const time = ref('')
 const invalid = ref('')
 const error = ref('')

@@ -26,6 +26,7 @@
           <form class="gd-form" novalidate @submit.prevent="verify">
             <OtpInput ref="otpEl" v-model="code" @complete="verify" />
             <p class="gd-error" role="alert">{{ error }}</p>
+            <p v-if="taken" style="text-align:center;"><NuxtLink :to="{ path: to('/book'), query: { doctor: booking.doctor } }" class="sweeping-link dark">{{ tx.changeTime }}</NuxtLink></p>
             <button type="submit" class="gd-btn" :disabled="checking">{{ checking ? tx.checking : tx.verify }}</button>
           </form>
 
@@ -37,7 +38,7 @@
             </p>
             <NuxtLink :to="to('/book/details')" class="sweeping-link dark">{{ tx.changeEmail }}</NuxtLink>
           </div>
-          <p v-if="!usingLaravel" class="vf-demo">{{ tx.demo }}</p>
+          <p v-if="booking.guest?.sample" class="vf-demo">{{ tx.demo }}</p>
         </div>
 
       </div>
@@ -51,7 +52,6 @@ const { isAr, lang, tx, to } = useBookingPage()
 useSeoMeta({ title: tx.verifyMeta, robots: 'noindex' })
 
 const api = useApi()
-const usingLaravel = !!useRuntimeConfig().public.apiBase
 const { booking: state, load, clear, hasAppointment } = useBooking()
 const booking = ref({ ...state.value })
 
@@ -63,6 +63,7 @@ const refCode = ref('')
 const otpEl = ref(null)
 const wait = ref(0)
 const resent = ref(false)
+const taken = ref(false)
 let tick = null
 
 const email = computed(() => booking.value.guest?.email || '')
@@ -95,17 +96,18 @@ onBeforeUnmount(() => clearInterval(tick))
 async function resend() {
   error.value = ''
   try {
-    await api.resendCode(email.value)
+    await api.resendCode(email.value, lang)
     resent.value = true
     startWait()
   } catch (err) {
-    error.value = isAr ? tx.errGeneric : apiErrorMessage(err)
+    error.value = apiErrorMessage(err, tx.errGeneric)
   }
 }
 
 async function verify() {
   if (checking.value) return
   error.value = ''
+  taken.value = false
   if (code.value.length < 6) {
     error.value = tx.errDigits
     otpEl.value?.focusFirstEmpty()
@@ -114,12 +116,14 @@ async function verify() {
   checking.value = true
   try {
     const b = booking.value
-    const result = await api.verifyCode({ code: code.value, ...b.guest, doctor: b.doctor, treatment: b.treatment, date: b.date, time: b.time })
+    const result = await api.verifyCode({ code: code.value, ...b.guest, lang, doctor: b.doctor, treatment: b.treatment, date: b.date, time: b.time })
     refCode.value = result.ref_code
     window.scrollTo({ top: 0, behavior: 'smooth' })
     clear() // booking finished: forget it in this tab
   } catch (err) {
-    error.value = isAr ? tx.errCode : apiErrorMessage(err, tx.errCode)
+    // 409: someone else booked this time meanwhile, so offer to choose another
+    taken.value = err?.statusCode === 409
+    error.value = apiErrorMessage(err, tx.errCode)
   } finally {
     checking.value = false
   }
