@@ -1195,6 +1195,7 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .di-ar .ai-faq summary::after { right: auto; left: 4px; }
 .di-ar .ai-faq details p { padding-right: 0; padding-left: 36px; }
 .di-ar .ai-cta-contact { text-align: right; }
+.ai-page .di-ar .ai-timeline > div { text-align: right; }
 
 /* Arabic header, side menu and footer (/ar/ pages): right to left, the menu opens from the right */
 .chrome-ar { --font-serif: 'Noto Naskh Arabic', serif; --font-sans: 'IBM Plex Sans Arabic', sans-serif; font-family: var(--font-sans); }

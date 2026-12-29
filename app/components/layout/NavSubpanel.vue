@@ -31,14 +31,14 @@
             </NuxtLink>
           </li>
         </ul>
-        <NuxtLink :to="menu.page" class="sweeping-link dark subpanel-all" @click="emit('navigate')">{{ tr('Discover') }} {{ tr(menu.title) }}</NuxtLink>
+        <NuxtLink :to="categoryPage" class="sweeping-link dark subpanel-all" @click="emit('navigate')">{{ tr('Discover') }} {{ tr(menu.title) }}</NuxtLink>
       </div>
 
       <div ref="mediaEl" class="subpanel-media-col" :style="{ marginTop: mediaTop + 'px' }">
         <NuxtLink
           v-for="f in menu.features"
           :key="f.title"
-          :to="menu.page"
+          :to="categoryPage"
           class="subpanel-feature"
           @click="emit('navigate')"
         >
@@ -104,6 +104,9 @@ const menu = computed(() => {
   }
   return { ...base, items, anchors }
 })
+
+// The category page in the menu's language; only Advanced Implantology has an Arabic one so far
+const categoryPage = computed(() => (isAr.value && menu.value?.page === '/advanced-implantology' ? '/ar/advanced-implantology' : menu.value?.page))
 
 const panelEl = ref(null)
 const gridEl = ref(null)

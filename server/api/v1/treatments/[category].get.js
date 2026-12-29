@@ -4,7 +4,8 @@ export default defineEventHandler(async (event) => {
   const category = encodeURIComponent(getRouterParam(event, 'category'))
 
   try {
-    return await laravelGet(`/treatments/${category}`, 3000)
+    const query = getQuery(event).lang === 'ar' ? '?lang=ar' : ''
+    return await laravelGet(`/treatments/${category}${query}`, 3000)
   } catch {
     return []
   }
