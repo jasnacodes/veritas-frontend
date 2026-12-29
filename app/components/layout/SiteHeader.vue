@@ -1,6 +1,7 @@
 <!-- Top header.
      variant="home": transparent over the hero, solid once scrolled. It never hides.
-     variant="page": always solid, with Doctors and Book links. -->
+     variant="page": always solid.
+     Both have the Doctors, Book and Contact links. -->
 <template>
   <header id="site-header" class="site-header" :class="[stateClass, { 'chrome-ar': isAr }]" :dir="isAr ? 'rtl' : undefined" :lang="isAr ? 'ar' : 'en'" role="banner">
     <div class="header-inner">
@@ -21,22 +22,7 @@
         <img :src="variant === 'home' ? '/assets/veritas-logo.svg' : '/assets/veritas-logo.png'" alt="Veritas Polyclinic Dubai" class="brand-logo-img" />
       </NuxtLink>
 
-      <div v-if="variant === 'home'" class="header-utilities">
-        <button class="header-icon-btn" aria-label="Search treatments and specialists" @click="ui.openPanel('search')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35">
-            <circle cx="11" cy="11" r="7.5" />
-            <path d="M16.5 16.5L21 21" stroke-linecap="round" />
-          </svg>
-        </button>
-        <NuxtLink to="/doctors" class="header-icon-btn" aria-label="Book Appointment" title="Book Appointment">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35">
-            <rect x="3.5" y="4.5" width="17" height="16" rx="2" />
-            <path d="M8 2.5v4M16 2.5v4M3.5 9.5h17" stroke-linecap="round" />
-          </svg>
-        </NuxtLink>
-      </div>
-
-      <div v-else class="header-utilities">
+      <div class="header-utilities">
         <NuxtLink v-if="other" :to="other.to" :lang="other.lang" :aria-label="other.lang === 'ar' ? 'العربية' : 'English'" class="sweeping-link dark ai-head-link lang-head-link" style="font-size:0.75rem; margin-inline-end:10px;">
           <span class="lang-long">{{ other.lang === 'ar' ? 'العربية' : 'English' }}</span>
           <span class="lang-short" aria-hidden="true">{{ other.lang === 'ar' ? 'عربي' : 'EN' }}</span>

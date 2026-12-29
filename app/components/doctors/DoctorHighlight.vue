@@ -17,7 +17,7 @@
         </div>
         <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
           <NuxtLink :to="bookLink" class="dior-btn-primary" style="display:inline-flex; align-items:center;">{{ tx.bookVisit }}</NuxtLink>
-          <NuxtLink to="/doctors" class="sweeping-link dark">{{ tx.meetBoard }}</NuxtLink>
+          <NuxtLink :to="isAr ? '/ar/doctors' : '/doctors'" class="sweeping-link dark">{{ tx.meetBoard }}</NuxtLink>
         </div>
       </div>
     </div>
@@ -38,5 +38,6 @@ const props = defineProps({
   credentials: { type: String, default: '' }
 })
 
-const bookLink = computed(() => (props.doctor ? { path: '/book', query: { doctor: props.doctor } } : '/doctors'))
+const { isAr } = useArabicChrome()
+const bookLink = computed(() => (props.doctor ? { path: isAr.value ? '/ar/book' : '/book', query: { doctor: props.doctor } } : (isAr.value ? '/ar/doctors' : '/doctors')))
 </script>

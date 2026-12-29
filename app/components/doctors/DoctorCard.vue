@@ -10,7 +10,7 @@
       <h2 class="doctor-name">{{ doctor.name }}</h2>
       <p class="doctor-role" style="margin-bottom:10px;">{{ doctor.cardRole }}</p>
       <div class="doctor-card-actions">
-        <NuxtLink :to="{ path: '/book', query: { doctor: doctor.id } }" class="dior-btn-primary doctor-book-btn" @click.stop>{{ tx.book }}</NuxtLink>
+        <NuxtLink :to="{ path: isAr ? '/ar/book' : '/book', query: { doctor: doctor.id } }" class="dior-btn-primary doctor-book-btn" @click.stop>{{ tx.book }}</NuxtLink>
         <button type="button" class="more-info-arrow-btn">{{ tx.moreInfo }} <span class="arrow-icon">{{ isAr ? '←' : '→' }}</span></button>
       </div>
     </div>
@@ -26,7 +26,7 @@
         <div><dt>{{ tx.languages }}</dt><dd>{{ doctor.languages }}</dd></div>
       </dl>
       <div class="modal-actions">
-        <NuxtLink :to="{ path: '/book', query: { doctor: doctor.id } }" class="dior-btn-primary" style="display:inline-flex; align-items:center;">{{ tx.bookWith }} {{ doctor.shortName }}</NuxtLink>
+        <NuxtLink :to="{ path: isAr ? '/ar/book' : '/book', query: { doctor: doctor.id } }" class="dior-btn-primary" style="display:inline-flex; align-items:center;">{{ tx.bookWith }} {{ doctor.shortName }}</NuxtLink>
         <button type="button" class="dior-btn-secondary" @click="emit('close')">{{ tx.close }}</button>
       </div>
     </div>

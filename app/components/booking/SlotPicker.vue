@@ -2,7 +2,7 @@
      so patients never see a time that has just been taken. v-model = chosen time ("14:30"). -->
 <template>
   <div class="slot-grid" :class="{ 'bk-attn-grid': attention }" @click="ripple">
-    <p v-if="pending" class="bk-no-slots">Checking availability…</p>
+    <p v-if="pending" class="bk-no-slots">{{ tx.checkingTimes }}</p>
     <p v-else-if="error" class="bk-no-slots">{{ error }}</p>
     <template v-else>
       <button
@@ -14,9 +14,9 @@
         :disabled="!s.available"
         @click="emit('update:modelValue', s.time)"
       >
-        {{ s.status === 'reserved' ? `${s.time} (Reserved)` : s.time }}
+        {{ s.status === 'reserved' ? `${s.time} (${tx.reserved})` : s.time }}
       </button>
-      <p v-if="!slots.some((s) => s.available)" class="bk-no-slots">No times left on this date. Please choose another day.</p>
+      <p v-if="!slots.some((s) => s.available)" class="bk-no-slots">{{ tx.noTimes }}</p>
     </template>
   </div>
 </template>
@@ -30,6 +30,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:modelValue'])
 const api = useApi()
+const { isAr, tx } = useBookingText()
 
 const slots = ref([])
 const pending = ref(false)
@@ -47,7 +48,7 @@ async function load() {
     }
   } catch (err) {
     slots.value = []
-    error.value = apiErrorMessage(err, 'Could not load times. Please try again.')
+    error.value = isAr ? tx.timesError : apiErrorMessage(err, tx.timesError)
   } finally {
     pending.value = false
   }

@@ -1221,3 +1221,27 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 /* Arabic doctors page: the close button of an open card moves to the left, clear of the right-aligned name */
 .di-ar .doctor-collapse-btn { right: auto; left: 22px; }
 .di-ar .doctor-card { text-align: right; }
+
+/* Arabic booking steps (/ar/book): right to left */
+.di-ar .bk-acc-dots li { padding-left: 0; padding-right: 18px; }
+.di-ar .bk-acc-dots li::before, .di-ar .dior-booking-treatments li::before { left: auto; right: 2px; }
+.di-ar .bk-acc summary::after { margin-right: 0; margin-left: 6px; }
+.di-ar .dior-booking-treatments button { text-align: right; padding-left: 0; padding-right: 18px; }
+.di-ar .dior-booking-treatments button:hover { padding-left: 0; padding-right: 24px; }
+.di-ar .custom-select-option { text-align: right; }
+.di-ar .footer-link-list a { text-align: right; }
+.di-ar .bk-sheet-close { right: auto; left: 12px; }
+.di-ar .dior-underline-field.has-value::before { right: auto; left: 4px; }
+.di-ar .gd-grid:not(.gd-solo) .gd-title, .di-ar .gd-grid:not(.gd-solo) .gd-sub { text-align: right; }
+.di-ar .vf-timer { margin-left: 0; margin-right: 4px; }
+/* Phone numbers and email addresses are typed left to right, but line up with the Arabic labels */
+.di-ar input[type="tel"], .di-ar input[type="email"] { text-align: right; }
+.di-ar input[type="tel"]:not(:placeholder-shown), .di-ar input[type="email"]:not(:placeholder-shown) { direction: ltr; }
+.di-ar input[type="tel"]:placeholder-shown, .di-ar input[type="email"]:placeholder-shown { direction: rtl; }
+/* The date sits under its label, beside the calendar icon; its "filled" dot stays clear of both */
+.di-ar input[type="date"]::-webkit-datetime-edit-fields-wrapper { display: flex; justify-content: flex-end; }
+.di-ar .dior-underline-field:has(input[type="date"])::before { display: none; }
+@media (min-width: 641px) { .di-ar .dior-field-half { padding-right: 0; padding-left: 12px; } }
+
+/* Home header links: white over the top film, like the menu button; dark once the header turns solid */
+.site-header.is-home.at-top .ai-head-link { color: var(--bg-white); background-image: linear-gradient(var(--bg-white), var(--bg-white)); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55); }

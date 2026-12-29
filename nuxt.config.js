@@ -60,6 +60,8 @@ export default defineNuxtConfig({
     // CSR: private steps, no SEO value
     '/book/details': { ssr: false },
     '/book/verify': { ssr: false },
+    '/ar/book/details': { ssr: false },
+    '/ar/book/verify': { ssr: false },
 
     // Old prototype addresses keep working
     '/index.html': { redirect: '/' },

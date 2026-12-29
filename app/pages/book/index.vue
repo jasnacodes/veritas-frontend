@@ -2,16 +2,14 @@
      the reservation form on the right. Proceed to Booking goes to /book/details (email and mobile), then /book/verify confirms the booking.
      /book?doctor=dr-rawa opens it with that doctor chosen. -->
 <template>
-  <main>
-    <section class="subpage-hero white-hero" style="padding: 132px 24px 52px;" aria-label="Book a private consultation">
-      <p class="eyebrow dark">PRIVATE CONSULTATION · VERITAS POLYCLINIC DUBAI</p>
-      <h1 class="subpage-title">Book a Private Consultation</h1>
-      <p class="subpage-subtitle">
-        Select your specialist, check live Dubai suite availability, and reserve your preferred time slot.
-      </p>
+  <main :class="{ 'di-ar': isAr }" :dir="isAr ? 'rtl' : undefined" :lang="lang">
+    <section class="subpage-hero white-hero" style="padding: 132px 24px 52px;" :aria-label="tx.heroTitle">
+      <p class="eyebrow dark">{{ tx.heroEyebrow }}</p>
+      <h1 class="subpage-title">{{ tx.heroTitle }}</h1>
+      <p class="subpage-subtitle">{{ tx.heroSubtitle }}</p>
     </section>
 
-    <section class="dior-booking-page" aria-label="Consultation Reservation Form">
+    <section class="dior-booking-page" :aria-label="tx.formLabel">
       <div v-if="doctor" class="dior-booking-container">
         <SpecialistPanel :doctor="doctor" :summary="summary" :selected="treatment" @pick="treatment = $event" />
 
@@ -22,54 +20,54 @@
           :class="{ 'is-open': sheetOpen }"
           :role="isPhone ? 'dialog' : null"
           :aria-modal="isPhone && sheetOpen ? 'true' : null"
-          aria-label="Reservation details"
+          :aria-label="tx.details"
           @keydown.esc="closeSheet"
         >
-          <button ref="closeBtn" type="button" class="bk-sheet-close" aria-label="Close reservation details" @click="closeSheet">&times;</button>
-          <h2 class="dior-form-heading">Reservation Details</h2>
-          <p class="dior-required-note">*Required fields</p>
+          <button ref="closeBtn" type="button" class="bk-sheet-close" :aria-label="tx.closeDetails" @click="closeSheet">&times;</button>
+          <h2 class="dior-form-heading">{{ tx.details }}</h2>
+          <p class="dior-required-note">{{ tx.required }}</p>
 
           <form id="full-booking-form" novalidate @submit.prevent="submit">
-            <h2 class="dior-form-section-title">Your information</h2>
+            <h2 class="dior-form-section-title">{{ tx.yourInfo }}</h2>
 
             <div class="dior-field-half">
               <div class="dior-underline-field">
-                <label id="booking-title-label">*Title</label>
+                <label id="booking-title-label">{{ tx.title }}</label>
                 <DiorSelect v-model="form.title" :options="titleOptions" labelledby="booking-title-label" />
               </div>
             </div>
 
             <div class="dior-field-row-2">
-              <UnderlineField id="booking-first-input" v-model="form.first" label="*First Name" hide-label placeholder="*First Name" autocomplete="given-name" :maxlength="40" :invalid="invalid === 'first'" :filter="lettersOnly" />
-              <UnderlineField id="booking-last-input" v-model="form.last" label="*Last Name" hide-label placeholder="*Last Name" autocomplete="family-name" :maxlength="40" :invalid="invalid === 'last'" :filter="lettersOnly" />
+              <UnderlineField id="booking-first-input" v-model="form.first" :label="tx.firstName" hide-label :placeholder="tx.firstName" autocomplete="given-name" :maxlength="40" :invalid="invalid === 'first'" :filter="lettersOnly" />
+              <UnderlineField id="booking-last-input" v-model="form.last" :label="tx.lastName" hide-label :placeholder="tx.lastName" autocomplete="family-name" :maxlength="40" :invalid="invalid === 'last'" :filter="lettersOnly" />
             </div>
 
             <div class="dior-field-half">
               <div class="dior-underline-field">
-                <label id="booking-doctor-label">*Specialist</label>
+                <label id="booking-doctor-label">{{ tx.specialist }}</label>
                 <p class="dior-locked-value" aria-labelledby="booking-doctor-label">{{ doctor.name }}</p>
-                <NuxtLink to="/doctors" class="sweeping-link dark dior-change-doctor">Choose a different doctor</NuxtLink>
+                <NuxtLink :to="to('/doctors')" class="sweeping-link dark dior-change-doctor">{{ tx.otherDoctor }}</NuxtLink>
               </div>
             </div>
 
-            <h2 class="dior-form-section-title">Your request &amp; availability</h2>
+            <h2 class="dior-form-section-title">{{ tx.request }}</h2>
 
             <div class="dior-field-half">
               <div class="dior-underline-field" :class="{ 'is-invalid': invalid === 'treatment' }">
-                <label id="booking-treatment-label">*Subject / Clinical Focus</label>
-                <DiorSelect v-model="treatment" :options="treatmentOptions" labelledby="booking-treatment-label" placeholder="Select a treatment" />
+                <label id="booking-treatment-label">{{ tx.focus }}</label>
+                <DiorSelect v-model="treatment" :options="treatmentOptions" labelledby="booking-treatment-label" :placeholder="tx.selectTreatment" />
               </div>
             </div>
 
             <div class="dior-field-half">
-              <UnderlineField id="booking-date-input" v-model="date" label="*Preferred Date" type="date" :min="today" @change="keepFutureDate" />
+              <UnderlineField id="booking-date-input" v-model="date" :label="tx.date" type="date" :min="today" @change="keepFutureDate" />
             </div>
 
             <div class="dior-field-single">
-              <span class="dior-underline-label" style="display:block; margin-bottom:8px;">*Available Suite Times (Dubai GST)</span>
+              <span class="dior-underline-label" style="display:block; margin-bottom:8px;">{{ tx.times }}</span>
               <ClientOnly>
                 <SlotPicker v-if="!isPhone || sheetOpen" v-model="time" :doctor-id="doctorId" :date="date" />
-                <template #fallback><div class="slot-grid"><p class="bk-no-slots">Checking availability…</p></div></template>
+                <template #fallback><div class="slot-grid"><p class="bk-no-slots">{{ tx.checkingTimes }}</p></div></template>
               </ClientOnly>
             </div>
 
@@ -79,19 +77,19 @@
             </div> -->
 
             <p class="gd-error bk-error" role="alert">{{ error }}</p>
-            <button type="submit" class="dior-btn-primary" style="min-width:160px;" >Proceed to Booking</button>
+            <button type="submit" class="dior-btn-primary" style="min-width:160px;" >{{ tx.proceed }}</button>
           </form>
         </div>
 
         <div class="bk-backdrop" :class="{ 'is-open': sheetOpen }" aria-hidden="true" @click="closeSheet" />
         <div class="bk-open-bar">
-          <button type="button" class="dior-btn-primary" @click="openSheet">Book Appointment</button>
+          <button type="button" class="dior-btn-primary" @click="openSheet">{{ tx.bookAppointment }}</button>
         </div>
       </div>
     </section>
 
     <!-- Moving band first, then the clinic cards in a row -->
-    <section class="dior-info-band" aria-label="Clinic information">
+    <section class="dior-info-band" :aria-label="tx.clinicName">
       <ClinicMarquee />
       <div class="dior-info-inner">
         <div class="dior-info-grid">
@@ -105,9 +103,12 @@
 <script setup>
 import { NOT_SURE_TREATMENT } from '#shared/data/doctors'
 
+const { isAr, lang, tx, to } = useBookingPage()
+
 useSeoMeta({
-  title: 'Book a Private Consultation — VERITAS POLYCLINIC DUBAI',
-  description: 'Choose your specialist, check live suite availability and book a private consultation at Veritas Polyclinic Dubai.'
+  title: tx.metaTitle,
+  description: tx.metaDescription,
+  robots: isAr ? 'noindex, nofollow' : undefined
 })
 
 const route = useRoute()
@@ -118,10 +119,10 @@ const { booking, load, setAppointment, setGuest } = useBooking()
 // Booking always starts from a doctor: without a valid one, go back to the list.
 const doctorId = String(route.query.doctor || '')
 const { data: doctor } = await useAsyncData(
-  `book-doctor-${doctorId}`,
-  () => (doctorId ? api.getDoctor(doctorId).catch(() => null) : null)
+  `book-doctor-${lang}-${doctorId}`,
+  () => (doctorId ? api.getDoctor(doctorId, lang).catch(() => null) : null)
 )
-if (!doctor.value) await navigateTo('/doctors', { replace: true })
+if (!doctor.value) await navigateTo(to('/doctors'), { replace: true })
 
 const today = dubaiToday()
 const tomorrow = (() => {
@@ -178,8 +179,9 @@ onBeforeUnmount(() => {
   phoneQuery?.removeEventListener('change', onPhoneChange)
 })
 
-const titleOptions = ['Mr', 'Ms', 'Mrs', 'Dr'].map((v) => ({ value: v, label: v }))
-const treatmentOptions = computed(() => [...(doctor.value?.treatments || []), NOT_SURE_TREATMENT].map((v) => ({ value: v, label: v })))
+const titleOptions = ['Mr', 'Ms', 'Mrs', 'Dr'].map((v) => ({ value: v, label: tx.titles[v] }))
+const treatmentLabel = (v) => (v === NOT_SURE_TREATMENT && tx.notSure) || doctor.value?.treatmentNames?.[v] || v
+const treatmentOptions = computed(() => [...(doctor.value?.treatments || []), NOT_SURE_TREATMENT].map((v) => ({ value: v, label: treatmentLabel(v) })))
 const summary = computed(() => (date.value ? `${date.value} · ${time.value || '—'} GST` : ''))
 
 const lettersOnly = (v) => v.replace(/[^A-Za-zÀ-ɏ؀-ۿ .'-]/g, '')
@@ -223,15 +225,15 @@ function keepFutureDate() {
 
 function check() {
   const rules = [
-    { key: 'first', ok: isValidName(form.first), msg: 'Please enter your first name using letters only.' },
-    { key: 'last', ok: isValidName(form.last), msg: 'Please enter your last name using letters only.' },
-    { key: 'treatment', ok: !!treatment.value, msg: 'Please select a treatment.' },
-    { key: 'time', ok: !!time.value, msg: 'Please choose a time.' }
+    { key: 'first', ok: isValidName(form.first), msg: tx.errFirst },
+    { key: 'last', ok: isValidName(form.last), msg: tx.errLast },
+    { key: 'treatment', ok: !!treatment.value, msg: tx.errTreatment },
+    { key: 'time', ok: !!time.value, msg: tx.errTime }
   ]
   const bad = rules.find((r) => !r.ok)
   if (!bad) return true
   invalid.value = bad.key
-  error.value = ['first', 'last'].includes(bad.key) && !form[bad.key].trim() ? 'Please fill in the highlighted field.' : bad.msg
+  error.value = ['first', 'last'].includes(bad.key) && !form[bad.key].trim() ? tx.errFill : bad.msg
   // In the phone sheet the message can sit below the visible part: bring it into view
   nextTick(() => document.querySelector('.bk-error')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
   return false
@@ -252,6 +254,6 @@ function submit() {
     notes: form.notes.trim()
   })
   closeSheet(true)
-  navigateTo('/book/details')
+  navigateTo(to('/book/details'))
 }
 </script>

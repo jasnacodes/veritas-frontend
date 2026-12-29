@@ -63,9 +63,16 @@ function arabic(doctor, admin) {
       eyebrow: admin.specialty,
       badge: admin.specialty,
       bio: admin.bio,
-      languages: admin.languages,
-      treatments: admin.treatments
-    })
+      languages: admin.languages
+    }),
+    // Treatments keep their English names (they are what a booking stores); these are the Arabic labels.
+    treatmentNames: Object.fromEntries((doctor.treatments || []).map((name, i) => [name, admin.treatments?.[i] || name])),
+    profile: {
+      bio: [],
+      exp: admin.years_experience ? [['', `سنوات الخبرة: ${admin.years_experience}`, '']] : [],
+      edu: (admin.education || []).map((line) => ['', line, '']),
+      focus: admin.treatments || []
+    }
   }
 }
 
@@ -84,10 +91,15 @@ export async function getDoctorList(lang) {
 
 // One doctor, asked for by name. A doctor the admin does not have (or has hidden) is not found;
 // the sample list answers only when Laravel cannot be reached.
-export async function getDoctorBySlug(slug) {
+export async function getDoctorBySlug(slug, lang) {
   try {
-    const { data } = await laravelGet(`/doctors/${encodeURIComponent(slug)}`, 5000)
-    return merge(data, 0)
+    const path = `/doctors/${encodeURIComponent(slug)}`
+    const { data } = await laravelGet(path, 5000)
+    const doctor = merge(data, 0)
+    if (lang !== 'ar') return doctor
+
+    const { data: translated } = await laravelGet(`${path}?lang=ar`, 5000)
+    return arabic(doctor, translated)
   } catch (error) {
     return error?.response?.status === 404 ? null : findDoctor(slug)
   }

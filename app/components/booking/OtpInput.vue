@@ -1,8 +1,8 @@
 <!-- Six single-digit boxes for the email code. Moves on as you type, supports paste and backspace.
      v-model = the code so far; emits "complete" when all six digits are in. -->
 <template>
-  <fieldset class="vf-code">
-    <legend class="sr-only">6 digit verification code</legend>
+  <fieldset class="vf-code" dir="ltr">
+    <legend class="sr-only">{{ tx.codeLabel }}</legend>
     <template v-for="(d, i) in digits" :key="i">
       <span v-if="i === 3" class="vf-dash" aria-hidden="true" />
       <input
@@ -12,7 +12,7 @@
         inputmode="numeric"
         maxlength="1"
         :autocomplete="i === 0 ? 'one-time-code' : 'off'"
-        :aria-label="`Digit ${i + 1}`"
+        :aria-label="`${tx.digit} ${i + 1}`"
         :class="{ 'is-filled': !!d }"
         @input="onInput(i, $event)"
         @keydown="onKey(i, $event)"
@@ -24,6 +24,7 @@
 
 <script setup>
 const props = defineProps({ modelValue: { type: String, default: '' } })
+const { tx } = useBookingText()
 const emit = defineEmits(['update:modelValue', 'complete'])
 
 const digits = ref(Array.from({ length: 6 }, (_, i) => props.modelValue[i] || ''))

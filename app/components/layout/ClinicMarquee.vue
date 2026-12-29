@@ -2,16 +2,13 @@
 <template>
   <!-- Ambient Marquee Ticker -->
   <div class="gateway-marquee" aria-hidden="true">
-    <div class="gateway-marquee-track">
-      <span>VERITAS POLYCLINIC DUBAI</span><span>·</span>
-      <span>DUTCH EXPERTISE IN IMPLANT &amp; AESTHETIC DENTISTRY</span><span>·</span>
-      <span>CLINICAL &amp; AESTHETIC DERMATOLOGY</span><span>·</span>
-      <span>BODY · MIND · SMILE</span><span>·</span>
-      <span>PRIVATE MALE &amp; FEMALE LOUNGES</span><span>·</span>
-      <span>VERITAS POLYCLINIC DUBAI</span><span>·</span>
-      <span>DUTCH EXPERTISE IN IMPLANT &amp; AESTHETIC DENTISTRY</span><span>·</span>
-      <span>CLINICAL &amp; AESTHETIC DERMATOLOGY</span><span>·</span>
-      <span>BODY · MIND · SMILE</span><span>·</span>
+    <!-- Left to right so the band moves the same way in both languages; the words are repeated for a seamless loop -->
+    <div class="gateway-marquee-track" dir="ltr">
+      <template v-for="(word, i) in [...tx.marquee, ...tx.marquee.slice(0, 4)]" :key="i"><span dir="auto">{{ word }}</span><span>·</span></template>
     </div>
   </div>
 </template>
+
+<script setup>
+const { tx } = useBookingText()
+</script>

@@ -36,9 +36,9 @@ export function maskEmail(email) {
 }
 
 // "Tuesday 15 December"
-export function formatLongDate(isoDate) {
+export function formatLongDate(isoDate, locale = 'en-GB') {
   if (!isoDate) return '—'
-  return new Date(isoDate + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  return new Date(isoDate + 'T00:00:00').toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })
 }
 
 // Today's date in Dubai as YYYY-MM-DD
