@@ -1,4 +1,4 @@
-<!-- English Advanced Implantology page, at /advanced-implantology. The page itself is components/category/ImplantologyPage.vue. -->
+<!-- English Advanced Implantology page, at /advanced-implantology. The page itself is components/implantology/ImplantologyPage.vue. -->
 <template>
   <ImplantologyPage />
 </template>

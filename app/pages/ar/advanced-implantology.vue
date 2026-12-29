@@ -1,4 +1,4 @@
-<!-- Arabic Advanced Implantology page, at /ar/advanced-implantology. The page itself is components/category/ImplantologyPage.vue. -->
+<!-- Arabic Advanced Implantology page, at /ar/advanced-implantology. The page itself is components/implantology/ImplantologyPage.vue. -->
 <template>
   <ImplantologyPage />
 </template>
