@@ -20,6 +20,12 @@ export function formatUaeMobile(v) {
   return '+971 ' + d.slice(1, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6)
 }
 
+// Optional: many people have only initials ("P", "P K") or no last name
+export function isValidLastName(v) {
+  const s = String(v || '').trim()
+  return !s || /^[A-Za-zÀ-ɏ؀-ۿ][A-Za-zÀ-ɏ؀-ۿ .'-]{0,59}$/.test(s)
+}
+
 export function isValidName(v) {
   const s = String(v || '').trim()
   return /^[A-Za-zÀ-ɏ؀-ۿ][A-Za-zÀ-ɏ؀-ۿ .'-]{1,59}$/.test(s) && /[A-Za-zÀ-ɏ؀-ۿ]{2}/.test(s)

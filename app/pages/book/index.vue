@@ -219,7 +219,7 @@ function keepFutureDate() {
 function check() {
   const rules = [
     { key: 'first', ok: isValidName(form.first), msg: tx.errFirst },
-    { key: 'last', ok: isValidName(form.last), msg: tx.errLast },
+    { key: 'last', ok: isValidLastName(form.last), msg: tx.errLast },
     { key: 'treatment', ok: !!treatment.value, msg: tx.errTreatment },
     { key: 'time', ok: !!time.value, msg: tx.errTime }
   ]
@@ -243,7 +243,7 @@ function submit() {
     title: form.title,
     firstName: form.first.trim(),
     lastName: form.last.trim(),
-    name: `${form.first.trim()} ${form.last.trim()}`,
+    name: `${form.first.trim()} ${form.last.trim()}`.trim(),
     notes: form.notes.trim()
   })
   closeSheet(true)
