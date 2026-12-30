@@ -126,6 +126,8 @@ async function verify() {
     // 409: someone else booked this time meanwhile, so offer to choose another
     taken.value = err?.statusCode === 409
     error.value = apiErrorMessage(err, tx.errCode)
+    // A refused code is cleared: typing over it would send a half old code and use up a try
+    if ((err?.data?.data?.errors || err?.data?.errors)?.code) otpEl.value?.reset()
   } finally {
     checking.value = false
   }

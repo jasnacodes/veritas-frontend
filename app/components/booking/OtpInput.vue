@@ -67,6 +67,13 @@ function focusFirstEmpty() {
   ;(boxes[digits.value.findIndex((d) => !d)] || boxes[0])?.focus()
 }
 
+// Empties every box, ready for the code to be typed again
+function reset() {
+  digits.value = Array(6).fill('')
+  update()
+  boxes[0]?.focus()
+}
+
 onMounted(() => boxes[0]?.focus())
-defineExpose({ focusFirstEmpty })
+defineExpose({ focusFirstEmpty, reset })
 </script>
