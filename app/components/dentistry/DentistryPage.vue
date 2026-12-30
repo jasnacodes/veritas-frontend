@@ -18,7 +18,7 @@
     <DentistrySuites />
     <DentistryAftercare />
 
-    <CategoryDoctor category="aesthetic-dentistry" :lang="lang" :heading="t.doctor.heading" :heading-female="t.doctor.headingFemale" />
+    <CategoryDoctor category="aesthetic-dentistry" :lang="lang" :eyebrow="t.hero.eyebrow" :heading="t.doctor.heading" :heading-female="t.doctor.headingFemale" />
 
     <DentistryFaq />
     <DentistryContact />

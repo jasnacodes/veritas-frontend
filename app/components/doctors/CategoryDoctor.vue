@@ -5,6 +5,7 @@
     :doctor="data.id"
     :image="data.image || ''"
     :alt="data.name"
+    :eyebrow="eyebrow"
     :heading="data.gender === 'female' && headingFemale ? headingFemale : heading"
     :body="(data.bio || '').split(/\n+/)[0]"
     :name="data.name"
@@ -17,6 +18,7 @@ const props = defineProps({
   category: { type: String, required: true },
   prefer: { type: String, default: '' }, // a doctor to show instead of the most experienced
   lang: { type: String, default: 'en' },
+  eyebrow: { type: String, default: '' }, // the department
   heading: { type: String, required: true },
   headingFemale: { type: String, default: '' } // Arabic words differ for a woman
 })

@@ -18,7 +18,7 @@
     <MedicalSuites />
     <MedicalAftercare />
 
-    <CategoryDoctor category="medical-aesthetics" :lang="lang" :heading="t.doctor.heading" :heading-female="t.doctor.headingFemale" />
+    <CategoryDoctor category="medical-aesthetics" :lang="lang" :eyebrow="t.hero.eyebrow" :heading="t.doctor.heading" :heading-female="t.doctor.headingFemale" />
 
     <MedicalFaq />
     <MedicalContact />

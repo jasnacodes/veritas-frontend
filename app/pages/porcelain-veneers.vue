@@ -137,7 +137,7 @@
       </div>
     </section>
 
-    <DoctorHighlight doctor="dr-camille"
+    <DoctorHighlight doctor="dr-camille" eyebrow="Aesthetic Dentistry"
       image="/assets/doctors/dr-camille.jpg"
       alt="Dr. Camille Laurent, DDS"
       heading="Your aesthetic dentist"

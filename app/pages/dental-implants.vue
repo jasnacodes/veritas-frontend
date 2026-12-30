@@ -145,7 +145,7 @@
     </section>
 
     <!-- Doctor: full-bleed 50/50 push, portrait on the right -->
-    <DoctorHighlight doctor="dr-rawa"
+    <DoctorHighlight doctor="dr-rawa" eyebrow="Advanced Implantology"
       image="/assets/dr-rawa-taher.jpg"
       alt="Dr. Rawa Taher"
       heading="Your implantologist"

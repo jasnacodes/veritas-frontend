@@ -19,7 +19,7 @@
     <ImplantologyAftercare />
 
     <!-- Doctor: full-bleed 50/50 push, portrait on the right -->
-    <CategoryDoctor category="advanced-implantology" prefer="dr-rawa" :lang="lang" :heading="t.doctor.heading" />
+    <CategoryDoctor category="advanced-implantology" prefer="dr-rawa" :lang="lang" :eyebrow="t.hero.eyebrow" :heading="t.doctor.heading" />
 
     <ImplantologyFaq />
     <ImplantologyContact />

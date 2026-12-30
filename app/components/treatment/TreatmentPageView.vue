@@ -35,6 +35,7 @@
       :doctor="t.doctor.id"
       :image="t.doctor.image"
       :alt="t.doctor.name"
+      :eyebrow="t.category.name"
       :heading="t.doctor.heading"
       :body="t.doctor.note"
       :name="t.doctor.name"
