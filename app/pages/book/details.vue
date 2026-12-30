@@ -1,4 +1,4 @@
-<!-- Booking step 2 (CSR): email and mobile number (or email only for returning guests), then a code is emailed.
+<!-- Booking step 2 (CSR): WhatsApp number and email (or number only for returning guests), then a code is sent on WhatsApp.
      Name, treatment, date and time were chosen on /book. -->
 <template>
   <main v-if="doctor" class="gd-main" :class="{ 'di-ar': isAr }" :dir="isAr ? 'rtl' : undefined" :lang="lang">
@@ -13,10 +13,10 @@
           </p>
 
           <form class="gd-form" novalidate @submit.prevent="submit">
+            <FormField v-model="form.phone" :label="tx.phoneLabel" :placeholder="tx.phonePlaceholder" type="tel" inputmode="tel" autocomplete="tel" :maxlength="16" :invalid="invalid === 'phone'" :filter="numbersOnly" />
             <template v-if="!returning">
-              <FormField v-model="form.phone" :label="tx.phoneLabel" :placeholder="tx.phonePlaceholder" type="tel" inputmode="tel" autocomplete="tel" :maxlength="16" :invalid="invalid === 'phone'" :filter="numbersOnly" />
+              <FormField v-model="form.email" :label="tx.emailLabel" :placeholder="tx.emailPlaceholder" type="email" autocomplete="email" :invalid="invalid === 'email'" />
             </template>
-            <FormField v-model="form.email" :label="tx.emailLabel" :placeholder="tx.emailPlaceholder" type="email" autocomplete="email" :invalid="invalid === 'email'" />
 
             <p class="gd-error" role="alert">{{ error }}</p>
             <button type="submit" class="gd-btn" :disabled="sending">{{ sending ? tx.sending : tx.sendCode }}</button>
@@ -29,7 +29,7 @@
       <div class="gd-switch">
         <p>{{ returning ? tx.firstVisit : tx.bookedBefore }}</p>
         <button type="button" class="sweeping-link dark gd-switch-btn" @click="toggleReturning">
-          {{ returning ? tx.enterDetails : tx.useEmail }}
+          {{ returning ? tx.enterDetails : tx.useNumber }}
         </button>
       </div>
     </section>
@@ -46,6 +46,7 @@ useSeoMeta({ title: tx.detailsMeta, robots: 'noindex' })
 const api = useApi()
 const { booking: state, load, setGuest, hasAppointment } = useBooking()
 const booking = computed(() => state.value)
+useBookingExpiry(to('/doctors'))
 
 const doctor = ref(null)
 const returning = ref(false)
@@ -82,8 +83,8 @@ function toggleReturning() {
 
 function check() {
   const rules = [
-    !returning.value && { key: 'phone', ok: isUaeMobile(form.phone), msg: tx.errPhone },
-    { key: 'email', ok: isValidEmail(form.email), msg: tx.errEmail }
+    { key: 'phone', ok: isUaeMobile(form.phone), msg: tx.errPhone },
+    !returning.value && { key: 'email', ok: isValidEmail(form.email), msg: tx.errEmail }
   ].filter(Boolean)
   const bad = rules.find((r) => !r.ok)
   if (!bad) return true
@@ -100,8 +101,8 @@ async function submit() {
   const guest = {
     ...booking.value.guest,
     returning: returning.value,
-    phone: returning.value ? '' : formatUaeMobile(form.phone),
-    email: form.email.trim()
+    phone: formatUaeMobile(form.phone),
+    email: returning.value ? '' : form.email.trim()
   }
   sending.value = true
   try {

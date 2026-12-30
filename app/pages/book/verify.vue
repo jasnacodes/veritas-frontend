@@ -1,4 +1,4 @@
-<!-- Booking step 3 (CSR): enter the 6 digit email code. A correct code saves the booking
+<!-- Booking step 3 (CSR): enter the 6 digit WhatsApp code. A correct code saves the booking
      and shows the confirmation. The WhatsApp message is sent when reception confirms. -->
 <template>
   <main v-if="doctor" class="gd-main" :class="{ 'is-done': refCode, 'di-ar': isAr }" :dir="isAr ? 'rtl' : undefined" :lang="lang">
@@ -21,7 +21,7 @@
         <div v-else>
           <p class="vf-step">{{ tx.step }}</p>
           <h1 class="gd-title">{{ tx.verifyTitle }}</h1>
-          <p class="gd-sub">{{ tx.enterCode }} <strong dir="ltr">{{ maskEmail(email) }}</strong>.</p>
+          <p class="gd-sub">{{ tx.enterCode }} <strong dir="ltr">{{ maskPhone(phone) }}</strong>.</p>
 
           <form class="gd-form" novalidate @submit.prevent="verify">
             <OtpInput ref="otpEl" v-model="code" @complete="verify" />
@@ -36,7 +36,7 @@
               <button type="button" class="sweeping-link dark gd-switch-btn" :disabled="wait > 0" @click="resend">{{ tx.resend }}</button>
               <span class="vf-timer">{{ timerText }}</span>
             </p>
-            <NuxtLink :to="to('/book/details')" class="sweeping-link dark">{{ tx.changeEmail }}</NuxtLink>
+            <NuxtLink :to="to('/book/details')" class="sweeping-link dark">{{ tx.changeNumber }}</NuxtLink>
           </div>
           <p v-if="booking.guest?.sample" class="vf-demo">{{ tx.demo }}</p>
         </div>
@@ -65,8 +65,10 @@ const wait = ref(0)
 const resent = ref(false)
 const taken = ref(false)
 let tick = null
+// The confirmation screen stays: that booking is already made
+useBookingExpiry(to('/doctors'), () => !!refCode.value)
 
-const email = computed(() => booking.value.guest?.email || '')
+const phone = computed(() => booking.value.guest?.phone || '')
 const guestName = computed(() => booking.value.guest?.name || '')
 const timerText = computed(() => (wait.value > 0 ? `(0:${String(wait.value).padStart(2, '0')})` : '') + (resent.value && wait.value > 0 ? ` · ${tx.newCode}` : ''))
 
@@ -83,7 +85,7 @@ onMounted(async () => {
   load()
   booking.value = { ...state.value }
   if (!hasAppointment.value) return navigateTo(to('/doctors'), { replace: true })
-  if (!booking.value.guest?.email) return navigateTo(to('/book/details'), { replace: true })
+  if (!booking.value.guest?.phone) return navigateTo(to('/book/details'), { replace: true })
   try {
     doctor.value = await api.getDoctor(booking.value.doctor, lang)
   } catch {
@@ -96,7 +98,7 @@ onBeforeUnmount(() => clearInterval(tick))
 async function resend() {
   error.value = ''
   try {
-    await api.resendCode(email.value, lang)
+    await api.resendCode(phone.value, lang)
     resent.value = true
     startWait()
   } catch (err) {

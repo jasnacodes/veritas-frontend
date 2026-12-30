@@ -35,10 +35,9 @@ export function isValidEmail(v) {
   return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v || '').trim())
 }
 
-export function maskEmail(email) {
-  const [user, domain] = String(email || '').split('@')
-  if (!domain) return email
-  return (user.length > 2 ? user.slice(0, 2) + '•'.repeat(Math.min(user.length - 2, 6)) : user) + '@' + domain
+// +971 50 ••• 4567
+export function maskPhone(v) {
+  return isUaeMobile(v) ? formatUaeMobile(v).replace(/\d{3}(?= \d{4}$)/, '•••') : v
 }
 
 // "Tuesday 15 December"

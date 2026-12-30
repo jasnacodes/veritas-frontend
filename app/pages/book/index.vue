@@ -112,6 +112,7 @@ useSeoMeta({
 const route = useRoute()
 const api = useApi()
 const { booking, load, setAppointment, setGuest } = useBooking()
+useBookingExpiry(to('/doctors'))
 
 // The doctor chosen on Our Doctors (/book?doctor=dr-rawa), server-rendered so Filament edits show at once.
 // Booking always starts from a doctor: without a valid one, go back to the list.
