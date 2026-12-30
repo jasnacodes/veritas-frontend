@@ -44,6 +44,11 @@ export default {
       eyebrow: 'Skin / Rejuvenation',
       title: 'Skin Boosters',
       alt: 'Skin treatment room'
+    },
+    'lip-fillers': {
+      eyebrow: 'Injectables / Lips',
+      title: 'Lip Fillers',
+      alt: 'Lip Fillers'
     }
   },
   suitability: {

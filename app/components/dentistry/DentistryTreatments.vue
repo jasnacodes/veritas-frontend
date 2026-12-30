@@ -58,7 +58,9 @@ const card = (slug, admin) => {
   return {
     slug,
     to,
-    eyebrow: c.eyebrow,
+    // The treatment title from the admin; the website's own label when the box is empty,
+    // and the category name for a new treatment that has neither
+    eyebrow: admin?.title || t.cards[slug]?.eyebrow || t.hero.eyebrow,
     title: admin?.name || c.title,
     alt: admin?.alt || c.alt || admin?.name,
     image: offline.value ? c.image : admin?.image,

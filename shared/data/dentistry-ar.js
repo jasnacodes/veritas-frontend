@@ -44,6 +44,11 @@ export default {
       eyebrow: 'الاصطفاف / تقويم الأسنان',
       title: 'التقويم الشفاف',
       alt: 'تصميم رقمي للابتسامة للتقويم الشفاف'
+    },
+    'composite-veneers': {
+      eyebrow: 'القشور / الكمبوزيت',
+      title: 'قشور الكمبوزيت',
+      alt: 'قشور الكمبوزيت'
     }
   },
   suitability: {

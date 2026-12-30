@@ -34,7 +34,7 @@ const { isAr, lang, t } = useImplantologyText()
 // The label is in the wording files; the link and the photo used without a backend are here.
 const CARDS = {
   'dental-implants': { id: 'dental-implants', to: '/dental-implants', position: '72% center', image: '/assets/implantology/dental-suite-1-v2.jpg' },
-  'full-mouth-implants': { id: 'full-mouth', to: '/doctors', position: '47% center', image: '/assets/veritas-consultation.jpg', keepTitle: true },
+  'full-mouth-implants': { id: 'full-mouth', to: '/doctors', position: '47% center', image: '/assets/veritas-consultation.jpg' },
   'same-day-dental-implants': { id: 'same-day', to: '/doctors', image: '/assets/implantology/hero-same-day-implants.jpg' }
 }
 
@@ -53,9 +53,10 @@ const card = (slug, admin) => {
     slug,
     id: c.id,
     to: isAr ? arabicLink : c.to,
-    eyebrow: words.eyebrow,
-    // Arabic names come from the admin; a few English cards keep the website's longer title
-    title: admin && (isAr || !c.keepTitle) ? admin.name : words.title || admin?.name,
+    // The treatment title from the admin; the website's own label when the box is empty,
+    // and the category name for a new treatment that has neither
+    eyebrow: admin?.title || words.eyebrow || t.hero.eyebrow,
+    title: admin?.name || words.title,
     alt: admin?.alt || words.alt || admin?.name,
     image: offline.value ? c.image : admin?.image,
     webp: offline.value ? c.image?.replace(/\.(jpe?g|png)$/i, '.webp') : admin?.image_webp,

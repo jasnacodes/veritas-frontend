@@ -1252,3 +1252,7 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .ai-page .ai-products-over .ai-portrait.is-blank .card-scrim { display: none; }
 .ai-page .ai-products-over .ai-portrait.is-blank :is(.product-over-text, .ai-product-eyebrow, .ai-product-title, .sweeping-link) { color: var(--ink-primary); text-shadow: none; filter: none; }
 .ai-page .ai-products-over .ai-portrait.is-blank .sweeping-link { background-image: linear-gradient(var(--ink-primary), var(--ink-primary)); }
+
+/* Category treatment cards keep the treatment title on phone and tablet too.
+   A long title wraps onto a second line inside the card. */
+.ai-page .ai-swipe .ai-product-eyebrow { display: block; }

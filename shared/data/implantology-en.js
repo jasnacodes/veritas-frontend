@@ -44,6 +44,11 @@ export default {
       eyebrow: 'Implants / Immediate',
       title: 'Same Day Dental Implants',
       alt: 'Same-day dental implants'
+    },
+    'all-on-4-dental-implants': {
+      eyebrow: 'Implants / All on 4',
+      title: 'All on 4 Dental Implants',
+      alt: 'All on 4 Dental Implants'
     }
   },
   suitability: {

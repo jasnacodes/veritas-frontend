@@ -44,6 +44,11 @@ export default {
       eyebrow: 'Alignment / Orthodontics',
       title: 'Clear Aligners',
       alt: 'Digital smile design for clear aligners'
+    },
+    'composite-veneers': {
+      eyebrow: 'Veneers / Composite',
+      title: 'Composite Veneers',
+      alt: 'Composite Veneers'
     }
   },
   suitability: {

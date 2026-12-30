@@ -44,6 +44,11 @@ export default {
       eyebrow: 'البشرة / التجديد',
       title: 'معززات البشرة',
       alt: 'غرفة علاج البشرة'
+    },
+    'lip-fillers': {
+      eyebrow: 'الحقن / الشفاه',
+      title: 'فيلر الشفاه',
+      alt: 'فيلر الشفاه'
     }
   },
   suitability: {
