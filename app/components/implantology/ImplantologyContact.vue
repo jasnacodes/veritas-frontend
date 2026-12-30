@@ -9,24 +9,25 @@
         <p class="ai-cta-talk">{{ t.cta.talk }}</p>
         <p class="ai-cta-contact"><bdi dir="ltr">[+971 5X XXX XXXX]</bdi><br /><bdi dir="ltr">[hello@domain]</bdi></p>
       </div>
-      <form class="booking-form ai-form" id="ai-callback-form">
+      <form class="booking-form ai-form" id="ai-callback-form" method="post" @submit.prevent="send">
         <h3 class="ai-h3">{{ t.form.heading }}</h3>
         <label>{{ t.form.name }}<input class="dior-input" type="text" name="name" required /></label>
         <label>{{ t.form.email }}<input class="dior-input" type="email" name="email" required /></label>
-        <label>{{ t.form.phone }}<input class="dior-input" type="tel" name="phone" required /></label>
+        <CallbackPhone :label="t.form.phone" />
         <label>{{ t.form.treatment }}
           <select class="dior-input" name="treatment">
             <option v-for="option in t.form.options" :key="option">{{ option }}</option>
           </select>
         </label>
         <label class="ai-check"><input type="checkbox" required /> {{ t.form.agree }}</label>
-        <button type="submit" class="dior-btn-primary">{{ t.form.submit }}</button>
-        <p class="form-feedback" id="ai-callback-msg" role="status"></p>
+        <button type="submit" class="dior-btn-primary" :disabled="sending">{{ t.form.submit }}</button>
+        <p class="form-feedback" id="ai-callback-msg" role="status" :class="{ 'is-success': ok }" :style="message ? 'display:block' : null">{{ message }}</p>
       </form>
     </div>
   </section>
 </template>
 
 <script setup>
+const { message, ok, sending, send } = useCallbackForm()
 const { isAr, t } = useImplantologyText()
 </script>

@@ -39,6 +39,8 @@
       </div>
     </div>
     <input
+      ref="input"
+      :name="name"
       :value="modelValue"
       type="tel"
       inputmode="tel"
@@ -60,6 +62,8 @@ const props = defineProps({
   label: { type: String, required: true },
   codeLabel: { type: String, required: true },
   placeholder: { type: String, default: '' },
+  name: { type: String, default: null },
+  message: { type: String, default: '' }, // for plain forms: what the browser says about a wrong number
   invalid: { type: Boolean, default: false }
 })
 const emit = defineEmits(['update:modelValue', 'update:code'])
@@ -73,6 +77,16 @@ const current = computed(() => DIAL_CODES.find((c) => c[0] === props.code) || DI
 const regions = computed(() => new Intl.DisplayNames([props.lang], { type: 'region' }))
 const nameOf = (country) => regions.value.of(country)
 const flag = (country) => `/assets/flags/${country.toLowerCase()}.svg`
+
+// A plain form is held back by the browser itself until the number is valid
+const input = ref(null)
+function check() {
+  if (!props.message) return
+  const wrong = props.modelValue && !isValidMobile(joinPhone(props.code, props.modelValue))
+  input.value?.setCustomValidity(wrong ? props.message : '')
+}
+watch(() => [props.modelValue, props.code, props.message], check, { flush: 'post' })
+onMounted(check)
 
 const options = () => [...menu.value.querySelectorAll('[role="option"]')]
 

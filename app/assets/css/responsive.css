@@ -1269,3 +1269,11 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .gd-code-option:focus-visible { outline: 2px solid var(--ink-primary); outline-offset: -2px; }
 .gd-field.gd-phone input { flex: 1; min-width: 0; }
 .gd-phone.is-invalid .gd-code { border-bottom-color: #A2453A; }
+
+/* Call-back forms: the same number field, boxed like the other inputs there */
+.booking-form .ai-phone { display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-hover); }
+.ai-phone .gd-field.gd-phone { margin: 0; gap: 8px; text-transform: none; letter-spacing: normal; }
+.ai-phone .gd-code, .ai-phone .gd-field.gd-phone input { height: 48px; border: 1px solid #D1D1D1; border-radius: 4px; background: var(--bg-white); padding: 0 12px; font-size: 0.875rem; }
+.ai-phone .gd-field.gd-phone input { width: 100%; }
+.ai-phone .gd-code:focus-visible, .ai-phone .open .gd-code, .ai-phone .gd-field.gd-phone input:focus { border-color: #4E6864; box-shadow: 0 0 0 3px rgba(78, 104, 100, 0.14); }
+.ai-phone .gd-code-option { text-transform: none; letter-spacing: normal; }

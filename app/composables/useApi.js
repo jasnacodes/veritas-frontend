@@ -9,6 +9,7 @@ export function useApi() {
   return {
     getDoctors: (lang) => request('/doctors', { query: lang === 'ar' ? { lang } : {} }).then((r) => r.data),
     getDoctor: (slug, lang) => request(`/doctors/${slug}`, { query: lang === 'ar' ? { lang } : {} }).then((r) => r.data),
+    requestCallback: (body) => request('/callbacks', { method: 'POST', body }).then((r) => r.data),
     getSlots: (slug, date) => request(`/doctors/${slug}/slots`, { query: { date } }).then((r) => r.data),
     sendCode: (body) => request('/otp/send', { method: 'POST', body }).then((r) => r.data),
     resendCode: (phone, lang) => request('/otp/resend', { method: 'POST', body: { phone, lang } }).then((r) => r.data),

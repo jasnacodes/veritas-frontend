@@ -33,7 +33,6 @@ export default {
     notSureOption: 'Not sure yet',
     agree: 'I agree to be contacted by the clinic.',
     send: 'Request a Call Back',
-    notSent: 'Test page: your request was not sent.',
     options: {
       '/advanced-implantology': ['Dental Implants', 'Full Mouth Dental Implants', 'Same Day Dental Implants'],
       '/aesthetic-dentistry': ['Porcelain Veneers', 'Teeth Whitening', 'Clear Aligners'],
@@ -72,7 +71,6 @@ export default {
     notSureOption: 'لست متأكداً بعد',
     agree: 'أوافق على أن تتواصل معي العيادة.',
     send: 'اطلب معاودة الاتصال',
-    notSent: 'صفحة تجريبية: لم يتم إرسال طلبك.',
     options: {
       '/advanced-implantology': ['زراعة الأسنان', 'زراعة الفم الكامل', 'زراعة الأسنان في نفس اليوم'],
       '/aesthetic-dentistry': ['قشور البورسلين', 'تبييض الأسنان', 'التقويم الشفاف'],

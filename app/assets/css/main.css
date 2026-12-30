@@ -969,6 +969,13 @@ img {
   min-height: 18px;
 }
 
+/* A sent form */
+.form-feedback.is-success {
+  margin-bottom: 20px;
+  color: #1f5c3a;
+  text-align: center;
+}
+
 .footer-columns {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

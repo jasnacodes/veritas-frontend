@@ -170,11 +170,11 @@
           <p class="ai-cta-talk">Talk to our team today</p>
           <p class="ai-cta-contact">[+971 5X XXX XXXX]<br />[hello@domain]</p>
         </div>
-        <form class="booking-form ai-form" id="ai-callback-form">
+        <form class="booking-form ai-form" id="ai-callback-form" method="post" @submit.prevent="send">
           <h3 class="ai-h3">Request a call back</h3>
           <label>Full name<input class="dior-input" type="text" name="name" required /></label>
           <label>Email<input class="dior-input" type="email" name="email" required /></label>
-          <label>Phone<input class="dior-input" type="tel" name="phone" required /></label>
+          <CallbackPhone label="Phone" />
           <label>Treatment of interest
             <select class="dior-input" name="treatment">
               <option>Porcelain Veneers</option>
@@ -184,8 +184,8 @@
             </select>
           </label>
           <label class="ai-check"><input type="checkbox" required /> I agree to be contacted by the clinic.</label>
-          <button type="submit" class="dior-btn-primary">Request a Call Back</button>
-          <p class="form-feedback" id="ai-callback-msg" role="status"></p>
+          <button type="submit" class="dior-btn-primary" :disabled="sending">Request a Call Back</button>
+          <p class="form-feedback" id="ai-callback-msg" role="status" :class="{ 'is-success': ok }" :style="message ? 'display:block' : null">{{ message }}</p>
         </form>
       </div>
     </section>
@@ -193,6 +193,7 @@
 </template>
 
 <script setup>
+const { message, ok, sending, send } = useCallbackForm()
 definePageMeta({'bodyClass': 'ai-page'})
 
 useSeoMeta({
