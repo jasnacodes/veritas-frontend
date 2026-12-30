@@ -101,8 +101,6 @@
 </template>
 
 <script setup>
-import { NOT_SURE_TREATMENT } from '#shared/data/doctors'
-
 const { isAr, lang, tx, to } = useBookingPage()
 
 useSeoMeta({
@@ -175,8 +173,8 @@ onBeforeUnmount(() => {
 })
 
 const titleOptions = ['Mr', 'Ms', 'Mrs', 'Dr'].map((v) => ({ value: v, label: tx.titles[v] }))
-const treatmentLabel = (v) => (v === NOT_SURE_TREATMENT && tx.notSure) || doctor.value?.treatmentNames?.[v] || v
-const treatmentOptions = computed(() => [...(doctor.value?.treatments || []), NOT_SURE_TREATMENT].map((v) => ({ value: v, label: treatmentLabel(v) })))
+const treatmentLabel = (v) => doctor.value?.treatmentNames?.[v] || v
+const treatmentOptions = computed(() => (doctor.value?.treatments || []).map((v) => ({ value: v, label: treatmentLabel(v) })))
 const summary = computed(() => (date.value ? `${date.value} · ${time.value || '—'} GST` : ''))
 
 const lettersOnly = (v) => v.replace(/[^A-Za-zÀ-ɏ؀-ۿ .'-]/g, '')
@@ -196,7 +194,7 @@ onMounted(() => {
   load()
   const b = booking.value
   if (b.doctor !== doctorId) return
-  if (b.treatment) treatment.value = b.treatment
+  if (doctor.value?.treatments?.includes(b.treatment)) treatment.value = b.treatment
   if (b.date && b.date >= today) date.value = b.date
   if (b.time) {
     time.value = b.time
