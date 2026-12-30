@@ -11,7 +11,7 @@ export function useHomeText() {
   const to = (page) => {
     if (!isAr) return page
     if (page === '/') return '/ar'
-    return ['/doctors', '/book', '/advanced-implantology', '/aesthetic-dentistry'].includes(page) ? `/ar${page}` : page
+    return ['/doctors', '/book', '/advanced-implantology', '/aesthetic-dentistry', '/medical-aesthetics'].includes(page) ? `/ar${page}` : page
   }
   // The treatment pop-ups are English only, so Arabic cards open the Arabic booking page
   const openCard = (id) => (isAr ? navigateTo('/ar/book') : ui.openTreatment(id))

@@ -2,11 +2,11 @@
 <template>
   <section id="treatments" class="ai-section ai-grid-wrap">
     <div class="ai-section-head">
-      <p class="eyebrow dark">Treatments</p>
-      <h2 class="section-heading-serif">Available treatment options</h2>
-      <p class="ai-intro ai-note">Only treatments offered at Veritas Clinic are listed. [Confirm list with the clinic.]</p>
+      <p class="eyebrow dark">{{ t.options.eyebrow }}</p>
+      <h2 class="section-heading-serif">{{ t.options.heading }}</h2>
+      <p class="ai-intro ai-note">{{ t.options.note }}</p>
     </div>
-    <div ref="row" class="ai-products ai-products-over ai-swipe" role="group" aria-label="Treatment options" @scroll.passive="updateArrows">
+    <div ref="row" class="ai-products ai-products-over ai-swipe" role="group" :aria-label="t.options.label" @scroll.passive="updateArrows">
       <article v-for="c in cards" :key="c.slug" class="ai-product" :id="c.slug">
         <div class="editorial-card ai-portrait">
           <picture class="site-photo">
@@ -14,38 +14,44 @@
             <img :src="c.image" :alt="c.alt" :style="c.style" loading="lazy" />
           </picture>
           <div class="card-scrim"></div>
-          <div class="product-over-text"><p v-if="c.eyebrow" class="ai-product-eyebrow">{{ c.eyebrow }}</p><h3 class="ai-product-title">{{ c.title }}</h3><NuxtLink :to="c.to" class="sweeping-link light">Explore more</NuxtLink></div>
+          <div class="product-over-text"><p v-if="c.eyebrow" class="ai-product-eyebrow">{{ c.eyebrow }}</p><h3 class="ai-product-title">{{ c.title }}</h3><NuxtLink :to="c.to" class="sweeping-link light">{{ t.options.more }}</NuxtLink></div>
         </div>
       </article>
     </div>
     <!-- Only shown when there are more cards than fit in the row -->
     <div v-if="arrows.show" class="ai-swipe-nav">
-      <button type="button" aria-label="Previous treatments" :disabled="arrows.start" @click="move(-1)">&#8249;</button>
-      <span aria-live="polite">{{ arrows.current }} / {{ cards.length }}</span>
-      <button type="button" aria-label="Next treatments" :disabled="arrows.end" @click="move(1)">&#8250;</button>
+      <button type="button" :aria-label="t.options.previous" :disabled="arrows.start" @click="move(-1)">&#8249;</button>
+      <span aria-live="polite" :dir="isAr ? 'ltr' : undefined">{{ arrows.current }} / {{ cards.length }}</span>
+      <button type="button" :aria-label="t.options.next" :disabled="arrows.end" @click="move(1)">&#8250;</button>
     </div>
   </section>
 </template>
 
 <script setup>
-// What the website adds to each treatment card. Names, photos and order come from the admin.
-const CARDS = {
-  botox: { eyebrow: 'Injectables / Anti wrinkle', title: 'Botox', to: '/botox', image: '/assets/veritas-smile-portrait.jpg', alt: 'Anti-wrinkle treatment' },
-  'dermal-fillers': { eyebrow: 'Injectables / Volume', title: 'Dermal Fillers', image: '/assets/implantology/treatment-room.jpg', position: '62% center', alt: "Doctor assessing a patient's face before dermal fillers" },
-  'skin-boosters': { eyebrow: 'Skin / Rejuvenation', title: 'Skin Boosters', image: '/assets/derma-atelier.jpg', alt: 'Skin treatment room' }
+const { isAr, lang, t } = useMedicalText()
+
+// What the website adds to each treatment card. Names, photos and order come from the admin;
+// the label and built-in title are in the wording files.
+const PHOTOS = {
+  botox: { to: '/botox', image: '/assets/veritas-smile-portrait.jpg' },
+  'dermal-fillers': { image: '/assets/implantology/treatment-room.jpg', position: '62% center' },
+  'skin-boosters': { image: '/assets/derma-atelier.jpg' }
 }
+const CARDS = Object.fromEntries(Object.entries(PHOTOS).map(([slug, card]) => [slug, { ...card, ...t.cards[slug] }]))
 
 // photos: 'optional' also lists treatments that have no photo in the admin yet
 const { data: treatments } = await useFetch('/api/v1/treatments/medical-aesthetics', {
-  key: 'medical-cards',
-  query: { photos: 'optional' },
+  key: `medical-cards-${lang}`,
+  query: { photos: 'optional', lang },
   default: () => []
 })
 
 const card = (slug, admin) => {
   const c = CARDS[slug] || {}
   // A fixed page first, then the page made in the admin, otherwise the call-back form
-  const to = c.to || (admin?.has_page ? `/${slug}` : '#book')
+  let to = c.to || (admin?.has_page ? `/${slug}` : '#book')
+  // In Arabic: the treatment's own Arabic page when it has one, the Arabic doctors otherwise
+  if (isAr && to !== '#book') to = admin?.has_arabic ? `/ar/${slug}` : '/ar/doctors'
   return {
     slug,
     to,
@@ -77,7 +83,8 @@ function updateArrows() {
   if (!el) return
   const hidden = el.scrollWidth - el.clientWidth
   arrows.show = hidden > 2
-  const position = el.scrollLeft
+  // Right to left, the scroll position counts down from zero
+  const position = Math.abs(el.scrollLeft)
   arrows.start = position <= 2
   arrows.end = position >= hidden - 2
   // The counter shows the number of the last card in view.
@@ -87,7 +94,7 @@ function updateArrows() {
 }
 
 function move(direction) {
-  row.value.scrollBy({ left: direction * stepWidth(), behavior: 'smooth' })
+  row.value.scrollBy({ left: direction * stepWidth() * (isAr ? -1 : 1), behavior: 'smooth' })
 }
 
 let observer

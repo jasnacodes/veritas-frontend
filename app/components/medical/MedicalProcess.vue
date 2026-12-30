@@ -2,19 +2,28 @@
 <template>
   <section id="process" class="ai-section">
     <div class="hero-section ai-banner">
-      <div class="hero-media-wrap"><img class="hero-media" src="/assets/interiors-suite.jpg" alt="Bright private treatment suite at Veritas" style="object-position:center 60%;" /><div class="hero-scrim"></div></div>
+      <div class="hero-media-wrap"><img class="hero-media" src="/assets/interiors-suite.jpg" :alt="t.process.alt" style="object-position:center 60%;" /><div class="hero-scrim"></div></div>
       <div class="hero-overlay-content">
-        <p class="eyebrow">Process</p>
-        <h2 class="hero-title ai-banner-title">How does your treatment work?</h2>
+        <p class="eyebrow">{{ t.process.eyebrow }}</p>
+        <h2 class="hero-title ai-banner-title">{{ t.process.heading }}</h2>
       </div>
     </div>
     <div class="ai-wrap">
       <ol class="ai-steps">
-        <li><div class="editorial-card step-media"><img src="/assets/interiors/private-office-consult.jpg" alt="Patient talking with the doctor at consultation" loading="lazy" style="object-position:60% center" /></div><h3 class="ai-h3">Consultation</h3><p>The doctor discusses your goals, takes your medical history and assesses your skin.</p></li>
-        <li><div class="editorial-card step-media"><img src="/assets/interiors/lounge-arch-glass.jpg" alt="Planning your treatment" loading="lazy" /></div><h3 class="ai-h3">Your plan</h3><p>You receive a personal plan with the recommended treatments, number of sessions and expected results.</p></li>
-        <li><div class="editorial-card step-media"><img src="/assets/interiors/vital-room.jpg" alt="Patient being treated by the clinical team" loading="lazy" style="object-position:78% center" /></div><h3 class="ai-h3">Treatment</h3><p>Treatments are carried out by the doctor in a private room. Most take 15 to 60 minutes, with numbing cream where needed.</p></li>
-        <li><div class="editorial-card step-media"><img src="/assets/interiors/reception-body-mind-smile.jpg" alt="Follow-up visit at Veritas" loading="lazy" /></div><h3 class="ai-h3">Follow up</h3><p>We review your result, usually after two weeks, and adjust the plan if needed.</p></li>
+        <li v-for="(step, i) in t.process.steps" :key="step.title"><div class="editorial-card step-media"><img :src="STEPS[i].src" :alt="step.alt" loading="lazy" :style="STEPS[i].style" /></div><h3 class="ai-h3">{{ step.title }}</h3><p>{{ step.copy }}</p></li>
       </ol>
     </div>
   </section>
 </template>
+
+<script setup>
+const { t } = useMedicalText()
+
+// Photos of the four steps, in order, with the part of the photo to keep in view
+const STEPS = [
+  { src: '/assets/interiors/private-office-consult.jpg', style: 'object-position:60% center' },
+  { src: '/assets/interiors/lounge-arch-glass.jpg' },
+  { src: '/assets/interiors/vital-room.jpg', style: 'object-position:78% center' },
+  { src: '/assets/interiors/reception-body-mind-smile.jpg' }
+]
+</script>

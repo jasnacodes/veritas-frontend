@@ -106,7 +106,7 @@ const menu = computed(() => {
 })
 
 // The category page in the menu's language, for the categories that have an Arabic one
-const ARABIC_PAGES = ['/advanced-implantology', '/aesthetic-dentistry']
+const ARABIC_PAGES = ['/advanced-implantology', '/aesthetic-dentistry', '/medical-aesthetics']
 const categoryPage = computed(() => (isAr.value && ARABIC_PAGES.includes(menu.value?.page) ? `/ar${menu.value.page}` : menu.value?.page))
 
 const panelEl = ref(null)
