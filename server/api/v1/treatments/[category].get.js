@@ -1,5 +1,5 @@
-// Treatment cards of one category, from Laravel. Returns an empty list if
-// Laravel is unavailable, so the page keeps its own cards.
+// Treatment cards of one category, from Laravel. If Laravel is unavailable it says so,
+// and the page shows its own cards and photos.
 export default defineEventHandler(async (event) => {
   const category = encodeURIComponent(getRouterParam(event, 'category'))
 
@@ -10,6 +10,6 @@ export default defineEventHandler(async (event) => {
     if (photos === 'optional') query.set('photos', 'optional')
     return await laravelGet(`/treatments/${category}${query.size ? `?${query}` : ''}`, 3000)
   } catch {
-    return []
+    return { offline: true }
   }
 })

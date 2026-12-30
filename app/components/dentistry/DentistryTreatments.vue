@@ -8,8 +8,9 @@
     </div>
     <div ref="row" class="ai-products ai-products-over ai-swipe" role="group" :aria-label="t.options.label" @scroll.passive="updateArrows">
       <article v-for="c in cards" :key="c.slug" class="ai-product" :id="c.slug">
-        <div class="editorial-card ai-portrait">
-          <picture class="site-photo">
+        <div class="editorial-card ai-portrait" :class="{ 'is-blank': !c.image }">
+          <!-- The photo from the admin, blank until there is one; the built-in photo only without a backend -->
+          <picture v-if="c.image" class="site-photo">
             <source v-if="c.webp" media="(max-width: 1032px)" type="image/webp" :srcset="c.webp" />
             <img :src="c.image" :alt="c.alt" :style="c.style" loading="lazy" />
           </picture>
@@ -30,21 +31,23 @@
 <script setup>
 const { isAr, lang, t } = useDentistryText()
 
-// What the website adds to each treatment card. Names and order come from the admin;
-// the label and built-in title are in the wording files.
-const PHOTOS = {
-  'porcelain-veneers': { to: '/porcelain-veneers', image: '/assets/implantology/scene-dental-suite.jpg', position: '22% center' },
-  'teeth-whitening': { image: '/assets/dental-couture.jpg' },
-  'clear-aligners': { image: '/assets/smile-design.jpg', position: 'center' }
+// What the website adds to each treatment card: the label and title (wording files),
+// a fixed page, and the photo used when there is no backend.
+const CARDS = {
+  'porcelain-veneers': { to: '/porcelain-veneers', image: '/assets/implantology/scene-dental-suite.jpg', position: '22% center', ...t.cards['porcelain-veneers'] },
+  'teeth-whitening': { image: '/assets/dental-couture.jpg', ...t.cards['teeth-whitening'] },
+  'clear-aligners': { image: '/assets/smile-design.jpg', position: 'center', ...t.cards['clear-aligners'] }
 }
-const CARDS = Object.fromEntries(Object.entries(PHOTOS).map(([slug, card]) => [slug, { ...card, ...t.cards[slug] }]))
 
 // photos: 'optional' also lists treatments that have no photo in the admin yet
 const { data: treatments } = await useFetch('/api/v1/treatments/aesthetic-dentistry', {
   key: `dentistry-cards-${lang}`,
   query: { photos: 'optional', lang },
-  default: () => []
+  default: () => null
 })
+
+// No list means there is no backend: only then are the website's own photos used
+const offline = computed(() => !Array.isArray(treatments.value))
 
 const card = (slug, admin) => {
   const c = CARDS[slug] || {}
@@ -58,13 +61,13 @@ const card = (slug, admin) => {
     eyebrow: c.eyebrow,
     title: admin?.name || c.title,
     alt: admin?.alt || c.alt || admin?.name,
-    image: admin?.image || c.image || '/assets/dental-couture.jpg',
-    webp: admin?.image_webp,
-    style: !admin?.image && c.position ? { objectPosition: c.position } : undefined
+    image: offline.value ? c.image : admin?.image,
+    webp: offline.value ? undefined : admin?.image_webp,
+    style: offline.value && c.position ? { objectPosition: c.position } : undefined
   }
 }
 
-// If Laravel cannot be reached, the page shows its own three cards.
+// If Laravel cannot be reached, the page shows its own three cards with their photos.
 const cards = computed(() => treatments.value?.length
   ? treatments.value.map((item) => card(item.slug, item))
   : Object.keys(CARDS).map((slug) => card(slug)))

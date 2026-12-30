@@ -8,9 +8,9 @@
     </div>
     <div ref="row" class="ai-products ai-products-over ai-products-bright ai-swipe" role="group" :aria-label="t.options.label" @scroll.passive="updateArrows">
       <article v-for="c in cards" :key="c.slug" class="ai-product" :id="c.id">
-        <div class="editorial-card ai-portrait">
-          <SitePhoto v-if="c.local" :src="c.image" :alt="c.alt" :style="c.style" loading="lazy" />
-          <picture v-else class="site-photo">
+        <div class="editorial-card ai-portrait" :class="{ 'is-blank': !c.image }">
+          <!-- The photo from the admin, blank until there is one; the built-in photo only without a backend -->
+          <picture v-if="c.image" class="site-photo">
             <source v-if="c.webp" media="(max-width: 1032px)" type="image/webp" :srcset="c.webp" />
             <img :src="c.image" :alt="c.alt" :style="c.style" loading="lazy" />
           </picture>
@@ -31,14 +31,18 @@
 const { isAr, lang, t } = useImplantologyText()
 
 // Treatment cards: name, picture, order and visibility come from the admin (Laravel).
-// The label and the built-in photo are in the wording files and here, by web address.
+// The label is in the wording files; the link and the photo used without a backend are here.
 const CARDS = {
   'dental-implants': { id: 'dental-implants', to: '/dental-implants', position: '72% center', image: '/assets/implantology/dental-suite-1-v2.jpg' },
   'full-mouth-implants': { id: 'full-mouth', to: '/doctors', position: '47% center', image: '/assets/veritas-consultation.jpg', keepTitle: true },
   'same-day-dental-implants': { id: 'same-day', to: '/doctors', image: '/assets/implantology/hero-same-day-implants.jpg' }
 }
 
-const { data: treatments } = await useFetch('/api/v1/treatments/advanced-implantology', { key: `implantology-cards-${lang}`, query: { lang }, default: () => [] })
+// photos: 'optional' also lists treatments that have no photo in the admin yet
+const { data: treatments } = await useFetch('/api/v1/treatments/advanced-implantology', { key: `implantology-cards-${lang}`, query: { lang, photos: 'optional' }, default: () => null })
+
+// No list means there is no backend: only then are the website's own photos used
+const offline = computed(() => !Array.isArray(treatments.value))
 
 const card = (slug, admin) => {
   const c = CARDS[slug] || { id: slug, to: '/doctors' }
@@ -50,17 +54,16 @@ const card = (slug, admin) => {
     id: c.id,
     to: isAr ? arabicLink : c.to,
     eyebrow: words.eyebrow,
-    style: c.position ? { objectPosition: c.position } : undefined,
     // Arabic names come from the admin; a few English cards keep the website's longer title
     title: admin && (isAr || !c.keepTitle) ? admin.name : words.title || admin?.name,
     alt: admin?.alt || words.alt || admin?.name,
-    image: admin ? admin.image : c.image,
-    webp: admin?.image_webp,
-    local: !admin
+    image: offline.value ? c.image : admin?.image,
+    webp: offline.value ? c.image?.replace(/\.(jpe?g|png)$/i, '.webp') : admin?.image_webp,
+    style: offline.value && c.position ? { objectPosition: c.position } : undefined
   }
 }
 
-// If Laravel cannot be reached, the page shows its own three cards.
+// If Laravel cannot be reached, the page shows its own three cards with their photos.
 const cards = computed(() => treatments.value?.length
   ? treatments.value.map((item) => card(item.slug, item))
   : Object.keys(CARDS).map((slug) => card(slug)))

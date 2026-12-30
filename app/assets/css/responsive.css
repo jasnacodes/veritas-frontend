@@ -1245,3 +1245,10 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 
 /* Home header links: white over the top film, like the menu button; dark once the header turns solid */
 .site-header.is-home.at-top .ai-head-link { color: var(--bg-white); background-image: linear-gradient(var(--bg-white), var(--bg-white)); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55); }
+
+/* Treatment card with no photo in the admin: a plain panel with dark text */
+.ai-page .ai-swipe .ai-portrait { width: 100%; }   /* keeps its size without a photo, or before one loads */
+.ai-page .ai-products-over .ai-portrait.is-blank { background: #e4ded5; }
+.ai-page .ai-products-over .ai-portrait.is-blank .card-scrim { display: none; }
+.ai-page .ai-products-over .ai-portrait.is-blank :is(.product-over-text, .ai-product-eyebrow, .ai-product-title, .sweeping-link) { color: var(--ink-primary); text-shadow: none; filter: none; }
+.ai-page .ai-products-over .ai-portrait.is-blank .sweeping-link { background-image: linear-gradient(var(--ink-primary), var(--ink-primary)); }
