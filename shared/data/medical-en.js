@@ -113,10 +113,7 @@ export default {
     ]
   },
   doctor: {
-    name: 'Dr. Nadia Al-Mansoor',
-    heading: 'Your aesthetic doctor',
-    body: 'Focuses on natural, balanced results and plans every treatment around your skin and your goals.',
-    credentials: 'Dermatology & Aesthetics · MD'
+    heading: 'Your aesthetic doctor'
   },
   faqs: {
     eyebrow: 'FAQs',

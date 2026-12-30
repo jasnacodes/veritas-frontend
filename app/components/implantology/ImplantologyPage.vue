@@ -19,14 +19,7 @@
     <ImplantologyAftercare />
 
     <!-- Doctor: full-bleed 50/50 push, portrait on the right -->
-    <DoctorHighlight doctor="dr-rawa"
-      image="/assets/dr-rawa-taher.jpg" webp
-      :alt="t.doctor.name"
-      :heading="t.doctor.heading"
-      :body="t.doctor.body"
-      :name="t.doctor.name"
-      :credentials="t.doctor.credentials"
-    />
+    <CategoryDoctor category="advanced-implantology" prefer="dr-rawa" :lang="lang" :heading="t.doctor.heading" />
 
     <ImplantologyFaq />
     <ImplantologyContact />

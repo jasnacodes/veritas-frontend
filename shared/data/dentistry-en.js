@@ -113,11 +113,7 @@ export default {
     ]
   },
   doctor: {
-    name: 'Dr. Camille Laurent',
-    alt: 'Dr. Camille Laurent, DDS',
-    heading: 'Your aesthetic dentist',
-    body: 'Designs every smile around your face, and guides you from the first photos to the final result.',
-    credentials: 'Aesthetic Veneers & Smile Design · DDS'
+    heading: 'Your aesthetic dentist'
   },
   faqs: {
     eyebrow: 'FAQs',

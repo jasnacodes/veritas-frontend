@@ -18,14 +18,7 @@
     <MedicalSuites />
     <MedicalAftercare />
 
-    <DoctorHighlight doctor="dr-nadia"
-      image="/assets/doctors/dr-nadia.jpg"
-      :alt="t.doctor.name"
-      :heading="t.doctor.heading"
-      :body="t.doctor.body"
-      :name="t.doctor.name"
-      :credentials="t.doctor.credentials"
-    />
+    <CategoryDoctor category="medical-aesthetics" :lang="lang" :heading="t.doctor.heading" :heading-female="t.doctor.headingFemale" />
 
     <MedicalFaq />
     <MedicalContact />

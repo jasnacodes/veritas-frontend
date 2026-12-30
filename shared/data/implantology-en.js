@@ -113,10 +113,7 @@ export default {
     ]
   },
   doctor: {
-    name: 'Dr. Rawa Taher',
-    heading: 'Your implantologist',
-    body: 'Plans every implant on 3D scans and guides you from first consultation to final crown.',
-    credentials: 'Implantologist · Founder'
+    heading: 'Your implantologist'
   },
   faqs: {
     eyebrow: 'FAQs',

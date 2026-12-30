@@ -5,7 +5,7 @@
     <div class="founders-note-inner">
       <div class="founders-portrait-wrap">
         <SitePhoto v-if="webp" :src="image" :alt="alt || name" loading="lazy" />
-        <img v-else :src="image" :alt="alt || name" />
+        <img v-else-if="image" :src="image" :alt="alt || name" />
       </div>
       <div class="founders-note-content">
         <p class="eyebrow dark">{{ eyebrow || tx.doctors }}</p>

@@ -18,14 +18,7 @@
     <DentistrySuites />
     <DentistryAftercare />
 
-    <DoctorHighlight doctor="dr-camille"
-      image="/assets/doctors/dr-camille.jpg"
-      :alt="t.doctor.alt"
-      :heading="t.doctor.heading"
-      :body="t.doctor.body"
-      :name="t.doctor.name"
-      :credentials="t.doctor.credentials"
-    />
+    <CategoryDoctor category="aesthetic-dentistry" :lang="lang" :heading="t.doctor.heading" :heading-female="t.doctor.headingFemale" />
 
     <DentistryFaq />
     <DentistryContact />
