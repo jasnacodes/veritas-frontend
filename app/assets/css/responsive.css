@@ -1256,3 +1256,16 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 /* Category treatment cards keep the treatment title on phone and tablet too.
    A long title wraps onto a second line inside the card. */
 .ai-page .ai-swipe .ai-product-eyebrow { display: block; }
+
+/* Booking: country code beside the WhatsApp number, sharing the underline look of the other fields */
+.gd-phone { display: flex; gap: 14px; }
+.gd-phone .custom-select-wrap { flex: 0 0 auto; width: auto; }
+.gd-code { display: flex; align-items: center; gap: 8px; height: 100%; border: 0; border-bottom: 1px solid #A9AEB0; background: transparent; padding: 10px 0 12px; font-family: var(--font-sans); font-size: 1.0625rem; color: var(--ink-primary); border-radius: 0; cursor: pointer; }
+.gd-code:focus-visible, .gd-phone .open .gd-code { border-bottom-color: var(--ink-primary); outline: none; }
+.gd-code img, .gd-code-option img { flex: 0 0 24px; width: 24px; height: 18px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(51, 56, 60, 0.12); }
+.gd-phone .custom-select-menu { right: auto; width: min(320px, calc(100vw - 48px)); }
+.gd-phone .gd-code-option { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.gd-code-name { flex: 1; }
+.gd-code-option:focus-visible { outline: 2px solid var(--ink-primary); outline-offset: -2px; }
+.gd-field.gd-phone input { flex: 1; min-width: 0; }
+.gd-phone.is-invalid .gd-code { border-bottom-color: #A2453A; }

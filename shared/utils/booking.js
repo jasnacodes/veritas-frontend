@@ -1,23 +1,47 @@
 // Rules shared by the website and the sample API (the Laravel API repeats the same checks).
 
-// UAE mobile: 05X XXX XXXX, with or without +971 / 00971 / 971
-export function uaeDigits(v) {
-  let d = String(v || '').replace(/[\s()-]/g, '')
-  if (d.startsWith('+971')) d = '0' + d.slice(4)
-  else if (d.startsWith('00971')) d = '0' + d.slice(5)
-  else if (d.startsWith('971')) d = '0' + d.slice(3)
-  else if (/^5\d{8}$/.test(d)) d = '0' + d
-  return d
+// Countries offered for the WhatsApp number: dialling code and short name (Laravel has the same codes)
+export const DIAL_CODES = [
+  ['971', 'AE'], ['966', 'SA'], ['974', 'QA'], ['965', 'KW'], ['973', 'BH'], ['968', 'OM'], ['962', 'JO'], ['961', 'LB'], ['91', 'IN'],
+  ['92', 'PK'], ['63', 'PH'], ['20', 'EG'], ['44', 'GB'], ['31', 'NL'], ['49', 'DE'], ['33', 'FR'], ['7', 'RU'], ['1', 'US']
+]
+const codeOf = (e164) => DIAL_CODES.map((c) => c[0]).find((c) => e164.startsWith('+' + c))
+
+// A number without a country code is a UAE one: 050 123 4567 -> +971501234567
+export function toE164(v) {
+  let n = String(v || '').replace(/[\s()-]/g, '')
+  if (n.startsWith('00')) n = '+' + n.slice(2)
+  else if (n.startsWith('0')) n = '+971' + n.slice(1)
+  else if (n.startsWith('971')) n = '+' + n
+  else if (!n.startsWith('+')) n = '+971' + n
+  const code = codeOf(n)
+  // Drop the local leading zero written after the country code
+  return code ? n.replace('+' + code + '0', '+' + code) : n
 }
 
-export function isUaeMobile(v) {
-  const d = uaeDigits(v)
-  return /^05[024568]\d{7}$/.test(d)
+// The chosen code plus what was typed. A number typed with its own + or 00 keeps that code.
+export function joinPhone(code, number) {
+  const n = String(number || '').trim()
+  return /^(\+|00)/.test(n) ? toE164(n) : toE164('+' + code + n.replace(/\s/g, ''))
 }
 
-export function formatUaeMobile(v) {
-  const d = uaeDigits(v)
-  return '+971 ' + d.slice(1, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6)
+// +971501234567 -> { code: '971', number: '501234567' }
+export function splitPhone(v) {
+  const n = toE164(v)
+  const code = codeOf(n) || '971'
+  return { code, number: n.slice(code.length + 1) }
+}
+
+export function isValidMobile(v) {
+  const n = toE164(v)
+  const code = codeOf(n)
+  if (!code || !/^\+\d+$/.test(n)) return false
+  return code === '971' ? /^\+9715[024568]\d{7}$/.test(n) : /^\d{7,12}$/.test(n.slice(code.length + 1))
+}
+
+export function formatMobile(v) {
+  const { code, number } = splitPhone(v)
+  return code === '971' ? `+971 ${number.slice(0, 2)} ${number.slice(2, 5)} ${number.slice(5)}` : `+${code} ${number}`
 }
 
 // Optional: many people have only initials ("P", "P K") or no last name
@@ -37,7 +61,9 @@ export function isValidEmail(v) {
 
 // +971 50 ••• 4567
 export function maskPhone(v) {
-  return isUaeMobile(v) ? formatUaeMobile(v).replace(/\d{3}(?= \d{4}$)/, '•••') : v
+  if (!isValidMobile(v)) return v
+  const { code, number } = splitPhone(v)
+  return `+${code} ${code === '971' ? number.slice(0, 2) + ' ' : ''}••• ${number.slice(-4)}`
 }
 
 // "Tuesday 15 December"

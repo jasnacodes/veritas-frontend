@@ -2,7 +2,7 @@
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
   return postBooking(event, '/otp/resend', body, async () => {
-    if (!isUaeMobile(body.phone)) throw createError({ statusCode: 422, statusMessage: 'Invalid number.' })
+    if (!isValidMobile(body.phone)) throw createError({ statusCode: 422, statusMessage: 'Invalid number.' })
     return { sent: true, expires_in: 600 }
   })
 })

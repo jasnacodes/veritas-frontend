@@ -13,7 +13,7 @@
           </p>
 
           <form class="gd-form" novalidate @submit.prevent="submit">
-            <FormField v-model="form.phone" :label="tx.phoneLabel" :placeholder="tx.phonePlaceholder" type="tel" inputmode="tel" autocomplete="tel" :maxlength="16" :invalid="invalid === 'phone'" :filter="numbersOnly" />
+            <PhoneField v-model="form.phone" v-model:code="form.code" :lang="lang" :label="tx.phoneLabel" :code-label="tx.codeCountry" :placeholder="tx.phonePlaceholder" :invalid="invalid === 'phone'" />
             <template v-if="!returning">
               <FormField v-model="form.email" :label="tx.emailLabel" :placeholder="tx.emailPlaceholder" type="email" autocomplete="email" :invalid="invalid === 'email'" />
             </template>
@@ -50,12 +50,10 @@ useBookingExpiry(to('/doctors'))
 
 const doctor = ref(null)
 const returning = ref(false)
-const form = reactive({ phone: '', email: '' })
+const form = reactive({ code: '971', phone: '', email: '' })
 const invalid = ref('')
 const error = ref('')
 const sending = ref(false)
-
-const numbersOnly = (v) => v.replace(/(?!^\+)[^0-9 ]/g, '')
 
 onMounted(async () => {
   load()
@@ -71,7 +69,8 @@ onMounted(async () => {
   const g = booking.value.guest
   if (g) {
     returning.value = !!g.returning
-    Object.assign(form, { phone: g.phone || '', email: g.email || '' })
+    const saved = g.phone ? splitPhone(g.phone) : { code: '971', number: '' }
+    Object.assign(form, { code: saved.code, phone: saved.number, email: g.email || '' })
   }
 })
 
@@ -83,7 +82,7 @@ function toggleReturning() {
 
 function check() {
   const rules = [
-    { key: 'phone', ok: isUaeMobile(form.phone), msg: tx.errPhone },
+    { key: 'phone', ok: isValidMobile(joinPhone(form.code, form.phone)), msg: tx.errPhone },
     !returning.value && { key: 'email', ok: isValidEmail(form.email), msg: tx.errEmail }
   ].filter(Boolean)
   const bad = rules.find((r) => !r.ok)
@@ -101,7 +100,7 @@ async function submit() {
   const guest = {
     ...booking.value.guest,
     returning: returning.value,
-    phone: formatUaeMobile(form.phone),
+    phone: formatMobile(joinPhone(form.code, form.phone)),
     email: returning.value ? '' : form.email.trim()
   }
   sending.value = true
