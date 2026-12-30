@@ -43,7 +43,7 @@ export default defineNuxtConfig({
   routeRules: {
     // SSG: content written into the site itself
     '/aesthetic-dentistry': { ssr: true },
-    '/medical-aesthetics': { prerender: true },
+    '/medical-aesthetics': { ssr: true },
     '/dental-implants': { prerender: true },
     '/porcelain-veneers': { prerender: true },
     '/botox': { prerender: true },
