@@ -1,0 +1,64 @@
+# CI: every push and pull request builds the website.
+# CD: a push to main that builds is put on the server, once DEPLOY_ENABLED is "true".
+# The build happens here because shared hosting often runs out of memory doing it.
+#
+# Settings > Secrets and variables > Actions
+#   Secrets:   SSH_HOST, SSH_PORT, SSH_USER, SSH_KEY, SSH_KNOWN_HOSTS, DEPLOY_PATH
+#   Variables: DEPLOY_ENABLED (true)
+#
+# DEPLOY_PATH is the application folder of the cPanel Node.js app. Its startup file is app.js, and
+# TREATMENT_API_BASE and BOOKING_PROXY_KEY are set in cPanel, not here.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # One deployment at a time, never cut off halfway.
+    concurrency:
+      group: frontend-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run build
+
+      - name: Set up SSH
+        if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          install -m 600 /dev/null ~/.ssh/key
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Send to the server and restart
+        if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          shell="ssh -i $HOME/.ssh/key -p $SSH_PORT"
+          $shell "$SSH_USER@$SSH_HOST" "mkdir -p '$DEPLOY_PATH/.output' '$DEPLOY_PATH/tmp'"
+          rsync -az --delete -e "$shell" .output/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/.output/"
+          rsync -az -e "$shell" app.js package.json "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+          # cPanel's Node.js app (Passenger) restarts when this file changes.
+          $shell "$SSH_USER@$SSH_HOST" "touch '$DEPLOY_PATH/tmp/restart.txt'"
