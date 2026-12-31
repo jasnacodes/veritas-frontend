@@ -1232,6 +1232,10 @@ body.ai-page main > section#process > .proc { background: #E9E4DD; padding: var(
 .di-ar .footer-link-list a { text-align: right; }
 .di-ar .bk-sheet-close { right: auto; left: 12px; }
 .di-ar .dior-underline-field.has-value::before { right: auto; left: 4px; }
+/* Arabic contact page: the corner pieces swap sides. Outlined letters break up joined Arabic, so the side word is filled. */
+.di-ar .contact-hero-vertical { right: auto; left: 26px; transform: translateY(-50%) rotate(-90deg); color: rgba(255, 255, 255, 0.3); -webkit-text-stroke: 0; }
+.di-ar .contact-breadcrumb-tab { right: auto; left: 40px; }
+.di-ar .contact-map-overlay-card { left: auto; right: 20px; }
 .di-ar .gd-grid:not(.gd-solo) .gd-title, .di-ar .gd-grid:not(.gd-solo) .gd-sub { text-align: right; }
 .di-ar .vf-timer { margin-left: 0; margin-right: 4px; }
 /* Phone numbers and email addresses are typed left to right, but line up with the Arabic labels */

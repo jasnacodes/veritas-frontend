@@ -29,7 +29,7 @@
         </NuxtLink>
         <NuxtLink :to="isAr ? '/ar/doctors' : '/doctors'" class="sweeping-link dark ai-head-link" style="font-size:0.75rem; margin-inline-end:10px;">{{ tr('Doctors') }}</NuxtLink>
         <NuxtLink :to="isAr ? '/ar/doctors' : '/doctors'" class="sweeping-link dark ai-head-link" style="font-size:0.75rem;">{{ tr('Book') }}</NuxtLink>
-        <NuxtLink to="/contact" class="sweeping-link dark ai-head-link contact-head-link" style="font-size:0.75rem; margin-inline-start:10px;">{{ tr('Contact') }}</NuxtLink>
+        <NuxtLink :to="isAr ? '/ar/contact' : '/contact'" class="sweeping-link dark ai-head-link contact-head-link" style="font-size:0.75rem; margin-inline-start:10px;">{{ tr('Contact') }}</NuxtLink>
       </div>
     </div>
   </header>

@@ -46,7 +46,7 @@
         <li><NuxtLink to="/journey" class="drawer-util-link drawer-anchor">{{ tr('The Patient Journey') }}</NuxtLink></li>
         <li><NuxtLink :to="isAr ? '/ar/doctors' : '/doctors'" class="drawer-util-link drawer-anchor">{{ tr('Medical Board & Specialists') }}</NuxtLink></li>
         <li><NuxtLink :to="isAr ? '/ar/doctors' : '/doctors'" class="drawer-util-link drawer-anchor">{{ tr('Book Appointment') }}</NuxtLink></li>
-        <li><NuxtLink to="/contact" class="drawer-util-link drawer-anchor">{{ tr('Contact') }}</NuxtLink></li>
+        <li><NuxtLink :to="isAr ? '/ar/contact' : '/contact'" class="drawer-util-link drawer-anchor">{{ tr('Contact') }}</NuxtLink></li>
         <li class="drawer-switch-row">
           <span>{{ tr('Reduced Motion') }}</span>
           <button
