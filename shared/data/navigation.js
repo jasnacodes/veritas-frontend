@@ -29,10 +29,10 @@ export const submenus = {
     "targetId": "advanced-implantology",
     "page": "/advanced-implantology",
     "anchors": {
-      "Dental Implants": "/dental-implants"
+      // "Dental Implants": "/dental-implants"  // local only: the menu takes it from the admin
     },
     "items": [
-      "Dental Implants"
+      // "Dental Implants"  // local only: the menu takes it from the admin
     ],
     "features": [
       {
