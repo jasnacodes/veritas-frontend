@@ -23,6 +23,8 @@
           <h1 class="gd-title">{{ tx.verifyTitle }}</h1>
           <p class="gd-sub">{{ tx.enterCode }} <strong dir="ltr">{{ maskPhone(phone) }}</strong>.</p>
 
+          <p v-if="booking.guest?.testCode" class="vf-testcode">{{ tx.testCode }} <strong dir="ltr">{{ booking.guest.testCode }}</strong></p>
+
           <form class="gd-form" novalidate @submit.prevent="verify">
             <OtpInput ref="otpEl" v-model="code" @complete="verify" />
             <p class="gd-error" role="alert">{{ error }}</p>
@@ -38,7 +40,6 @@
             </p>
             <NuxtLink :to="to('/book/details')" class="sweeping-link dark">{{ tx.changeNumber }}</NuxtLink>
           </div>
-          <p v-if="booking.guest?.testCode" class="vf-demo">{{ tx.testCode }} <strong dir="ltr">{{ booking.guest.testCode }}</strong></p>
           <p v-if="booking.guest?.sample" class="vf-demo">{{ tx.demo }}</p>
         </div>
 
