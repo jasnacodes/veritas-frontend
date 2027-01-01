@@ -106,7 +106,7 @@ async function submit() {
   sending.value = true
   try {
     const sent = await api.sendCode({ ...guest, lang, doctor: booking.value.doctor, treatment: booking.value.treatment, date: booking.value.date, time: booking.value.time })
-    setGuest({ ...guest, sample: !!sent?.sample })
+    setGuest({ ...guest, sample: !!sent?.sample, testCode: sent?.test_code || '' })
     await navigateTo(to('/book/verify'))
   } catch (err) {
     error.value = apiErrorMessage(err, tx.errGeneric)

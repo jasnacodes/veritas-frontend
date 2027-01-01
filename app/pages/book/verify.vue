@@ -38,6 +38,7 @@
             </p>
             <NuxtLink :to="to('/book/details')" class="sweeping-link dark">{{ tx.changeNumber }}</NuxtLink>
           </div>
+          <p v-if="booking.guest?.testCode" class="vf-demo">{{ tx.testCode }} <strong dir="ltr">{{ booking.guest.testCode }}</strong></p>
           <p v-if="booking.guest?.sample" class="vf-demo">{{ tx.demo }}</p>
         </div>
 
@@ -52,7 +53,7 @@ const { isAr, lang, tx, to } = useBookingPage()
 useSeoMeta({ title: tx.verifyMeta, robots: 'noindex' })
 
 const api = useApi()
-const { booking: state, load, clear, hasAppointment } = useBooking()
+const { booking: state, load, clear, hasAppointment, setGuest } = useBooking()
 const booking = ref({ ...state.value })
 
 const doctor = ref(null)
@@ -98,7 +99,10 @@ onBeforeUnmount(() => clearInterval(tick))
 async function resend() {
   error.value = ''
   try {
-    await api.resendCode(phone.value, lang)
+    const sent = await api.resendCode(phone.value, lang)
+    // Keep the newest test code: the old one no longer works
+    booking.value = { ...booking.value, guest: { ...booking.value.guest, testCode: sent?.test_code || '' } }
+    setGuest(booking.value.guest)
     resent.value = true
     startWait()
   } catch (err) {
