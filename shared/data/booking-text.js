@@ -95,7 +95,7 @@ export default {
     newCode: 'New code sent',
     changeNumber: 'Change number',
     demo: '[Sample API: any 6 digits will verify.]',
-    testCode: 'Meta account is not verified yet. Test code:',
+    testCode: 'Meta account is not configured yet. Test code:',
     errDigits: 'Please enter all 6 digits.',
     errCode: 'That code did not work. Please try again.',
     // Cards and moving band
@@ -206,7 +206,7 @@ export default {
     newCode: 'تم إرسال رمز جديد',
     changeNumber: 'تغيير الرقم',
     demo: '[نسخة تجريبية: أي 6 أرقام تُقبل.]',
-    testCode: 'لم يتم التحقق من حساب Meta بعد. رمز التجربة:',
+    testCode: 'لم يتم إعداد حساب Meta بعد. رمز التجربة:',
     errDigits: 'يرجى إدخال الأرقام الستة كلها.',
     errCode: 'الرمز غير صحيح. يرجى المحاولة مرة أخرى.',
     locationEyebrow: 'موقعنا الرئيسي في دبي',
