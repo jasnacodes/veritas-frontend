@@ -239,12 +239,15 @@ function submit() {
   if (!check()) return
   // Email and mobile are asked on the next step; keep everything chosen here
   setAppointment({ doctor: doctorId, treatment: treatment.value, date: date.value, time: time.value })
+  const name = `${form.first.trim()} ${form.last.trim()}`.trim()
+  // Another name means another patient: the number and email typed before are not theirs
+  const samePatient = !booking.value.guest?.name || booking.value.guest.name.toLowerCase() === name.toLowerCase()
   setGuest({
-    ...booking.value.guest,
+    ...(samePatient ? booking.value.guest : {}),
     title: form.title,
     firstName: form.first.trim(),
     lastName: form.last.trim(),
-    name: `${form.first.trim()} ${form.last.trim()}`.trim(),
+    name,
     notes: form.notes.trim()
   })
   closeSheet(true)
